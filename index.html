@@ -320,9 +320,20 @@ footer p{margin:6px 0}
       $('upd-top').textContent = 'Updated ' + s;
       $('updated').textContent = 'Last updated ' + s + ' (UK time)';
     }
-    const ukH = +new Date().toLocaleString('en-GB', {hour: '2-digit', hour12: false, timeZone: 'Europe/London'}) % 24;
-    const nextH = [6, 11, 16, 21].find((h) => h > ukH);
-    const nxt = 'Next update around ' + (nextH === undefined ? '06:00 tomorrow' : String(nextH).padStart(2, '0') + ':00') + ' (UK time)';
+    const SLOTS = [6, 11, 16, 21];
+    const nowMs = Date.now();
+    const ukParts = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London'}).formatToParts(new Date(nowMs));
+    const ukH = +ukParts.find((p) => p.type === 'hour').value % 24, ukM = +ukParts.find((p) => p.type === 'minute').value;
+    const nextH = SLOTS.find((h) => h > ukH);
+    // Most recent scheduled slot that has passed, and minutes since it.
+    const lastH = [...SLOTS].reverse().find((h) => h <= ukH);
+    const sinceSlot = lastH === undefined ? (ukH + 24 - SLOTS[SLOTS.length - 1]) * 60 + ukM : (ukH - lastH) * 60 + ukM;
+    const slotMs = nowMs - sinceSlot * 60000;
+    const updMs = updated ? new Date(updated).getTime() : 0;
+    // Until that slot's data arrives (allowing up to 90 min for the run), show it as due rather than skipping ahead.
+    const due = updMs < slotMs && sinceSlot <= 90;
+    const nxt = due ? 'Next update due now'
+      : 'Next update around ' + (nextH === undefined ? '06:00 tomorrow' : String(nextH).padStart(2, '0') + ':00') + ' (UK time)';
     $('upd-top').textContent += (updated ? ' · ' : '') + nxt;
     $('updated').textContent += (updated ? ' · ' : '') + nxt;
     const ukw = wk.filter(isUK).length;
