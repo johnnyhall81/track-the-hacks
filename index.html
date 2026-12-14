@@ -326,9 +326,7 @@ footer p{margin:6px 0}
 
     // Calendar heat map
     const byDay = new Map(); since.forEach((r) => byDay.set(r._t, (byDay.get(r._t) || []).concat([r])));
-    const todayT = day(new Date().toLocaleDateString('en-CA', {timeZone: 'Europe/London'}));
-    const lastT = Math.max(nowT, todayT);
-    const first = monday(START), nW = Math.floor((lastT - first) / (7 * DAY)) + 1;
+    const first = monday(START), nW = Math.floor((nowT - first) / (7 * DAY)) + 1;
     const holder = $('heat-scroll');
     const ml = 2, mt = 22, avail = holder.clientWidth || 820;
     const cs = Math.max(24, Math.min(36, Math.floor((avail - ml - 2) / nW)));
@@ -339,24 +337,18 @@ footer p{margin:6px 0}
     let dl = `<svg width="34" height="${H}">`;
     ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((t, i) => { if (t) dl += `<text x="28" y="${mt + i * cs + cs / 2 + 4}" text-anchor="end">${t}</text>`; });
     $('heat-days').innerHTML = dl + '</svg>';
-    let lastM = -1, todayLabel = '', todayW = -1, lastMW = -1;
+    let lastM = -1;
     for (let w = 0; w < nW; w++) {
       const wt = first + w * 7 * DAY;
       const mid = new Date(wt + 3 * DAY);
-      if (mid.getUTCMonth() !== lastM) { lastM = mid.getUTCMonth(); lastMW = w; s += `<text x="${ml + w * cs + 2}" y="${mt - 8}">${fmt(wt + 3 * DAY, {day: undefined, month: 'short'})}</text>`; }
+      if (mid.getUTCMonth() !== lastM) { lastM = mid.getUTCMonth(); s += `<text x="${ml + w * cs + 2}" y="${mt - 8}">${fmt(wt + 3 * DAY, {day: undefined, month: 'short'})}</text>`; }
       for (let d = 0; d < 7; d++) {
-        const t = wt + d * DAY; if (t > lastT || t < START) continue;
-        const n = (byDay.get(t) || []).length, isToday = t === todayT;
-        s += `<rect class="c" data-t="${t}" x="${ml + w * cs + 1.5}" y="${mt + d * cs + 1.5}" width="${cs - 3}" height="${cs - 3}" rx="4" fill="${shade(n)}"><title>${isToday ? 'Today' : fmt(t, {weekday: 'short'})}: ${n} incident${n === 1 ? '' : 's'}${isToday ? ' so far' : ''}</title></rect>`;
-        if (isToday) {
-          s += `<rect x="${ml + w * cs + 0.5}" y="${mt + d * cs + 0.5}" width="${cs - 1}" height="${cs - 1}" rx="5" fill="none" stroke="#e8590c" stroke-width="2" pointer-events="none"/>`;
-          todayLabel = `<text x="${ml + w * cs + cs / 2}" y="${mt - 8}" text-anchor="middle" style="fill:#e8590c;font-weight:600">Today</text>`;
-          todayW = w;
-        }
+        const t = wt + d * DAY; if (t > nowT || t < START) continue;
+        const n = (byDay.get(t) || []).length;
+        s += `<rect class="c" data-t="${t}" x="${ml + w * cs + 1.5}" y="${mt + d * cs + 1.5}" width="${cs - 3}" height="${cs - 3}" rx="4" fill="${shade(n)}"><title>${fmt(t, {weekday: 'short'})}: ${n} incident${n === 1 ? '' : 's'}</title></rect>`;
         if (n > 0) s += `<text class="n" x="${ml + w * cs + cs / 2}" y="${mt + d * cs + cs / 2 + 4}" text-anchor="middle" style="fill:${shade(n) === HEAT[4] || shade(n) === HEAT[5] ? '#fff' : '#17212b'}">${n}</text>`;
       }
     }
-    if (todayLabel && todayW !== lastMW) s += todayLabel;
     $('heat').innerHTML = s + '</svg>';
     holder.scrollLeft = holder.scrollWidth;
     const box = $('daybox');
@@ -367,7 +359,6 @@ footer p{margin:6px 0}
       box.hidden = false; box.replaceChildren(el('h3', null, `${fmt(t, {weekday: 'long', month: 'long', year: 'numeric'})}: ${rows.length} incident${rows.length === 1 ? '' : 's'}`));
       const l = el('div', 'list'); rows.forEach((x) => l.append(item(x))); box.append(l);
     });
-    if (byDay.has(todayT)) $('heat').querySelector(`rect.c[data-t="${todayT}"]`)?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
 
     // Weekly trend
     const wkStarts = []; for (let t = monday(START); t + 6 * DAY <= nowT; t += 7 * DAY) wkStarts.push(t);
