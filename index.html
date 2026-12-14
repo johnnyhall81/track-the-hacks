@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track the Hacks: cyberattacks, data breaches and outages, logged daily</title>
+<meta name="description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Track the Hacks">
+<meta property="og:description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day.">
+<meta property="og:url" content="https://johnnyhall81.github.io/track-the-hacks/">
+<meta property="og:image" content="https://johnnyhall81.github.io/track-the-hacks/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff;--soft:#f5f6f7;--ink:#17212b;--muted:#5b6670;--faint:#8a949d;--line:#e3e6e9;
+  --blue:#1f5f8b;--amber:#c27a12;--amber-soft:#fbf0dc;--ai:#7a3e9d;--ai-soft:#f1e8f7;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.upd{font-size:.85rem;color:var(--muted)}
+.intro{padding:28px 0 8px}
+h1{font-family:var(--serif);font-weight:400;font-size:2.3rem;line-height:1.15;margin:0 0 10px}
+.dek{font-size:1.1rem;color:var(--muted);margin:0;max-width:42em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.stat{background:var(--soft);border-radius:10px;padding:14px 16px}
+.stat .n{font-size:2rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.85rem;color:var(--muted)}
+section{padding:34px 0 0}
+h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.heatwrap{display:flex}
+.heat-days{width:34px;flex:none}
+.heat-days svg{display:block}
+.heat-days text{font:12px var(--sans);fill:var(--muted)}
+.heat-scroll{flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.heat svg{display:block}
+.heat text{font:12px var(--sans);fill:var(--muted)}
+.heat .n{font:600 11px var(--sans);pointer-events:none}
+.heat rect.c{cursor:pointer}
+.heat rect.sel{stroke:var(--ink);stroke-width:2}
+.scale{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.scale i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.daybox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.daybox h3{font-size:1rem;margin:0 0 6px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:12px var(--sans);fill:var(--muted)}
+.weekbox{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.weekbox .read{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.weekbox .read b{font-size:1rem}
+.weekbox .read span{font-size:.92rem;color:var(--muted)}
+.weekbox .read .w{color:var(--blue);font-weight:700}
+.weekbox .read .u{color:var(--amber);font-weight:700}
+#trendchart rect.hit{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.list{border-top:1px solid var(--line)}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:3px}
+.item .what{margin:0}
+.item .what b{font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.ai{background:var(--ai-soft);color:var(--ai)}
+.tag.claim{background:var(--amber-soft);color:#8a5600}
+.tag.big{background:var(--ink);color:#fff}
+.src{font-size:.82rem;white-space:nowrap}
+.more{font:inherit;font-size:.82rem;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.btn{display:block;margin:14px auto 0;font:inherit;font-size:.92rem;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.tools input,.tools select{font:inherit;font-size:.95rem;padding:9px 12px;border:1px solid #cfd5da;border-radius:8px;background:#fff;color:var(--ink)}
+.tools input{flex:1 1 260px}
+.count{font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bars svg{display:block;width:100%;height:auto}
+.bars text{font:13px var(--sans);fill:var(--ink)}
+.bars .v{fill:var(--muted)}
+.ai-split{display:grid;gap:10px}
+.ai-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.ai-row .bar{grid-column:1 / -1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.ai-row .bar i{display:block;height:100%}
+.ai-row .k{font-size:.92rem}
+.ai-row .v{font-weight:700;font-variant-numeric:tabular-nums}
+ul.tips{margin:0;padding-left:1.2em}
+ul.tips li{margin:8px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details summary{cursor:pointer;font-weight:600}
+details li,details p{color:var(--muted);font-size:.93rem}
+footer{margin:36px 0 44px;padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+footer p{margin:6px 0}
+.skel{color:#c9ced3}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap,.top{padding-left:16px;padding-right:16px}
+  h1{font-size:1.85rem}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat .n{font-size:1.7rem}
+  .grid2{grid-template-columns:1fr}
+  .upd{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top" style="max-width:920px;margin:0 auto">
+    <a class="logo" href="./">Track the Hacks<span>.</span></a>
+    <span class="upd" id="upd-top"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1 id="headline">Cyberattacks, data breaches and outages, logged every day</h1>
+    <p class="dek">A running, sourced record of incidents affecting banks, public services, travel, utilities, shops and online services, in the UK and around the world. Updated four times a day.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n skel">–</div><div class="l">Incidents in the last 7 days</div></div>
+      <div class="stat"><div class="n skel">–</div><div class="l">In the UK, last 7 days</div></div>
+      <div class="stat"><div class="n skel">–</div><div class="l">Last 30 days</div></div>
+      <div class="stat"><div class="n skel">–</div><div class="l">Logged since July</div></div>
+    </div>
+  </div>
+
+  <section id="calendar">
+    <h2>Every day since July</h2>
+    <p class="sub">Each square is one day, with the number of incidents reported. Darker means more. Tap a day to see what happened.</p>
+    <div class="panel">
+      <div class="heatwrap"><div class="heat-days" id="heat-days"></div><div class="heat-scroll" id="heat-scroll"><div class="heat" id="heat"></div></div></div>
+      <div class="scale"><span>Fewer</span><i style="background:#e7eef4"></i><i style="background:#b9cfe0"></i><i style="background:#7fa8c6"></i><i style="background:#3f7aa6"></i><i style="background:#1f5f8b"></i><span>More</span></div>
+      <div class="daybox" id="daybox" hidden></div>
+    </div>
+  </section>
+
+  <section id="trend">
+    <h2>Week by week</h2>
+    <p class="sub">Incidents reported each week, worldwide and in the UK. Tap or hover anywhere on the chart to see that week.</p>
+    <div class="panel chart">
+      <div id="trendchart"></div>
+      <div class="weekbox" id="weekbox"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Worldwide</span><span><i style="background:var(--amber)"></i>UK</span></div>
+    </div>
+    <p class="note" id="trend-note"></p>
+  </section>
+
+  <section id="latest">
+    <h2>Latest incidents</h2>
+    <p class="sub">The most recent reports, newest first. Each links to its source.</p>
+    <div class="list" id="latest-list"></div>
+    <button class="btn" id="latest-more">Show more</button>
+  </section>
+
+  <section id="search">
+    <h2>Search the record</h2>
+    <p class="sub">Has a company or organisation you use been affected? Search every incident since July.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search, e.g. a bank, airline, council or country" aria-label="Search incidents">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="where" aria-label="Where"><option value="">Everywhere</option><option value="uk">UK only</option></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="list" id="search-list"></div>
+    <button class="btn" id="search-more" hidden>Show more</button>
+  </section>
+
+  <section id="breakdown">
+    <h2>Who is being hit, and is AI involved?</h2>
+    <div class="grid2">
+      <div class="panel bars">
+        <h3 style="font-size:1rem;margin:0 0 2px">By category, last 30 days</h3>
+        <p class="sub" style="font-size:.85rem">Number of incidents.</p>
+        <div id="cats"></div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1rem;margin:0 0 2px">Is AI behind it?</h3>
+        <p class="sub" style="font-size:.85rem">All incidents since July, by what has been publicly said about AI.</p>
+        <div class="ai-split" id="aisplit"></div>
+        <p class="note">Most reports don't say how attackers got in, so "not known" is the largest group. "AI confirmed" means the organisation, an investigator or an official said AI was used.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="method">
+    <h2>About this record</h2>
+    <details>
+      <summary>How incidents are collected and labelled</summary>
+      <ul>
+        <li>Incidents come from news reports, breach trackers, company statements and official notices, and are checked several times a day. Each item links to its source.</li>
+        <li>Each incident is counted once. A breach at one supplier that affects several companies is a single entry, as is one attack campaign.</li>
+        <li><b>AI labels</b>: <i>AI confirmed</i> means the organisation, an investigator or an official has said AI was used. <i>AI suspected</i> means credible reports point to AI without confirmation. No label means nothing has been said either way.</li>
+        <li><b>Claim, not confirmed</b> marks information that comes only from the attackers or a third party.</li>
+        <li><b>Major</b> marks incidents affecting a whole country's services, several organisations, or millions of people's records.</li>
+        <li>Incidents from July to November 2026 were added in December from public reporting, so those months may be less complete than later ones. The record shows what was reported, not every attack that happened.</li>
+      </ul>
+      <p>This is an independent summary, not an official source. Check the linked report before acting on any item. Corrections are welcome.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Compiled by John Hall. Suggestions and corrections: <a href="https://github.com/johnnyhall81/track-the-hacks/issues" target="_blank" rel="noopener">open an issue</a>.</p>
+    <p><span id="updated"></span> · <a href="https://github.com/johnnyhall81/track-the-hacks/tree/main/data">Download the data</a> · <a href="https://johnnyhall81.github.io/ai-early-warning/">Detailed dashboard</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const BASE = 'data/', DAY = 864e5, START = Date.UTC(2026, 6, 1);
+  const CAT = {'Banking': 'Banks', 'Payments': 'Payments', 'Financial services': 'Finance & investing', 'Fraud': 'Fraud',
+    'Crypto': 'Crypto', 'Government': 'Public sector', 'Infrastructure': 'Energy, water & transport',
+    'Cloud & telecom': 'Tech & telecoms', 'Travel & identity': 'Travel', 'Retail & consumer': 'Shops & brands'};
+  const HEAT = ['#f2f4f6', '#e7eef4', '#b9cfe0', '#7fa8c6', '#3f7aa6', '#1f5f8b'];
+
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    const head = rows.shift() || [];
+    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  }
+  const get = (n) => fetch(BASE + n, {cache: 'no-cache'}).then((r) => r.ok ? r.text() : '');
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const $ = (id) => document.getElementById(id);
+  const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', Object.assign({day: 'numeric', month: 'short', timeZone: 'UTC'}, o || {}));
+  const isUK = (r) => /\bUK\b|United Kingdom|Britain|British/.test(r.region);
+  const isClaim = (r) => /(hackers?'?|group|gang|attackers?|actors?|crew)\s+claims?\b|\bclaims? (theft|to have|responsibility)/i.test(r.event) && !/\bconfirm(s|ed)?\b/i.test(r.event);
+  const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
+
+  function cutText(s) {
+    let depth = 0, cut = s.length;
+    for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '(') depth++; else if (c === ')') depth = Math.max(0, depth - 1); else if (c === ';' && !depth && s[i + 1] === ' ') { cut = i; break; } }
+    let t = s.slice(0, cut);
+    if (t.length > 210) { t = t.slice(0, 200); t = t.slice(0, t.lastIndexOf(' ')) + '…'; }
+    return t;
+  }
+  function body(p, s) {
+    const m = s.match(/^([^:]{2,70}):\s([\s\S]*)$/);
+    if (m && !/\d+h\b/.test(m[1])) p.append(el('b', null, m[1] + ': '), document.createTextNode(m[2] + ' '));
+    else p.append(document.createTextNode(s + ' '));
+  }
+  function item(r) {
+    const it = el('div', 'item');
+    const m = el('div', 'meta');
+    m.append(el('span', null, fmt(r._t)), el('span', null, r.region), el('span', null, CAT[r.sector] || r.sector));
+    if (r._sev >= 4) m.append(el('span', 'tag big', 'Major'));
+    if (r.ai_link === 'Confirmed') m.append(el('span', 'tag ai', 'AI confirmed'));
+    if (r.ai_link === 'Suspected') m.append(el('span', 'tag ai', 'AI suspected'));
+    if (isClaim(r)) m.append(el('span', 'tag claim', 'Claim, not confirmed'));
+    const p = el('p', 'what'), full = r.event, short = cutText(full);
+    const src = () => { if (r.url) { const a = el('a', 'src', (r.source || 'Source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); } };
+    const draw = (t, more) => { p.replaceChildren(); body(p, t); if (more) { const b = el('button', 'more', 'More'); b.onclick = () => draw(full, false); p.append(b, document.createTextNode(' ')); } src(); };
+    draw(short, short !== full);
+    it.append(m, p);
+    return it;
+  }
+  function pager(listId, btnId, rows, step, emptyMsg) {
+    let n = step; const list = $(listId), btn = $(btnId);
+    const render = () => { list.replaceChildren(...(rows.length ? rows.slice(0, n).map(item) : [el('p', 'sub', emptyMsg || 'Nothing found.')])); btn.hidden = rows.length <= n; };
+    btn.onclick = () => { n += step; render(); };
+    render();
+  }
+
+  Promise.all(['incidents.csv', 'updated.txt'].map(get)).then(([incT, upd]) => {
+    const inc = parseCSV(incT).filter((r) => /^\d{4}-\d{2}-\d{2}/.test(r.date));
+    inc.forEach((r) => { r._t = day(r.date); r._sev = +r.severity || 0; });
+    inc.sort((a, b) => b._t - a._t || b._sev - a._sev);
+    const updated = (upd || '').trim();
+    const newest = Math.max(...inc.map((r) => r._t));
+    const nowT = updated ? Math.max(newest, day(updated)) : newest;
+    const wk = inc.filter((r) => r._t > nowT - 7 * DAY), m30 = inc.filter((r) => r._t > nowT - 30 * DAY), since = inc.filter((r) => r._t >= START);
+
+    if (updated) {
+      const s = new Date(updated).toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London'});
+      $('upd-top').textContent = 'Updated ' + s;
+      $('updated').textContent = 'Last updated ' + s + ' (UK time)';
+    }
+    const ukw = wk.filter(isUK).length;
+    $('headline').textContent = `${wk.length} cyber incidents reported in the past week, ${ukw} of them in the UK`;
+    const st = document.querySelectorAll('#stats .n');
+    [wk.length, ukw, m30.length, since.length].forEach((v, i) => { st[i].textContent = v; st[i].classList.remove('skel'); });
+
+    // Calendar heat map
+    const byDay = new Map(); since.forEach((r) => byDay.set(r._t, (byDay.get(r._t) || []).concat([r])));
+    const first = monday(START), nW = Math.floor((nowT - first) / (7 * DAY)) + 1;
+    const holder = $('heat-scroll');
+    const ml = 2, mt = 22, avail = holder.clientWidth || 820;
+    const cs = Math.max(24, Math.min(36, Math.floor((avail - ml - 2) / nW)));
+    const W = ml + nW * cs + 2, H = mt + 7 * cs + 4;
+    const mx = Math.max(1, ...[...byDay.values()].map((v) => v.length));
+    const shade = (n) => n === 0 ? HEAT[0] : HEAT[Math.min(5, 1 + Math.floor(4 * Math.sqrt((n - 1) / Math.max(1, mx - 1)) + 1e-6))];
+    let s = `<svg width="${W}" height="${H}" role="img" aria-label="Calendar of incidents reported per day since July 2026">`;
+    let dl = `<svg width="34" height="${H}">`;
+    ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].forEach((t, i) => { if (t) dl += `<text x="28" y="${mt + i * cs + cs / 2 + 4}" text-anchor="end">${t}</text>`; });
+    $('heat-days').innerHTML = dl + '</svg>';
+    let lastM = -1;
+    for (let w = 0; w < nW; w++) {
+      const wt = first + w * 7 * DAY;
+      const mid = new Date(wt + 3 * DAY);
+      if (mid.getUTCMonth() !== lastM) { lastM = mid.getUTCMonth(); s += `<text x="${ml + w * cs + 2}" y="${mt - 8}">${fmt(wt + 3 * DAY, {day: undefined, month: 'short'})}</text>`; }
+      for (let d = 0; d < 7; d++) {
+        const t = wt + d * DAY; if (t > nowT || t < START) continue;
+        const n = (byDay.get(t) || []).length;
+        s += `<rect class="c" data-t="${t}" x="${ml + w * cs + 1.5}" y="${mt + d * cs + 1.5}" width="${cs - 3}" height="${cs - 3}" rx="4" fill="${shade(n)}"><title>${fmt(t, {weekday: 'short'})}: ${n} incident${n === 1 ? '' : 's'}</title></rect>`;
+        if (n > 0) s += `<text class="n" x="${ml + w * cs + cs / 2}" y="${mt + d * cs + cs / 2 + 4}" text-anchor="middle" style="fill:${shade(n) === HEAT[4] || shade(n) === HEAT[5] ? '#fff' : '#17212b'}">${n}</text>`;
+      }
+    }
+    $('heat').innerHTML = s + '</svg>';
+    holder.scrollLeft = holder.scrollWidth;
+    const box = $('daybox');
+    $('heat').addEventListener('click', (e) => {
+      const r = e.target.closest('rect.c'); if (!r) return;
+      $('heat').querySelectorAll('rect.sel').forEach((x) => x.classList.remove('sel')); r.classList.add('sel');
+      const t = +r.dataset.t, rows = byDay.get(t) || [];
+      box.hidden = false; box.replaceChildren(el('h3', null, `${fmt(t, {weekday: 'long', month: 'long', year: 'numeric'})}: ${rows.length} incident${rows.length === 1 ? '' : 's'}`));
+      const l = el('div', 'list'); rows.forEach((x) => l.append(item(x))); box.append(l);
+    });
+
+    // Weekly trend
+    const wkStarts = []; for (let t = monday(START); t + 6 * DAY <= nowT; t += 7 * DAY) wkStarts.push(t);
+    const cnt = (f) => wkStarts.map((w) => since.filter((r) => f(r) && r._t >= w && r._t < w + 7 * DAY).length);
+    const all = cnt(() => true), uk = cnt(isUK);
+    const cw = $('trendchart').clientWidth || 860, TW = Math.max(320, Math.min(860, cw)), TH = cw < 500 ? 240 : 260, l = 30, b = 26, tp = 18, rp = 12;
+    const top = Math.ceil(Math.max(...all, 5) / 10) * 10;
+    const x = (i) => l + (TW - l - rp) * i / Math.max(1, wkStarts.length - 1), y = (v) => tp + (TH - tp - b) * (1 - v / top);
+    let t = `<svg viewBox="0 0 ${TW} ${TH}" role="img" aria-label="Incidents reported per week since July 2026, worldwide and UK">`;
+    for (let v = 0; v <= top; v += top / 5) t += `<line x1="${l}" x2="${TW - rp}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f2"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    let lm = -1; wkStarts.forEach((w, i) => { const m = new Date(w + 3 * DAY).getUTCMonth(); if (m !== lm) { lm = m; t += `<text x="${x(i)}" y="${TH - 6}" text-anchor="middle">${fmt(w + 3 * DAY, {day: undefined, month: 'short'})}</text>`; } });
+    const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    t += `<path d="${path(all)} L${x(all.length - 1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="#1f5f8b" opacity=".08"/>`;
+    t += `<path d="${path(all)}" fill="none" stroke="#1f5f8b" stroke-width="2.5" stroke-linejoin="round"/>`;
+    t += `<path d="${path(uk)}" fill="none" stroke="#c27a12" stroke-width="2.5" stroke-linejoin="round"/>`;
+    all.forEach((v, i) => { t += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#1f5f8b"><title>Week of ${fmt(wkStarts[i])}: ${v} worldwide, ${uk[i]} UK</title></circle>`; });
+    uk.forEach((v, i) => { t += `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#c27a12"/>`; });
+    t += `<line id="tl" x1="0" x2="0" y1="${tp}" y2="${y(0)}" stroke="#17212b" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+    t += `<circle id="tw" r="6" fill="#1f5f8b" stroke="#fff" stroke-width="2" opacity="0"/><circle id="tu" r="5" fill="#c27a12" stroke="#fff" stroke-width="2" opacity="0"/>`;
+    const step = (TW - l - rp) / Math.max(1, wkStarts.length - 1);
+    wkStarts.forEach((w, i) => { t += `<rect class="hit" data-i="${i}" x="${x(i) - step / 2}" y="0" width="${step}" height="${TH - b + 4}" fill="transparent"/>`; });
+    $('trendchart').innerHTML = t + '</svg>';
+    const wb = $('weekbox');
+    const showWeek = (i) => {
+      const svg = $('trendchart').querySelector('svg');
+      svg.querySelector('#tl').setAttribute('x1', x(i)); svg.querySelector('#tl').setAttribute('x2', x(i)); svg.querySelector('#tl').setAttribute('opacity', '.5');
+      const tw = svg.querySelector('#tw'), tu = svg.querySelector('#tu');
+      tw.setAttribute('cx', x(i)); tw.setAttribute('cy', y(all[i])); tw.setAttribute('opacity', '1');
+      tu.setAttribute('cx', x(i)); tu.setAttribute('cy', y(uk[i])); tu.setAttribute('opacity', '1');
+      const ws = wkStarts[i], rows = since.filter((r) => r._t >= ws && r._t < ws + 7 * DAY);
+      const read = el('div', 'read');
+      read.append(el('b', null, `Week of ${fmt(ws, {month: 'long'})}`), el('span', 'w', `${all[i]} worldwide`), el('span', 'u', `${uk[i]} in the UK`));
+      const btn = el('button', 'more', 'See these incidents'); read.append(btn);
+      const lst = el('div', 'list'); lst.hidden = true; lst.style.marginTop = '8px';
+      btn.onclick = () => { lst.hidden = !lst.hidden; btn.textContent = lst.hidden ? 'See these incidents' : 'Hide'; if (!lst.childNodes.length) rows.forEach((r) => lst.append(item(r))); };
+      wb.replaceChildren(read, lst);
+    };
+    const trendSvg = $('trendchart').querySelector('svg');
+    trendSvg.addEventListener('click', (e) => { const h = e.target.closest('rect.hit'); if (h) showWeek(+h.dataset.i); });
+    trendSvg.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const h = e.target.closest('rect.hit'); if (h) showWeek(+h.dataset.i); });
+    showWeek(wkStarts.length - 1);
+    $('trend-note').textContent = `Complete weeks only, Monday to Sunday; the latest is the week of ${fmt(wkStarts[wkStarts.length - 1])}. July to November were added from public reporting in December and may be less complete than later weeks.`;
+
+    pager('latest-list', 'latest-more', inc, 10);
+
+    // Search
+    const catSel = $('cat');
+    Object.entries(CAT).forEach(([k, v]) => { if (inc.some((r) => r.sector === k)) { const o = el('option', null, v); o.value = k; catSel.append(o); } });
+    const run = () => {
+      const q = $('q').value.trim().toLowerCase(), c = catSel.value, w = $('where').value;
+      if (!q && !c && !w) { $('count').textContent = `${inc.length} incidents in the record. Type above to search.`; $('search-list').replaceChildren(); $('search-more').hidden = true; return; }
+      const rows = inc.filter((r) => (!c || r.sector === c) && (!w || isUK(r)) && (!q || (r.event + ' ' + r.region + ' ' + r.source).toLowerCase().includes(q)));
+      $('count').textContent = `${rows.length} incident${rows.length === 1 ? '' : 's'} found`;
+      pager('search-list', 'search-more', rows, 10, 'No incidents match. Try another name or a shorter word.');
+    };
+    let tm; $('q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 150); });
+    catSel.onchange = run; $('where').onchange = run; run();
+
+    // Categories, last 30 days
+    const cc = {}; m30.forEach((r) => { const k = CAT[r.sector] || r.sector; cc[k] = (cc[k] || 0) + 1; });
+    const items = Object.entries(cc).sort((a, z) => z[1] - a[1]);
+    const BW = 420, rh = 28, lw = 170, mxc = Math.max(1, ...items.map((z) => z[1]));
+    let bs = `<svg viewBox="0 0 ${BW} ${items.length * rh + 4}" role="img" aria-label="Incidents by category, last 30 days">`;
+    items.forEach(([k, v], i) => { const w = (BW - lw - 36) * v / mxc; bs += `<text x="${lw - 10}" y="${i * rh + 18}" text-anchor="end">${k.replace('&', '&amp;')}</text><rect x="${lw}" y="${i * rh + 6}" width="${w}" height="16" rx="3" fill="#1f5f8b"/><text class="v" x="${lw + w + 6}" y="${i * rh + 18}">${v}</text>`; });
+    $('cats').innerHTML = bs + '</svg>';
+
+    // AI split
+    const tot = since.length || 1;
+    [['AI confirmed', 'Confirmed', '#7a3e9d'], ['AI suspected', 'Suspected', '#b38dcb'], ['Not known', 'Unclear', '#b9c2ca'], ['No AI involved', 'None', '#7fa8c6']].forEach(([k, key, c]) => {
+      const v = since.filter((r) => r.ai_link === key).length;
+      const row = el('div', 'ai-row'); row.append(el('span', 'k', k), el('span', 'v', `${v} (${Math.round(100 * v / tot)}%)`));
+      const bar = el('div', 'bar'); const i = el('i'); i.style.width = (100 * v / tot) + '%'; i.style.background = c; bar.append(i); row.append(bar);
+      $('aisplit').append(row);
+    });
+  }).catch(() => { $('headline').textContent = 'The data could not be loaded. Please refresh the page.'; });
+})();
+</script>
+</body>
+</html>
