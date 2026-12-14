@@ -1,9 +1,9 @@
 id,indicator,latest,latest_period,previous,previous_period,change_pct,unit,source,url
-servers,Servers running AI attack frameworks,12491,6 Dec 2026,6728,5 Nov 2026,86,servers,Group-IB,https://explainx.ai/blog/group-ib-heist-on-autopilot-ai-agents-54-financial-firms-15-6-million-records-december-2026
-finorgs,Financial firms with AI-driven intrusion evidence,54,Aug–early Dec 2026,1,H1 2026,,firms,Group-IB,https://ibsintelligence.com/ibsi-news/ai-attacks-on-financial-firms-rise-as-cybersecurity-risks-increase/
-compromised,Banks + payment firms confirmed compromised,15,since Sep 2026,,,,firms,Group-IB (6 banks + 9 payment firms),https://ibsintelligence.com/ibsi-news/ai-attacks-on-financial-firms-rise-as-cybersecurity-risks-increase/
-appfraud,UK authorised push payment fraud losses,576.4,2025,,2024,19,£m,UK Finance Fraud Report 2026,https://www.ibtimes.co.uk/ai-driven-fraud-costs-uk-1-28-billion-1808188
-ncsc,UK nationally significant cyber incidents,80,Sep 2025–Aug 2026,,,,incidents,NCSC Annual Review 2026,https://www.cryptika.com/ncsc-warns-ai-could-accelerate-ransomware-attacks-on-critical-infrastructure/
-cryptoloss,Binance theft as share of all 2026 crypto hack losses,72.5,2026 to date,,,,%,Tech Insider,https://tech-insider.org/?p=54042
-water,US water systems hit in the July coordinated attack,100,July 2026,,,,systems (100+),CPO Magazine (CISA),https://www.cpomagazine.com/cyber-security/cisa-a-coordinated-cyber-attack-by-suspected-iranian-hackers-affected-over-100-water-systems/
+servers,Servers running AI attack frameworks,12491,6 Dec 2026,6728,5 Nov 2026,86,servers,"Group-IB, Heist on Autopilot",https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/
+finorgs,Financial firms with AI-driven intrusion evidence,54,Aug–early Dec 2026,1,H1 2026,,firms,"Group-IB, Heist on Autopilot",https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/
+compromised,Banks + payment firms confirmed compromised,15,since Sep 2026,,,,firms,Group-IB (6 banks + 9 payment firms),https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/
+appfraud,UK authorised push payment fraud losses,576.4,2025,,2024,19,£m,UK Finance Annual Fraud Report 2026,https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release
+ncsc,UK nationally significant cyber incidents,80,Sep 2025–Aug 2026,,,,incidents,NCSC Annual Review 2026,https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/incident-management
+cryptoloss,Binance theft as share of all 2026 crypto hack losses,72.5,"2026, to 4 Nov",,,,%,DefiLlama hacks database,https://defillama.com/hacks
+water,US water systems targeted in July cyberattacks,100,July 2026,,,,systems (100+),"CISA, via SecurityWeek",https://www.securityweek.com/cisa-over-100-internet-exposed-water-systems-targeted-in-july-cyberattacks/
 ukattacks,Publicly known cyberattacks on UK organisations,76,"2026, to 9 Dec",,,,attacks,FM Cybersecurity UK register,https://fmcybersecurity.com/en/insights/attacks/united-kingdom/
