@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track the Hacks: cyberattacks, data breaches and outages, logged daily</title>
-<meta name="description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day.">
+<meta name="description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Track the Hacks">
-<meta property="og:description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day.">
+<meta property="og:description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.">
 <meta property="og:url" content="https://johnnyhall81.github.io/track-the-hacks/">
 <meta property="og:image" content="https://johnnyhall81.github.io/track-the-hacks/og.png">
 <meta property="og:image:width" content="1200">
@@ -124,7 +124,7 @@ footer p{margin:6px 0}
 <main class="wrap">
   <div class="intro">
     <h1 id="headline">Cyberattacks, data breaches and outages, logged every day</h1>
-    <p class="dek">A running, sourced record of incidents affecting banks, public services, travel, utilities, shops and online services, in the UK and around the world. Updated four times a day.</p>
+    <p class="dek">A running, sourced record of incidents affecting banks, public services, travel, utilities, shops and online services, in the UK and around the world. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.</p>
     <div class="stats" id="stats">
       <div class="stat"><div class="n skel">–</div><div class="l">Incidents in the last 7 days</div></div>
       <div class="stat"><div class="n skel">–</div><div class="l">In the UK, last 7 days</div></div>
@@ -294,6 +294,11 @@ footer p{margin:6px 0}
       $('upd-top').textContent = 'Updated ' + s;
       $('updated').textContent = 'Last updated ' + s + ' (UK time)';
     }
+    const ukH = +new Date().toLocaleString('en-GB', {hour: '2-digit', hour12: false, timeZone: 'Europe/London'}) % 24;
+    const nextH = [6, 11, 16, 21].find((h) => h > ukH);
+    const nxt = 'Next update around ' + (nextH === undefined ? '06:00 tomorrow' : String(nextH).padStart(2, '0') + ':00') + ' (UK time)';
+    $('upd-top').textContent += (updated ? ' · ' : '') + nxt;
+    $('updated').textContent += (updated ? ' · ' : '') + nxt;
     const ukw = wk.filter(isUK).length;
     $('headline').textContent = `${wk.length} cyber incidents reported in the past week, ${ukw} of them in the UK`;
     const st = document.querySelectorAll('#stats .n');
