@@ -67,6 +67,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 #trendchart rect.hit{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fig{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fig .v{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--ink)}
+.fig .v small{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-left:4px}
+.fig .l{margin:4px 0 2px;font-size:.92rem}
+.fig .p{font-size:.8rem;color:var(--muted);margin:0}
+.fig .src{display:inline-block;margin-top:6px}
 .list{border-top:1px solid var(--line)}
 .item{padding:14px 0;border-bottom:1px solid var(--line)}
 .item .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:3px}
@@ -191,6 +198,19 @@ footer p{margin:6px 0}
     </div>
   </section>
 
+
+  <section id="warnings">
+    <h2>Who's raising the alarm</h2>
+    <p class="sub">Recent warnings from regulators, government and industry figures, newest first. Each links to its source.</p>
+    <div class="list" id="warn-list"></div>
+    <button class="btn" id="warn-more" hidden>Show more</button>
+  </section>
+
+  <section id="figures">
+    <h2>Key figures</h2>
+    <p class="sub">Headline numbers from published reports. Each links to its source.</p>
+    <div class="figs" id="figs"></div>
+  </section>
 
   <section id="method">
     <h2>About this record</h2>
@@ -414,6 +434,42 @@ footer p{margin:6px 0}
       $('aisplit').append(row);
     });
   }).catch(() => { $('headline').textContent = 'The data could not be loaded. Please refresh the page.'; });
+
+  // Warnings
+  get('warnings.csv').then((t) => {
+    const rows = parseCSV(t).filter((r) => /^\d{4}-\d{2}-\d{2}/.test(r.date) && r.warning).sort((a, b) => b.date.localeCompare(a.date));
+    if (!rows.length) { $('warnings').hidden = true; return; }
+    const draw = (r) => {
+      const it = el('div', 'item'), m = el('div', 'meta');
+      m.append(el('span', null, fmt(day(r.date))), el('span', null, r.region), el('span', 'tag', r.type));
+      const p = el('p', 'what');
+      p.append(el('b', null, r.authority + ': '), document.createTextNode(r.warning + ' '));
+      if (r.url) { let h = ''; try { h = new URL(r.url).hostname.replace(/^www\./, ''); } catch (e) {} const a = el('a', 'src', (h || 'Source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
+      it.append(m, p); return it;
+    };
+    let n = 6; const list = $('warn-list'), btn = $('warn-more');
+    const render = () => { list.replaceChildren(...rows.slice(0, n).map(draw)); btn.hidden = rows.length <= n; };
+    btn.onclick = () => { n += 6; render(); }; render();
+  });
+
+  // Key figures
+  get('indicators.csv').then((t) => {
+    const rows = parseCSV(t).filter((r) => r.indicator && r.latest !== '');
+    if (!rows.length) { $('figures').hidden = true; return; }
+    $('figs').replaceChildren(...rows.map((r) => {
+      const f = el('div', 'fig'), v = el('div', 'v'), num = Number(r.latest), u = r.unit || '';
+      const n = isNaN(num) ? r.latest : num.toLocaleString('en-GB');
+      if (u === '£m') v.textContent = '£' + n + 'm';
+      else if (u === '%') v.textContent = n + '%';
+      else { v.textContent = n; if (u) v.append(el('small', null, u)); }
+      f.append(v, el('p', 'l', r.indicator));
+      let per = r.latest_period || '';
+      if (r.change_pct && r.previous_period) per += (per ? ' · ' : '') + (+r.change_pct > 0 ? '+' : '') + r.change_pct + '% on ' + r.previous_period;
+      if (per) f.append(el('p', 'p', per));
+      if (r.url) { const a = el('a', 'src', (r.source || 'Source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; f.append(a); }
+      return f;
+    }));
+  });
 })();
 </script>
 </body>
