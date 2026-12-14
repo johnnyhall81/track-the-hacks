@@ -60,14 +60,16 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .chart text{font:12px var(--sans);fill:var(--muted)}
 .weekbox{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .weekbox .read{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
-.weekbox .read b{font-size:1rem}
+.weekbox .read b{font-size:1rem;flex-basis:100%}
 .weekbox .read span{font-size:.92rem;color:var(--muted)}
 .weekbox .read .w{color:var(--blue);font-weight:700}
 .weekbox .read .u{color:var(--amber);font-weight:700}
 .weekbox .read button.pick{font:inherit;font-size:.92rem;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .weekbox .read button.pick[aria-expanded="true"]{text-decoration-style:solid}
 .weekbox .read button.pick:disabled{cursor:default;text-decoration:none}
-.weekbox .lh{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.weekbox .lh{display:flex;align-items:baseline;gap:12px;font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.weekbox .lh .more,.weekbox .hide-end{font-size:.85rem}
+.weekbox .hide-end{display:block;margin:10px 0 0}
 #trendchart rect.hit{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
@@ -395,16 +397,24 @@ footer p{margin:6px 0}
       const ws = wkStarts[i], rows = since.filter((r) => r._t >= ws && r._t < ws + 7 * DAY);
       const read = el('div', 'read');
       const out = el('div');
+      const close = (back) => {
+        read.querySelectorAll('button.pick').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+        out.replaceChildren();
+        if (back) wb.scrollIntoView({block: 'center'});
+      };
       const pick = (cls, label, sel, title) => {
         const b = el('button', 'pick ' + cls, label); b.setAttribute('aria-expanded', 'false'); b.disabled = !sel.length;
         b.onclick = () => {
           const open = b.getAttribute('aria-expanded') === 'true';
-          read.querySelectorAll('button.pick').forEach((x) => x.setAttribute('aria-expanded', 'false'));
-          out.replaceChildren();
+          close(false);
           if (open) return;
           b.setAttribute('aria-expanded', 'true');
+          const head = el('p', 'lh'), hide = el('button', 'more', 'Hide');
+          hide.onclick = () => close(false);
+          head.append(el('span', null, title), hide);
           const l = el('div', 'list'); l.style.marginTop = '6px'; sel.forEach((r) => l.append(item(r)));
-          out.append(el('p', 'lh', title), l);
+          out.append(head, l);
+          if (sel.length > 3) { const end = el('button', 'more hide-end', 'Hide these incidents ↑'); end.onclick = () => close(true); out.append(end); }
         };
         return b;
       };
