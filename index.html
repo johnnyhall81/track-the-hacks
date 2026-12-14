@@ -309,7 +309,7 @@ footer p{margin:6px 0}
     const shade = (n) => n === 0 ? HEAT[0] : HEAT[Math.min(5, 1 + Math.floor(4 * Math.sqrt((n - 1) / Math.max(1, mx - 1)) + 1e-6))];
     let s = `<svg width="${W}" height="${H}" role="img" aria-label="Calendar of incidents reported per day since July 2026">`;
     let dl = `<svg width="34" height="${H}">`;
-    ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].forEach((t, i) => { if (t) dl += `<text x="28" y="${mt + i * cs + cs / 2 + 4}" text-anchor="end">${t}</text>`; });
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((t, i) => { if (t) dl += `<text x="28" y="${mt + i * cs + cs / 2 + 4}" text-anchor="end">${t}</text>`; });
     $('heat-days').innerHTML = dl + '</svg>';
     let lastM = -1;
     for (let w = 0; w < nW; w++) {
