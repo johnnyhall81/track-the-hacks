@@ -64,6 +64,10 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .weekbox .read span{font-size:.92rem;color:var(--muted)}
 .weekbox .read .w{color:var(--blue);font-weight:700}
 .weekbox .read .u{color:var(--amber);font-weight:700}
+.weekbox .read button.pick{font:inherit;font-size:.92rem;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.weekbox .read button.pick[aria-expanded="true"]{text-decoration-style:solid}
+.weekbox .read button.pick:disabled{cursor:default;text-decoration:none}
+.weekbox .lh{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 #trendchart rect.hit{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
@@ -152,7 +156,7 @@ footer p{margin:6px 0}
 
   <section id="trend">
     <h2>Week by week</h2>
-    <p class="sub">Incidents reported each week, worldwide and in the UK. Tap or hover anywhere on the chart to see that week.</p>
+    <p class="sub">Incidents reported each week, worldwide and in the UK. Tap or hover anywhere on the chart to see that week, then tap a number to list its incidents.</p>
     <div class="panel chart">
       <div id="trendchart"></div>
       <div class="weekbox" id="weekbox"></div>
@@ -390,11 +394,25 @@ footer p{margin:6px 0}
       tu.setAttribute('cx', x(i)); tu.setAttribute('cy', y(uk[i])); tu.setAttribute('opacity', '1');
       const ws = wkStarts[i], rows = since.filter((r) => r._t >= ws && r._t < ws + 7 * DAY);
       const read = el('div', 'read');
-      read.append(el('b', null, `Week of ${fmt(ws, {month: 'long'})}`), el('span', 'w', `${all[i]} worldwide`), el('span', 'u', `${uk[i]} in the UK`));
-      const btn = el('button', 'more', 'See these incidents'); read.append(btn);
-      const lst = el('div', 'list'); lst.hidden = true; lst.style.marginTop = '8px';
-      btn.onclick = () => { lst.hidden = !lst.hidden; btn.textContent = lst.hidden ? 'See these incidents' : 'Hide'; if (!lst.childNodes.length) rows.forEach((r) => lst.append(item(r))); };
-      wb.replaceChildren(read, lst);
+      const out = el('div');
+      const pick = (cls, label, sel, title) => {
+        const b = el('button', 'pick ' + cls, label); b.setAttribute('aria-expanded', 'false'); b.disabled = !sel.length;
+        b.onclick = () => {
+          const open = b.getAttribute('aria-expanded') === 'true';
+          read.querySelectorAll('button.pick').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+          out.replaceChildren();
+          if (open) return;
+          b.setAttribute('aria-expanded', 'true');
+          const l = el('div', 'list'); l.style.marginTop = '6px'; sel.forEach((r) => l.append(item(r)));
+          out.append(el('p', 'lh', title), l);
+        };
+        return b;
+      };
+      const wk7 = fmt(ws), ukRows = rows.filter(isUK);
+      read.append(el('b', null, `Week of ${fmt(ws, {month: 'long'})}`),
+        pick('w', `${all[i]} worldwide`, rows, `${rows.length} incident${rows.length === 1 ? '' : 's'} worldwide, week of ${wk7}`),
+        pick('u', `${uk[i]} in the UK`, ukRows, `${ukRows.length} UK incident${ukRows.length === 1 ? '' : 's'}, week of ${wk7}`));
+      wb.replaceChildren(read, out);
     };
     const trendSvg = $('trendchart').querySelector('svg');
     trendSvg.addEventListener('click', (e) => { const h = e.target.closest('rect.hit'); if (h) showWeek(+h.dataset.i); });
