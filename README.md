@@ -5,6 +5,6 @@ A running, sourced record of cyberattacks, data breaches and IT outages affectin
 **Live site:** https://johnnyhall81.github.io/track-the-hacks/
 
 ## Data
-The page reads its data live from https://github.com/johnnyhall81/ai-early-warning/tree/main/data (refreshed four times a day).
+All figures come from the CSV files in `data/` (incidents, warnings, indicators, markets, domains, brief, updated.txt), refreshed four times a day.
 
 Severity ratings and assessments are editorial judgements, not official positions. Every item links to its source. Suggestions and corrections are welcome — open an issue.
