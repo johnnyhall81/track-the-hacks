@@ -79,7 +79,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .fig .v small{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-left:4px}
 .fig .l{margin:4px 0 2px;font-size:.92rem}
 .fig .p{font-size:.8rem;color:var(--muted);margin:0}
-.fig .src{display:inline-block;margin-top:6px}
+.fig .src{display:inline-block;margin-top:6px;white-space:normal;overflow-wrap:anywhere}
 .list{border-top:1px solid var(--line)}
 .item{padding:14px 0;border-bottom:1px solid var(--line)}
 .item .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:3px}
@@ -499,6 +499,7 @@ footer p{margin:6px 0}
       const f = el('div', 'fig'), v = el('div', 'v'), num = Number(r.latest), u = r.unit || '';
       const n = isNaN(num) ? r.latest : num.toLocaleString('en-GB');
       if (u === '£m') v.textContent = '£' + n + 'm';
+      else if (u === '£bn') v.textContent = '£' + n + 'bn';
       else if (u === '%') v.textContent = n + '%';
       else { v.textContent = n; if (u) v.append(el('small', null, u)); }
       f.append(v, el('p', 'l', r.indicator));
