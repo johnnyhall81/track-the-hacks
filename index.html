@@ -79,8 +79,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .fig .v small{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-left:4px}
 .fig .l{margin:4px 0 2px;font-size:.92rem}
 .fig .p{font-size:.8rem;color:var(--muted);margin:0}
-.tv-wrap{border:1px solid var(--line);border-radius:12px;padding:8px;min-height:580px}
-.tv-wrap .tradingview-widget-copyright{font-size:.78rem;color:var(--muted);padding:4px 8px}
 .fig .src{display:inline-block;margin-top:6px;white-space:normal;overflow-wrap:anywhere}
 .list{border-top:1px solid var(--line)}
 .item{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -220,46 +218,6 @@ footer p{margin:6px 0}
     <div class="figs" id="figs"></div>
   </section>
 
-  <section id="ai-stocks">
-    <h2>AI stocks</h2>
-    <p class="sub">How the biggest AI companies' shares are moving, over the past month. Pick a company to see its chart. Live prices from TradingView; US prices may be delayed.</p>
-    <div class="tv-wrap">
-      <div class="tradingview-widget-container">
-        <div class="tradingview-widget-container__widget"></div>
-        <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Market data by TradingView</a></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-        {
-          "colorTheme": "light",
-          "dateRange": "1M",
-          "showChart": true,
-          "locale": "en",
-          "width": "100%",
-          "height": 560,
-          "largeChartUrl": "",
-          "isTransparent": true,
-          "showSymbolLogo": true,
-          "showFloatingTooltip": true,
-          "tabs": [
-            {
-              "title": "AI stocks",
-              "originalTitle": "AI stocks",
-              "symbols": [
-                {"s": "NASDAQ:NVDA", "d": "Nvidia"},
-                {"s": "NASDAQ:MSFT", "d": "Microsoft"},
-                {"s": "NASDAQ:GOOGL", "d": "Alphabet (Google)"},
-                {"s": "NASDAQ:META", "d": "Meta"},
-                {"s": "NYSE:TSM", "d": "TSMC (chips)"},
-                {"s": "NASDAQ:ASML", "d": "ASML (chip machines)"},
-                {"s": "NASDAQ:ARM", "d": "Arm (chip designs)"},
-                {"s": "NASDAQ:PLTR", "d": "Palantir"}
-              ]
-            }
-          ]
-        }
-        </script>
-      </div>
-    </div>
-  </section>
 
   <section id="method">
     <h2>About this record</h2>
