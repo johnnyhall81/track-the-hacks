@@ -247,7 +247,7 @@ def s_quote(im, sc, t, dur):
 def s_cta(im, sc, t, dur):
     d = ImageDraw.Draw(im)
     d.text((W // 2, 470), sc.get('title', 'FULL TRACKER').upper(), font=fit(d, sc.get('title', 'FULL TRACKER').upper(), BLACK, 120, W - 140), fill=WHITE, anchor='mm')
-    url = sc.get('url', 'johnnyhall81.github.io/track-the-hacks')
+    url = sc.get('url', 'trackthehacks.com')
     d.rounded_rectangle([90, 580, W - 90, 700], radius=18, fill=CARD, outline=RED, width=3)
     d.text((W // 2, 640), url, font=fit(d, url, SEMI, 46, W - 240), fill=WHITE, anchor='mm')
     q = (t - cue(sc['say'], dur, sc.get('button_cue', 'Follow'), dur * 0.5) + 0.1) / 0.3

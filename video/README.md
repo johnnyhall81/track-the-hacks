@@ -69,8 +69,8 @@ For people who got the email, or are worried they might. It answers four questio
 3. On the `videos` branch, add `<slug>.mp4` and `<slug>.txt` (the caption), delete files older than 7 days, and update its README. Never force-push. Public URL: `https://raw.githubusercontent.com/johnnyhall81/track-the-hacks/videos/<slug>.mp4` (check it returns HTTP 200).
 4. Buffer: `upload_asset` with that URL, then wait for `ready`. Then make one `create_post` per channel with `schedulingType` "automatic", `mode` "shareNow":
    **YouTube allows only one post a day through Buffer.** The morning `daily`/`weekly` video always takes the YouTube slot, so `explainer`, `scam` and `breaking` videos go to **TikTok and Instagram only**. Skip the YouTube post for them; that is expected, not a failure.
-   - YouTube `6b2273bdb77058c040e456fc`: caption + "\n\nFull tracker and sources: https://johnnyhall81.github.io/track-the-hacks\n\n" + hashtags; `metadata.youtube` {type "short", title, categoryId "25", isAiGenerated true, madeForKids false, privacy "public"}.
-   - TikTok `6b2279c8b77058c040e4926e`: caption + "\n\nFull tracker and sources: johnnyhall81.github.io/track-the-hacks\n\n" + hashtags; `metadata.tiktok` {title ≤ 90 chars, isAiGenerated true}.
+   - YouTube `6b2273bdb77058c040e456fc`: caption + "\n\nFull tracker and sources: https://trackthehacks.com\n\n" + hashtags; `metadata.youtube` {type "short", title, categoryId "25", isAiGenerated true, madeForKids false, privacy "public"}.
+   - TikTok `6b2279c8b77058c040e4926e`: caption + "\n\nFull tracker and sources: trackthehacks.com\n\n" + hashtags; `metadata.tiktok` {title ≤ 90 chars, isAiGenerated true}.
    - Instagram `6b227db4b77058c040e4c0ce`: caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags; `metadata.instagram` {type "reel", shouldShareToFeed true, isAiGenerated true}.
    Then confirm with `list_posts` that each post is `sent`.
 

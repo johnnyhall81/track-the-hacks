@@ -2,7 +2,7 @@
 
 A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day.
 
-**Live site:** https://johnnyhall81.github.io/track-the-hacks/
+**Live site:** https://trackthehacks.com/
 
 ## Data
 All figures come from the CSV files in `data/` (incidents, warnings, indicators, markets, domains, brief, updated.txt), refreshed four times a day.
