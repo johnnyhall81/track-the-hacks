@@ -476,6 +476,7 @@ footer p{margin:6px 0}
     // Search
     const catSel = $('cat');
     Object.entries(CAT).forEach(([k, v]) => { if (inc.some((r) => r.sector === k)) { const o = el('option', null, v); o.value = k; catSel.append(o); } });
+    [...new Set(inc.map((r) => r.sector).filter((s) => s && !(s in CAT)))].sort().forEach((k) => { const o = el('option', null, k); o.value = k; catSel.append(o); });
     const typeSel = $('atype');
     TYPES.forEach((k) => { if (inc.some((r) => r.attack_type === k)) { const o = el('option', null, TYPE[k] || k); o.value = k; typeSel.append(o); } });
     const run = () => {
