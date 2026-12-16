@@ -1,0 +1,43 @@
+{
+  "slug": "tth-affected-the-range-2026-12-16",
+  "kind": "explainer",
+  "date_label": "Wed 16 Dec 2026",
+  "max_seconds": 50,
+  "title": "The Range, Wilko and Homebase data breach: were you affected? What to do now",
+  "caption": "Shopped at The Range, Wilko or Homebase? Owner CDS Superstores says names, emails, phone numbers and delivery addresses may have been accessed, plus partial card numbers at The Range. Full card and bank details were not affected. Here's what to do now, and the scam messages to watch for.",
+  "hashtags": ["#databreach", "#TheRange", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {"type": "hook", "chip": "DATA BREACH", "chip_color": "red", "number": "THE RANGE", "sub": "+ Wilko & Homebase",
+     "label": "Were you affected?", "meter_level": "severe",
+     "say": "The Range, Wilko and Homebase say customer details may have been accessed. Were you affected? Here's what to do."},
+    {"type": "cards", "chip": "What may have been accessed", "color": "red",
+     "cards": [
+       {"label": "Names & emails", "icon": "mail", "cue": "names"},
+       {"label": "Phone numbers", "icon": "phone", "cue": "phone"},
+       {"label": "Delivery addresses", "icon": "home", "cue": "delivery"},
+       {"label": "Partial card numbers", "sub": "The Range only, with expiry dates", "icon": "card", "color": "amber", "cue": "partial"},
+       {"label": "Full card & bank", "sub": "details not affected", "icon": "bank", "color": "green", "tag": "SAFE", "cue": "Full"}
+     ],
+     "source": "CDS Superstores email to customers, via ITV News",
+     "say": "Owner CDS Superstores says names, emails, phone numbers and delivery addresses may have been accessed. At The Range, partial card numbers and expiry dates too. Full card and bank details were not affected."},
+    {"type": "cards", "chip": "Do this now", "chip_icon": "shield", "color": "blue",
+     "headline": {"line1": "Three steps.", "line2": "Two minutes.", "line2_color": "blue"},
+     "cards": [
+       {"big": "1", "label": "Check your statements", "sub": "Report anything you don't recognise", "cue": "check"},
+       {"big": "2", "label": "Don't click email links", "sub": "Type the shop's address yourself", "cue": "click"},
+       {"big": "3", "label": "No need to cancel cards", "sub": "Full card details weren't taken", "cue": "cancel"}
+     ],
+     "say": "One. Check your bank statements, and report anything you don't recognise. Two. Don't click links in emails. Type the shop's address yourself. Three. There's no need to cancel your card."},
+    {"type": "message", "chip": "Scams to watch for", "sender": "Refund Team", "channel": "Text message",
+     "text": "Your refund of £24.99 is pending. Confirm your card within 24 hrs at refund-uk.example",
+     "highlights": ["£24.99", "within 24 hrs", "refund-uk.example"],
+     "flags": [
+       {"icon": "money", "text": "Money you weren't expecting", "cue": "money"},
+       {"icon": "clock", "text": "A deadline to rush you", "cue": "deadline"},
+       {"icon": "link", "text": "A link that isn't the shop's site", "cue": "link"}
+     ],
+     "say": "After breaches like this, criminals often send fake refund messages. Watch for money you weren't expecting, a deadline, and a link that isn't the shop's site."},
+    {"type": "cta", "button": "Follow for breach alerts", "button_cue": "Follow",
+     "say": "If in doubt, hang up and call the store yourself. Follow for breach alerts."}
+  ]
+}

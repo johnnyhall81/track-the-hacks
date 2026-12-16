@@ -1,384 +1,324 @@
 #!/usr/bin/env python3
-"""Track the Hacks: render a narrated vertical (1080x1920) news video from a script JSON.
+"""Track the Hacks — render a narrated vertical (1080x1920) video from a script JSON.  (engine v2)
 
-Usage:  python3 video/make_video.py SCRIPT.json OUT_DIR
-Needs:  ffmpeg, Pillow, numpy, soundfile, kokoro-onnx (pip), and the Kokoro model files
-        (downloaded to ~/.cache/tth-tts on first use from the kokoro-onnx GitHub release).
-Writes: OUT_DIR/<slug>.mp4 and OUT_DIR/caption.txt
-See video/README.md for the script format.
+Usage:  python3 video/make_video.py SCRIPT.json OUT_DIR [--preview] [--debug-safezones] [--workers N]
+Writes: OUT_DIR/<slug>.mp4, OUT_DIR/caption.txt, OUT_DIR/contact.png (end state of every scene), OUT_DIR/cover.png
+Needs:  ffmpeg, Playwright + Chromium, Pillow, numpy, soundfile, kokoro-onnx (models download to ~/.cache/tth-tts).
+The look is drawn by video/stage.html (HTML/CSS/SVG, deterministic per frame). Style rules: video/STYLE.md.
+Script format: video/README.md. The previous Pillow renderer is kept as make_video_v1.py.
 """
-import sys, os, json, math, subprocess, shutil, urllib.request
+import sys, os, json, math, re, subprocess, time, argparse
 from concurrent.futures import ProcessPoolExecutor
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONTS = os.path.join(HERE, 'fonts')
-W, H, FPS = 1080, 1920, 30
-PAD = 0.35
+STAGE = os.path.join(HERE, 'stage.html')
 SR = 24000
+GAP = 0.15            # gap between scenes (s)
+TAIL = 0.8            # hold after the last word
+MAX_SPEED = 1.2
 MODEL_DIR = os.path.expanduser('~/.cache/tth-tts')
 MODEL_URLS = {
     'kokoro-v1.0.onnx': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx',
     'voices-v1.0.bin': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin',
 }
+TYPES = {'hook', 'cards', 'stats', 'quote', 'message', 'map', 'cta'}
+KIND = {  # accent colour, default hook chip, music tempo
+    'daily': ('red', 'TODAY IN HACKS', 100), 'weekly': ('red', 'WEEK IN HACKS', 96),
+    'explainer': ('blue', 'DATA BREACH', 86), 'scam': ('amber', 'SCAM ALERT', 92), 'breaking': ('red', 'BREAKING', 118)}
+LEVELS = ['guarded', 'elevated', 'high', 'severe']
 
-BLACK = os.path.join(FONTS, 'InterDisplay-Black.otf')
-BOLD = os.path.join(FONTS, 'Inter-Bold.otf')
-SEMI = os.path.join(FONTS, 'Inter-SemiBold.otf')
-MED = os.path.join(FONTS, 'Inter-Medium.otf')
-ANTON = os.path.join(FONTS, 'Anton-Regular.ttf')
-MONO = os.path.join(FONTS, 'DejaVuSansMono-Bold.ttf')
-
-BG = (10, 12, 16); WHITE = (245, 246, 248); GREY = (150, 156, 168); CARD = (22, 26, 33); LINE = (38, 44, 54)
-COLORS = {'red': (255, 59, 48), 'amber': (255, 184, 0), 'green': (52, 199, 89), 'blue': (10, 132, 255),
-          'white': WHITE, 'grey': GREY}
-RED, AMBER = COLORS['red'], COLORS['amber']
-def C(name, default='red'):
-    return COLORS.get(name or default, COLORS[default])
-
-_fc = {}
-def F(path, size):
-    k = (path, int(size))
-    if k not in _fc: _fc[k] = ImageFont.truetype(path, int(size))
-    return _fc[k]
-
-def ease(x):
-    x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
-def back(x):
-    x = max(0.0, min(1.0, x)); c = 1.70158
-    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
-
+# ---------------- text timing ----------------
 def word_times(text, dur):
     words = text.split()
     wts = [len(w) + 2 + (5 if w[-1] in '.?!' else 3 if w[-1] in ',;:' else 0) for w in words]
-    tot = sum(wts); t = 0; out = []
+    tot = sum(wts) or 1; t = 0; out = []
     for w, x in zip(words, wts):
-        out.append((w, t / tot * dur)); t += x
+        out.append([w, round(t / tot * dur, 3)]); t += x
     return out
 
-def cue(text, dur, keyword, default):
-    if not keyword: return default
-    for w, t in word_times(text, dur):
-        if keyword.lower() in w.lower(): return t
+def pages(words):
+    out, cur = [], []
+    for i, (w, _) in enumerate(words):
+        cur.append(i)
+        if len(cur) >= 3 or (w[-1] in '.,?!;:' and len(cur) >= 2) or (w[-1] in '.?!'):
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+def cue(words, keyword, default):
+    if keyword:
+        k = keyword.lower().strip()
+        for w, t in words:
+            if k in w.lower(): return t
     return default
 
-def fit(d, text, path, size, maxw):
-    while d.textlength(text, font=F(path, size)) > maxw and size > 20: size -= 2
-    return F(path, size)
+# ---------------- UK dot map ----------------
+GB = [(-5.7,50.05),(-5.2,49.96),(-4.1,50.35),(-3.64,50.22),(-3.4,50.6),(-2.45,50.6),(-1.3,50.75),(-0.1,50.8),(1.35,51.1),
+      (1.45,51.38),(0.6,51.5),(1.15,51.78),(1.75,52.48),(1.3,52.93),(0.3,52.85),(0.35,53.1),(0.15,53.6),(-0.08,54.12),
+      (-0.6,54.48),(-1.2,54.7),(-1.6,55.6),(-2.0,55.8),(-2.5,56.0),(-2.6,56.28),(-2.45,56.7),(-2.05,57.15),(-1.78,57.5),
+      (-2.0,57.69),(-3.3,57.72),(-4.2,57.5),(-3.8,57.85),(-3.05,58.45),(-3.03,58.64),(-3.37,58.67),(-5.0,58.62),
+      (-5.3,58.2),(-5.7,57.6),(-5.6,57.0),(-6.2,56.7),(-5.5,56.4),(-5.6,55.4),(-5.8,55.3),(-5.1,55.6),(-4.9,55.9),
+      (-4.6,55.5),(-5.0,55.0),(-5.1,54.65),(-4.4,54.75),(-3.6,54.95),(-3.2,54.9),(-3.5,54.5),(-3.2,54.1),(-3.0,53.7),
+      (-3.1,53.35),(-4.0,53.3),(-4.6,53.3),(-4.75,52.8),(-4.1,52.6),(-4.1,52.3),(-4.7,52.1),(-5.3,51.85),(-5.0,51.6),
+      (-4.2,51.55),(-3.2,51.4),(-2.7,51.55),(-3.0,51.25),(-4.2,51.2),(-4.55,50.95),(-5.0,50.55),(-5.5,50.2)]
+IE = [(-7.37,55.38),(-6.0,55.2),(-5.45,54.6),(-5.85,54.1),(-6.1,53.6),(-6.0,53.0),(-6.35,52.2),(-7.0,52.1),(-8.2,51.75),
+      (-9.8,51.45),(-10.3,51.9),(-9.9,52.3),(-9.7,52.55),(-9.4,53.1),(-10.1,53.4),(-9.9,54.2),(-8.6,54.3),(-8.8,54.8),(-8.3,55.2)]
 
-def wrap(d, text, font, maxw):
-    lines, cur = [], ''
-    for w in text.split():
-        t = (cur + ' ' + w).strip()
-        if d.textlength(t, font=font) <= maxw or not cur: cur = t
-        else: lines.append(cur); cur = w
-    if cur: lines.append(cur)
-    return lines
+def _inside(pt, poly):
+    x, y = pt; c = False
+    for i in range(len(poly)):
+        x1, y1 = poly[i]; x2, y2 = poly[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
 
-# ---------------- drawing ----------------
-def background(t):
-    im = Image.new('RGB', (W, H), BG)
-    d = ImageDraw.Draw(im)
-    off = (t * 18) % 90
-    for x in range(0, W + 90, 90): d.line([(x, 0), (x, H)], fill=(17, 20, 26), width=1)
-    for y in range(-90, H + 90, 90): d.line([(0, y + off), (W, y + off)], fill=(17, 20, 26), width=1)
-    glow = Image.new('RGB', (W // 4, H // 4), (0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    cx = W // 8 + math.sin(t * 0.5) * 60; cy = H // 8 + math.cos(t * 0.35) * 80
-    gd.ellipse([cx - 160, cy - 160, cx + 160, cy + 160], fill=(70, 10, 10))
-    glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H))
-    return ImageChops.add(im, glow)
+def ukmap(w=480, h=740, step=14):
+    lon0, lon1, lat0, lat1 = -10.6, 2.0, 49.8, 58.9
+    k = math.cos(math.radians(54.5)); s = min(w / ((lon1 - lon0) * k), h / (lat1 - lat0))
+    out = []
+    for py in range(0, h, step):
+        for px in range(0, w, step):
+            lon = lon0 + px / s / k; lat = lat1 - py / s
+            uk = _inside((lon, lat), GB); ie = not uk and _inside((lon, lat), IE)
+            if ie and lat > 54.05 and lon > -8.1 and not (lon < -7.25 and lat > 54.55): uk, ie = True, False
+            if uk or ie:
+                out.append(f'<circle cx="{px}" cy="{py}" r="{step*.3:.1f}" fill="{"#FF3B30" if uk else "#8D96A6"}" opacity="{.85 if uk else .18}"/>')
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(out)}</svg>'
 
-def chrome(im, gt, total, datelabel):
-    d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 10], fill=(30, 34, 42))
-    d.rectangle([0, 0, int(W * min(1, gt / total)), 10], fill=RED)
-    pulse = 0.55 + 0.45 * (0.5 + 0.5 * math.sin(gt * 6)); r = 13
-    d.ellipse([70, 112 - r, 70 + 2 * r, 112 + r], fill=tuple(int(c * pulse) for c in RED))
-    d.text((112, 112), 'TRACK THE HACKS', font=F(BLACK, 44), fill=WHITE, anchor='lm')
-    d.text((W - 70, 112), datelabel.upper(), font=fit(d, datelabel.upper(), MONO, 26, 380), fill=GREY, anchor='rm')
-    d.line([(70, 160), (W - 70, 160)], fill=LINE, width=2)
-
-def chip(d, text, col):
-    f = fit(d, text.upper(), MONO, 32, W - 200)
-    w = d.textlength(text.upper(), font=f)
-    d.rounded_rectangle([70, 220, 70 + w + 44, 278], radius=10, fill=col)
-    d.text((92, 249), text.upper(), font=f, fill=(10, 10, 12), anchor='lm')
-
-def card(im, y, big, label, sub, t0, t, col, h):
-    p = ease((t - t0) / 0.35)
-    if p <= 0: return
-    layer = Image.new('RGBA', (W - 140, h + 4), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    d.rounded_rectangle([0, 0, W - 141, h], radius=22, fill=CARD + (255,), outline=LINE + (255,), width=2)
-    d.rectangle([0, 0, 10, h], fill=col + (255,))
-    lx = 44
-    if big:
-        bf = fit(d, big, ANTON, 104, 260)
-        d.text((40, h // 2), big, font=bf, fill=col + (255,), anchor='lm')
-        lx = 40 + max(200, int(d.textlength(big, font=bf))) + 34
-    maxw = W - 140 - lx - 30
-    lf = F(BOLD, 44)
-    lines = wrap(d, label, lf, maxw)
-    if len(lines) > 2: lf = F(BOLD, 38); lines = wrap(d, label, lf, maxw)
-    sl = wrap(d, sub, F(MED, 32), maxw) if sub else []
-    lh = lf.size + 10
-    tot = len(lines) * lh + len(sl) * 42
-    yy = h // 2 - tot // 2
-    for ln in lines: d.text((lx, yy), ln, font=lf, fill=WHITE + (255,)); yy += lh
-    for ln in sl: d.text((lx, yy + 4), ln, font=F(MED, 32), fill=GREY + (255,)); yy += 42
-    layer.putalpha(layer.getchannel('A').point(lambda v: int(v * p)))
-    im.paste(layer, (int(70 + (1 - p) * 500), y), layer)
-
-def big_text(d, xy, text, size, col, p, anchor='mm', maxw=W - 140):
-    if p <= 0: return
-    f = fit(d, text, ANTON, size, maxw)
-    s = f.size * (0.6 + 0.4 * back(p))
-    d.text(xy, text, font=F(ANTON, s), fill=col, anchor=anchor)
-
-def captions(im, text, dur, t):
-    wt = word_times(text, dur)
-    pages, cur = [], []
-    for i, (w, s) in enumerate(wt):
-        cur.append(i)
-        if len(cur) >= 4 or (w[-1] in '.,?!;:' and len(cur) >= 2): pages.append(cur); cur = []
-    if cur: pages.append(cur)
-    act = max([i for i, (w, s) in enumerate(wt) if s <= t] or [0])
-    page = next(p for p in pages if act in p)
-    d = ImageDraw.Draw(im)
-    f = F(BLACK, 68); sp = 22; maxw = W - 200
-    lines = [[]]; lw = 0
-    for i in page:
-        w = d.textlength(wt[i][0].upper(), font=f)
-        if lw + w > maxw and lines[-1]: lines.append([]); lw = 0
-        lines[-1].append(i); lw += w + sp
-    y = 1390 - (len(lines) - 1) * 44
-    for ln in lines:
-        tw = sum(d.textlength(wt[i][0].upper(), font=f) for i in ln) + sp * (len(ln) - 1)
-        x = (W - tw) / 2
-        for i in ln:
-            w = wt[i][0].upper()
-            d.text((x, y), w, font=f, fill=AMBER if i == act else WHITE, anchor='lm', stroke_width=8, stroke_fill=(0, 0, 0))
-            x += d.textlength(w, font=f) + sp
-        y += 88
-
-# --------------- scene types ---------------
-def headline(d, sc, t):
-    """Optional headline: {'big': '20', 'text': 'BREACHES', 'sub': '...'} or {'line1','line2','line2_color'}"""
-    hd = sc.get('headline') or {}
-    if 'big' in hd:
-        big_text(d, (70, 300), hd['big'], 300, WHITE, t / 0.35, anchor='la', maxw=420)
-        nx = 70 + d.textlength(hd['big'], font=fit(d, hd['big'], ANTON, 300, 420)) + 40
-        if t > 0.2:
-            d.text((nx, 470), hd.get('text', '').upper(), font=fit(d, hd.get('text', '').upper(), BLACK, 92, W - 70 - nx), fill=WHITE, anchor='lm')
-            if hd.get('sub'): d.text((nx + 4, 560), hd['sub'], font=F(MED, 40), fill=GREY, anchor='lm')
-        return 700
-    if 'line1' in hd:
-        d.text((70, 370), hd['line1'].upper(), font=fit(d, hd['line1'].upper(), BLACK, 110, W - 140), fill=WHITE, anchor='lm')
-        if hd.get('line2') and t > 0.25:
-            d.text((70, 490), hd['line2'].upper(), font=fit(d, hd['line2'].upper(), BLACK, 110, W - 140), fill=C(hd.get('line2_color'), 'red'), anchor='lm')
-        return 640 if hd.get('line2') else 520
-    return 330
-
-def s_hook(im, sc, t, dur):
-    d = ImageDraw.Draw(im)
-    num = str(sc['number'])
-    if num.isdigit():
-        n = int(num); shown = str(int(round(n * ease(t / 1.3))))
-    else: shown = num
-    big_text(d, (W // 2, 640), shown, 420, WHITE, min(1, t / 0.4))
-    if t > 0.3: d.text((W // 2, 900), sc['label'].upper(), font=fit(d, sc['label'].upper(), BLACK, 56, W - 140), fill=GREY, anchor='mm')
-    if sc.get('badge'):
-        t1 = cue(sc['say'], dur, sc.get('badge_cue'), dur * 0.5)
-        q = (t - t1 + 0.15) / 0.3
-        if q > 0:
-            s = 1 + 0.5 * (1 - back(q))
-            txt = sc['badge'].upper(); f = fit(d, txt, BLACK, int(64 * s), int(W * 0.8))
-            bw = int(d.textlength(txt, font=f) + 90 * s); bh = int(130 * s)
-            d.rounded_rectangle([W // 2 - bw // 2, 1050 - bh // 2, W // 2 + bw // 2, 1050 + bh // 2], radius=18, fill=C(sc.get('badge_color'), 'red'))
-            d.text((W // 2, 1050), txt, font=f, fill=WHITE, anchor='mm')
-
-def s_cards(im, sc, t, dur):
-    d = ImageDraw.Draw(im)
-    col = C(sc.get('color'), 'red')
-    chip(d, sc.get('chip', ''), col)
-    y = headline(d, sc, t)
-    cards = sc.get('cards', [])
-    hasbig = any(c.get('big') for c in cards)
-    avail = 1280 - y
-    gap = 20
-    h = min(200 if hasbig else 180, (avail - gap * (len(cards) - 1)) // max(1, len(cards)))
-    n = len(cards)
-    for k, c in enumerate(cards):
-        t0 = cue(sc['say'], dur, c.get('cue'), dur * (0.15 + 0.7 * k / max(1, n))) - 0.2
-        card(im, y + k * (h + gap), c.get('big'), c['label'], c.get('sub'), t0, t, C(c.get('color'), sc.get('color') or 'red'), h)
-
-def s_stats(im, sc, t, dur):
-    d = ImageDraw.Draw(im)
-    chip(d, sc.get('chip', ''), C(sc.get('color'), 'red'))
-    stats = sc['stats'][:2]
-    ys = [560, 990] if len(stats) == 2 else [760]
-    for k, (st, y) in enumerate(zip(stats, ys)):
-        t0 = cue(sc['say'], dur, st.get('cue'), dur * 0.5 * k)
-        p = (t - t0 + 0.3) / 0.35
-        big_text(d, (W // 2, y), st['value'], 300 if k == 0 else 250, C(st.get('color'), 'white' if k == 0 else 'red'), p)
-        if p > 0.5: d.text((W // 2, y + 190 if k == 0 else y + 170), st['label'], font=fit(d, st['label'], SEMI, 42, W - 160), fill=GREY, anchor='mm')
-    if sc.get('source') and t > dur * 0.6:
-        d.text((W // 2, 1235), 'Source: ' + sc['source'], font=F(MONO, 26), fill=GREY, anchor='mm')
-
-def s_quote(im, sc, t, dur):
-    d = ImageDraw.Draw(im)
-    chip(d, sc.get('chip', 'THE WARNING'), C(sc.get('color'), 'red'))
-    p = ease(t / 0.5)
-    lay = Image.new('RGBA', (W - 140, 900), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    f = F(BLACK, 76)
-    lines = wrap(ld, sc['text'], f, W - 260)
-    if len(lines) > 5: f = F(BLACK, 62); lines = wrap(ld, sc['text'], f, W - 260)
-    hh = 250 + len(lines) * (f.size + 16) + 150
-    ld.rounded_rectangle([0, 0, W - 141, hh], radius=28, fill=CARD + (255,), outline=C(sc.get('color'), 'red') + (255,), width=3)
-    ld.text((50, 40), '“', font=F(ANTON, 220), fill=C(sc.get('color'), 'red') + (255,))
-    y = 250
-    for ln in lines: ld.text((50, y), ln, font=f, fill=WHITE + (255,)); y += f.size + 16
-    ld.text((50, y + 30), sc['attribution'], font=fit(ld, sc['attribution'], SEMI, 34, W - 240), fill=GREY + (255,))
-    if sc.get('note'): ld.text((50, y + 76), sc['note'], font=F(MED, 30), fill=GREY + (255,))
-    lay.putalpha(lay.getchannel('A').point(lambda v: int(v * p)))
-    im.paste(lay, (70, int(330 + (1 - p) * 60)), lay)
-
-def s_cta(im, sc, t, dur):
-    d = ImageDraw.Draw(im)
-    d.text((W // 2, 470), sc.get('title', 'FULL TRACKER').upper(), font=fit(d, sc.get('title', 'FULL TRACKER').upper(), BLACK, 120, W - 140), fill=WHITE, anchor='mm')
-    url = sc.get('url', 'johnnyhall81.github.io/track-the-hacks')
-    d.rounded_rectangle([90, 580, W - 90, 700], radius=18, fill=CARD, outline=RED, width=3)
-    d.text((W // 2, 640), url, font=fit(d, url, SEMI, 46, W - 240), fill=WHITE, anchor='mm')
-    q = (t - cue(sc['say'], dur, sc.get('button_cue', 'Follow'), dur * 0.5) + 0.1) / 0.3
-    if q > 0:
-        s = 0.8 + 0.2 * back(q); txt = sc.get('button', 'FOLLOW FOR DAILY UPDATES').upper()
-        f = fit(d, txt, BLACK, int(42 * s), int(640 * s))
-        bw, bh = int(d.textlength(txt, font=f) + 100 * s), int(140 * s)
-        d.rounded_rectangle([W // 2 - bw // 2, 900 - bh // 2, W // 2 + bw // 2, 900 + bh // 2], radius=70, fill=RED)
-        d.text((W // 2, 900), txt, font=f, fill=WHITE, anchor='mm')
-    note = sc.get('note', 'Sources: news reports and official statements, linked at the tracker')
-    d.text((W // 2, 1110), note, font=fit(d, note, MED, 28, W - 140), fill=GREY, anchor='mm')
-
-TYPES = {'hook': s_hook, 'cards': s_cards, 'stats': s_stats, 'quote': s_quote, 'cta': s_cta}
-
-# --------------- pipeline ---------------
+# ---------------- voice ----------------
 def ensure_models():
     os.makedirs(MODEL_DIR, exist_ok=True)
     for name, url in MODEL_URLS.items():
         p = os.path.join(MODEL_DIR, name)
         if not os.path.exists(p) or os.path.getsize(p) < 1_000_000:
-            subprocess.run(['curl', '-sSL', '--retry', '3', '-o', p + '.part', url], check=True)
-            os.replace(p + '.part', p)
+            subprocess.run(['curl', '-sSL', '--retry', '3', '-o', p + '.part', url], check=True); os.replace(p + '.part', p)
     return [os.path.join(MODEL_DIR, n) for n in MODEL_URLS]
 
 def tts(script, build):
     from kokoro_onnx import Kokoro
     import soundfile as sf
-    m, v = ensure_models()
-    k = Kokoro(m, v)
-    voice = script.get('voice', 'bf_emma'); speed = float(script.get('speed', 1.12))
+    k = Kokoro(*ensure_models())
+    voice = script.get('voice', 'bf_emma'); speed = float(script.get('speed', 1.08))
     max_s = float(script.get('max_seconds', 59))
-    for attempt in range(4):
+    while True:
         durs = []
         for i, sc in enumerate(script['scenes']):
-            s, sr = k.create(sc['say'], voice=voice, speed=speed, lang='en-gb')
-            sf.write(f'{build}/vo_{i}.wav', s, sr); durs.append(len(s) / sr)
-        total = sum(d + PAD for d in durs)
-        if total <= max_s or speed >= 1.3: break
-        speed = min(1.3, speed * total / max_s + 0.01)
-    return durs, total, speed
+            a, sr = k.create(sc['say'], voice=voice, speed=speed, lang='en-gb')
+            sf.write(f'{build}/vo_{i}.wav', a, sr); durs.append(len(a) / sr)
+        total = sum(d + GAP for d in durs) + TAIL
+        if total <= max_s or speed >= MAX_SPEED: break
+        speed = min(MAX_SPEED, speed * total / max_s + 0.01)
+    if total > max_s: print(f'WARNING: {total:.1f}s is over max_seconds {max_s:.0f} at the speed cap {MAX_SPEED}: cut words from "say"')
+    return durs, speed
 
-def render_scene(args):
-    i, sc, dur, g0, total, datelabel, build = args
-    n = int(round((dur + PAD) * FPS))
-    tmp = f'{build}/scene_{i:02d}.tmp.mp4'
-    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-crf', '26', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
-    for f in range(n):
-        t = f / FPS
-        p.stdin.write(draw_frame(sc, t, dur, g0 + t, total, datelabel, first=(i == 0)).tobytes())
-    p.stdin.close()
-    if p.wait() != 0: raise RuntimeError(f'ffmpeg failed on scene {i}')
-    os.replace(tmp, f'{build}/scene_{i:02d}.mp4')
-    return n
+# ---------------- timeline ----------------
+def prepare(script, durs, preview=False, debug=False):
+    kind = script.get('kind', 'daily')
+    accent, chip, _ = KIND.get(kind, KIND['daily'])
+    t = 0.0; scenes = []
+    for i, (sc, d) in enumerate(zip(script['scenes'], durs)):
+        s = dict(sc); words = word_times(s['say'], d)
+        s['_words'] = words; s['_pages'] = pages(words); s['_start'] = round(t, 3)
+        s['_len'] = round(d + GAP + (TAIL if i == len(durs) - 1 else 0), 3); t += s['_len']
+        n = len(s.get('cards', []))
+        for k, c in enumerate(s.get('cards', [])):
+            c['_t'] = cue(words, c.get('cue'), d * (0.12 + 0.72 * k / max(1, n)))
+        for k, st in enumerate(s.get('stats', [])):
+            st['_t'] = cue(words, st.get('cue'), d * 0.5 * k)
+        for k, f in enumerate(s.get('flags', [])):
+            f['_t'] = cue(words, f.get('cue'), d * (0.35 + 0.5 * k / max(1, len(s['flags']))))
+        for k, w in enumerate(s.get('world', [])):
+            w['_t'] = cue(words, w.get('cue'), d * (0.45 + 0.1 * k))
+        s['_hl_t'] = [cue(words, None, 0.5 + 0.45 * k) for k in range(len(s.get('highlights', [])))]
+        if s['type'] == 'hook':
+            lvl = s.get('meter_level')
+            if lvl is None and 'threat level' in str(s.get('badge', '')).lower():
+                lvl = next((j for j, n in enumerate(LEVELS) if n in s['badge'].lower()), None)
+            if isinstance(lvl, str): lvl = LEVELS.index(lvl.lower())
+            s['meter_level'] = lvl
+            s['_badge_t'] = cue(words, s.get('badge_cue'), 0.3) if lvl is None else 0.25
+            lab = s.get('label', '')
+            if lab.endswith('?') and ' ' in lab:  # last words in amber
+                a, b = lab.rsplit(' ', 1); s['label_html'] = f'{a}<br><span style="color:#FFB020">{b}</span>'
+        if s['type'] == 'cta':
+            s['_button_t'] = cue(words, s.get('button_cue', 'Follow'), d * 0.5)
+        scenes.append(s)
+    return {'scenes': scenes, 'total': round(t, 3), 'accent': script.get('accent', accent), 'hook_chip': chip,
+            'date_label': script.get('date_label', ''), 'ukmap': ukmap(), 'debug': debug}
 
-def draw_frame(sc, t, dur, gt, total, datelabel, first=False):
-    im = background(gt)
-    TYPES[sc['type']](im, sc, t, dur)
-    chrome(im, gt, total, datelabel)
-    if t < dur + 0.1: captions(im, sc['say'], dur, t)
-    if t < 0.12 and not first:
-        im = Image.blend(im, Image.new('RGB', (W, H), (255, 255, 255)), (1 - t / 0.12) * 0.35)
-    return im
+# ---------------- frames ----------------
+def _render_range(args):
+    data, f0, f1, fps, scale, out = args
+    from playwright.sync_api import sync_playwright
+    w, h = int(1080 * scale), int(1920 * scale)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(fps), '-c:v', 'mjpeg', '-i', '-',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-r', str(fps), out], stdin=subprocess.PIPE)
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=['--disable-gpu', '--force-color-profile=srgb'])
+        pg = b.new_page(viewport={'width': 1080, 'height': 1920}, device_scale_factor=scale)
+        pg.goto('file://' + STAGE); pg.evaluate('document.fonts.ready'); pg.evaluate('d => build(d)', data)
+        for f in range(f0, f1):
+            pg.evaluate('([t,f]) => renderAt(t,f)', [f / fps, f])
+            enc.stdin.write(pg.screenshot(type='jpeg', quality=92, clip={'x': 0, 'y': 0, 'width': 1080, 'height': 1920}))
+        b.close()
+    enc.stdin.close()
+    if enc.wait() != 0: raise RuntimeError('ffmpeg failed on ' + out)
+    return out
 
-def music(n, seed=1):
+def stills(data, out_dir):
+    """contact.png (end state of each scene) and cover.png (the hook, settled)."""
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    import io
+    shots = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+        pg.goto('file://' + STAGE); pg.evaluate('document.fonts.ready'); pg.evaluate('d => build(d)', data)
+        for s in data['scenes']:
+            pg.evaluate('([t,f]) => renderAt(t,f)', [s['_start'] + s['_len'] - (TAIL if s is data['scenes'][-1] else 0) - 0.1, 0])
+            shots.append(Image.open(io.BytesIO(pg.screenshot(type='png'))).convert('RGB'))
+        s0 = data['scenes'][0]
+        pg.evaluate('([t,f]) => renderAt(t,f)', [min(1.2, s0['_len'] - 0.2), 0])
+        pg.screenshot(path=os.path.join(out_dir, 'cover.png'))
+        b.close()
+    cols = min(5, len(shots)); rows = (len(shots) + cols - 1) // cols
+    sheet = Image.new('RGB', (270 * cols, 480 * rows))
+    for k, im in enumerate(shots): sheet.paste(im.resize((270, 480)), ((k % cols) * 270, (k // cols) * 480))
+    sheet.save(os.path.join(out_dir, 'contact.png'))
+
+# ---------------- sound ----------------
+def _env(n, a, d):
     import numpy as np
+    t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+
+def bell(f, dur=1.2, amp=0.25):
+    import numpy as np
+    n = int(dur * SR); t = np.arange(n) / SR
+    return amp * _env(n, 0.004, dur / 4) * (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2.01 * f * t) + 0.12 * np.sin(2 * np.pi * 3.98 * f * t))
+
+def score(data, kind, n):
+    """Original score: sub pulse, ticks, a minor pad and a 4-note motif (A C E D). Lifts on action scenes; resolves at the end."""
+    import numpy as np
+    rng = np.random.default_rng(7)
+    bpm = KIND.get(kind, KIND['daily'])[2]; beat = 60 / bpm
     t = np.arange(n) / SR; T = n / SR
-    bpm = 112; beat = 60 / bpm
-    ph = t % beat
-    kick = np.sin(2 * np.pi * (45 + 60 * np.exp(-ph / 0.03)) * ph) * np.exp(-ph / 0.18)
+    out = np.zeros(n)
+    # sub pulse on each beat (breaking: on every half beat)
+    step = beat / (2 if kind == 'breaking' else 1)
+    ph = t % step
+    out += 0.55 * np.sin(2 * np.pi * (48 + 40 * np.exp(-ph / 0.025)) * ph) * np.exp(-ph / 0.16)
+    # off-beat ticks
     ph2 = (t + beat / 2) % beat
-    tick = np.random.default_rng(seed).standard_normal(n) * np.exp(-ph2 / 0.012) * 0.25
-    prog = [(110, 130.81, 164.81), (87.31, 110, 130.81), (98, 123.47, 146.83), (82.41, 103.83, 123.47)]
+    out += rng.standard_normal(n) * np.exp(-ph2 / 0.008) * 0.12
+    # pad: Am - F - Dm - E (tension), 2 bars each
+    prog = [(110, 130.81, 164.81), (87.31, 110, 130.81), (73.42, 87.31, 110), (82.41, 103.83, 123.47)]
     idx = ((t // (beat * 8)).astype(int)) % 4
     pad = np.zeros(n)
     for k, ch in enumerate(prog):
         m = idx == k
-        for f in ch: pad[m] += np.sin(2 * np.pi * f * t[m]) + 0.3 * np.sin(2 * np.pi * 2 * f * t[m])
-    pad *= 0.12 * (0.75 + 0.25 * np.sin(2 * np.pi * t / beat))
-    mus = 0.55 * kick + tick + pad
-    mus /= np.max(np.abs(mus))
-    fade = np.clip(np.minimum(t / 0.8, (T - t) / 1.2), 0, 1)
-    return mus * fade * 0.16
+        for f in ch: pad[m] += np.sin(2 * np.pi * f * t[m]) + 0.25 * np.sin(2 * np.pi * 2 * f * t[m] + 0.3)
+    warm = 0.10 if kind == 'explainer' else 0.08
+    out += pad * warm * (0.8 + 0.2 * np.sin(2 * np.pi * t / (beat * 4)))
+    # lift: arpeggio on action / end scenes
+    motif = [440.0, 523.25, 659.25, 587.33]
+    for s in data['scenes']:
+        lift = s['type'] == 'cta' or (s['type'] == 'cards' and s.get('color') in ('blue', 'green'))
+        if not lift: continue
+        a, b = s['_start'], s['_start'] + s['_len']; k = 0; x = a
+        while x < b - 0.1:
+            seg = bell(motif[k % 4] * 2, 0.5, 0.05); i0 = int(x * SR); out[i0:i0 + len(seg)] += seg[:max(0, n - i0)]
+            x += beat / 2; k += 1
+    # motif at the top
+    for k, f in enumerate(motif):
+        seg = bell(f, 1.4, 0.16); i0 = int((0.05 + k * beat / 2) * SR); out[i0:i0 + len(seg)] += seg[:max(0, n - i0)]
+    out /= max(1e-6, np.max(np.abs(out)))
+    fade_in = np.clip(t / 0.05, 0, 1)
+    end = data['total'] - TAIL + 0.15   # the sting replaces a fade-out: cut the bed hard after the last word
+    gate = np.where(t < end, 1.0, np.exp(-(t - end) / 0.08))
+    return out * fade_in * gate * 0.30
 
-def mix_audio(script, durs, build):
+def sfx(data, n):
+    import numpy as np
+    rng = np.random.default_rng(3); out = np.zeros(n)
+    def put(x, at, g=1.0):
+        i0 = int(at * SR)
+        if 0 <= i0 < n: out[i0:i0 + len(x)] += g * x[:n - i0]
+    m = int(0.25 * SR); tt = np.arange(m) / SR
+    thud = (np.sin(2 * np.pi * (70 + 90 * np.exp(-tt / 0.02)) * tt) * np.exp(-tt / 0.07) + rng.standard_normal(m) * np.exp(-tt / 0.004) * 0.3) * 0.5
+    m2 = int(0.45 * SR); t2 = np.arange(m2) / SR
+    noise = rng.standard_normal(m2); whoosh = np.convolve(noise, np.ones(30) / 30, 'same') * np.sin(np.pi * t2 / t2[-1]) ** 2 * 0.5
+    m3 = int(0.7 * SR); t3 = np.arange(m3) / SR
+    sweep = np.sin(2 * np.pi * (220 * t3 + 380 * t3 ** 2)) * np.sin(np.pi * t3 / t3[-1]) * 0.12
+    m4 = int(0.08 * SR); click = rng.standard_normal(m4) * np.exp(-np.arange(m4) / SR / 0.006) * 0.8
+    for i, s in enumerate(data['scenes']):
+        a = s['_start']
+        if i > 0: put(whoosh, a - 0.12, 0.8)
+        for c in s.get('cards', []) + s.get('flags', []) + s.get('world', []) + s.get('stats', []): put(thud, a + c['_t'], 0.9)
+        if s['type'] == 'message':
+            put(thud, a + 0.05, 1.0)
+            for x in s['_hl_t']: put(thud, a + x, 0.5)
+        if s['type'] == 'hook' and s.get('meter_level') is not None: put(sweep, a + s['_badge_t'])
+        if s['type'] == 'hook' and s.get('badge') and s.get('meter_level') is None: put(thud, a + s['_badge_t'], 1.2)
+        if s['type'] == 'cta':
+            put(click, a + 0.28, 1.0); put(bell(880, 0.6, 0.2), a + 0.30); put(bell(1318.5, 0.9, 0.2), a + 0.42)
+            put(thud, a + s['_button_t'], 0.8)
+    # end sting: motif fast + low hit
+    end = data['total'] - TAIL + 0.1
+    for k, f in enumerate([440.0, 523.25, 659.25, 880.0]): put(bell(f, 1.0, 0.18), end + k * 0.07)
+    put(thud * 2.0, end + 0.28, 1.0)
+    return out
+
+def mix_audio(script, data, durs, build):
     import numpy as np, soundfile as sf
-    parts = []
-    for i, d in enumerate(durs):
-        a, sr = sf.read(f'{build}/vo_{i}.wav')
-        L = int(int(round((d + PAD) * FPS)) / FPS * SR)
-        seg = np.zeros(L); seg[:min(L, len(a))] = a[:L]; parts.append(seg)
-    vo = np.concatenate(parts)
-    mix = vo + music(len(vo))
-    mix /= max(1.0, np.max(np.abs(mix)) / 0.95)
-    sf.write(f'{build}/mix.wav', mix, SR)
+    n = int((data['total'] + 0.3) * SR)
+    vo = np.zeros(n)
+    for i, s in enumerate(data['scenes']):
+        a, _ = sf.read(f'{build}/vo_{i}.wav'); i0 = int(s['_start'] * SR); vo[i0:i0 + len(a)] += a[:n - i0]
+    sf.write(f'{build}/voice.wav', vo, SR)
+    # duck the music under the voice (about -9 dB)
+    env = np.convolve(np.abs(vo), np.ones(int(0.08 * SR)) / int(0.08 * SR), 'same')
+    env = np.convolve((env > 0.01).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+    bed = score(data, script.get('kind', 'daily'), n) * (1 - 0.65 * np.clip(env, 0, 1)) + sfx(data, n) * 0.55
+    sf.write(f'{build}/bed.wav', bed, SR)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{build}/voice.wav', '-i', f'{build}/bed.wav', '-filter_complex',
+                    '[0:a]highpass=f=70,deesser=i=0.4,acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2[v];'
+                    '[v][1:a]amix=inputs=2:weights=1 0.9:normalize=0,aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
+                    '-map', '[a]', '-ar', '48000', f'{build}/mix.wav'], check=True)
 
-def main(script_path, out_dir):
-    script = json.load(open(script_path))
+# ---------------- main ----------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('script'); ap.add_argument('out_dir')
+    ap.add_argument('--preview', action='store_true', help='half-size, 15 fps, for quick checks')
+    ap.add_argument('--debug-safezones', action='store_true')
+    ap.add_argument('--workers', type=int, default=max(2, os.cpu_count() or 2))
+    a = ap.parse_args()
+    t0 = time.time()
+    script = json.load(open(a.script))
     for sc in script['scenes']:
-        assert sc['type'] in TYPES, sc['type']; assert sc.get('say'), 'every scene needs say'
-    os.makedirs(out_dir, exist_ok=True)
-    build = os.path.join(out_dir, 'build'); os.makedirs(build, exist_ok=True)
-    durs, total, speed = tts(script, build)
-    print(f'voiceover {total:.1f}s at speed {speed:.2f}')
-    jobs, g = [], 0
-    for i, (sc, d) in enumerate(zip(script['scenes'], durs)):
-        jobs.append((i, sc, d, g, total, script.get('date_label', ''), build)); g += d + PAD
-    with ProcessPoolExecutor(max_workers=min(len(jobs), os.cpu_count() or 2)) as ex:
-        list(ex.map(render_scene, jobs))
-    mix_audio(script, durs, build)
+        assert sc['type'] in TYPES, f"unknown scene type {sc['type']}"; assert sc.get('say'), 'every scene needs say'
+    os.makedirs(a.out_dir, exist_ok=True); build = os.path.join(a.out_dir, 'build'); os.makedirs(build, exist_ok=True)
+    durs, speed = tts(script, build)
+    data = prepare(script, durs, a.preview, a.debug_safezones)
+    print(f'voiceover {data["total"]:.1f}s at speed {speed:.2f}')
+    fps, scale = (15, 0.5) if a.preview else (30, 1.0)
+    nf = int(math.ceil(data['total'] * fps)); W = max(1, a.workers)
+    cuts = [round(nf * k / W) for k in range(W + 1)]
+    jobs = [(data, cuts[k], cuts[k + 1], fps, scale, f'{build}/part_{k}.mp4') for k in range(W)]
+    with ProcessPoolExecutor(W) as ex: parts = list(ex.map(_render_range, jobs))
+    print(f'frames {nf} in {time.time()-t0:.0f}s')
     with open(f'{build}/list.txt', 'w') as f:
-        for i in range(len(jobs)): f.write(f"file 'scene_{i:02d}.mp4'\n")
-    slug = script.get('slug', 'track-the-hacks')
-    out = os.path.join(out_dir, slug + '.mp4'); tmp = os.path.join(out_dir, slug + '.tmp.mp4')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{build}/list.txt', '-c', 'copy', f'{build}/video.mp4'], check=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{build}/video.mp4', '-i', f'{build}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
-    os.replace(tmp, out)
+        for p in parts: f.write(f"file '{os.path.basename(p)}'\n")
+    mix_audio(script, data, durs, build)
+    slug = script.get('slug', 'track-the-hacks'); out = os.path.join(a.out_dir, slug + '.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{build}/list.txt', '-i', f'{build}/mix.wav',
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     cap = script.get('caption', '').strip()
     if script.get('hashtags'): cap += '\n\n' + ' '.join(script['hashtags'])
-    open(os.path.join(out_dir, 'caption.txt'), 'w').write(cap + '\n')
-    # contact sheet of the busiest moments for a visual check
-    frames = []
-    g = 0
-    for i, (sc, d) in enumerate(zip(script['scenes'], durs)):
-        frames.append(draw_frame(sc, d - 0.05, d, g + d - 0.05, total, script.get('date_label', '')).resize((270, 480))); g += d + PAD
-    cols = min(5, len(frames)); rows = (len(frames) + cols - 1) // cols
-    sheet = Image.new('RGB', (270 * cols, 480 * rows))
-    for k, fr in enumerate(frames): sheet.paste(fr, ((k % cols) * 270, (k // cols) * 480))
-    sheet.save(os.path.join(out_dir, 'contact.png'))
-    print(out, f'{total:.1f}s')
+    open(os.path.join(a.out_dir, 'caption.txt'), 'w').write(cap + '\n')
+    stills(data, a.out_dir)
+    mb = os.path.getsize(out) / 1e6
+    print(out, f'{data["total"]:.1f}s, {mb:.1f} MB, rendered in {time.time()-t0:.0f}s')
+    if mb > 50: print('WARNING: over 50 MB')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main()
