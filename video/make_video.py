@@ -294,7 +294,7 @@ def render_scene(args):
     n = int(round((dur + PAD) * FPS))
     tmp = f'{build}/scene_{i:02d}.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-crf', '26', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
     for f in range(n):
         t = f / FPS
         p.stdin.write(draw_frame(sc, t, dur, g0 + t, total, datelabel, first=(i == 0)).tobytes())
