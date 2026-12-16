@@ -89,6 +89,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .tag.ai{background:var(--ai-soft);color:var(--ai)}
 .tag.claim{background:var(--amber-soft);color:#8a5600}
 .tag.big{background:var(--ink);color:#fff}
+.tag.type{background:#e7eef4;color:#1f5f8b}
+.item .facts{margin:4px 0 0;font-size:.84rem;color:var(--muted);line-height:1.45}
+.item .facts b{color:var(--ink);font-weight:600}
 .src{font-size:.82rem;white-space:nowrap}
 .more{font:inherit;font-size:.82rem;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
 .btn{display:block;margin:14px auto 0;font:inherit;font-size:.92rem;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
@@ -180,6 +183,7 @@ footer p{margin:6px 0}
     <div class="tools">
       <input id="q" type="search" placeholder="Search, e.g. a bank, airline, council or country" aria-label="Search incidents">
       <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="atype" aria-label="Type of attack"><option value="">All attack types</option></select>
       <select id="where" aria-label="Where"><option value="">Everywhere</option><option value="uk">UK only</option></select>
     </div>
     <p class="count" id="count"></p>
@@ -200,6 +204,18 @@ footer p{margin:6px 0}
         <p class="sub" style="font-size:.85rem">All incidents since July, by what has been publicly said about AI.</p>
         <div class="ai-split" id="aisplit"></div>
         <p class="note">Most reports don't say how attackers got in, so "not known" is the largest group. "AI confirmed" means the organisation, an investigator or an official said AI was used.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel bars">
+        <h3 style="font-size:1rem;margin:0 0 2px">By type of attack, last 30 days</h3>
+        <p class="sub" style="font-size:.85rem">Number of incidents.</p>
+        <div id="types"></div>
+      </div>
+      <div class="panel bars">
+        <h3 style="font-size:1rem;margin:0 0 2px">What was taken, last 30 days</h3>
+        <p class="sub" style="font-size:.85rem">Incidents where the organisation said this kind of data was exposed. One breach can expose several kinds.</p>
+        <div id="taken"></div>
       </div>
     </div>
   </section>
@@ -228,6 +244,8 @@ footer p{margin:6px 0}
         <li>Each incident is counted once. A breach at one supplier that affects several companies is a single entry, as is one attack campaign.</li>
         <li><b>AI labels</b>: <i>AI confirmed</i> means the organisation, an investigator or an official has said AI was used. <i>AI suspected</i> means credible reports point to AI without confirmation. No label means nothing has been said either way.</li>
         <li><b>Claim, not confirmed</b> marks information that comes only from the attackers or a third party.</li>
+        <li><b>Type of attack</b>: <i>Data breach</i> (data accessed or stolen), <i>Supplier breach</i> (a breach at a company's supplier), <i>Ransomware / extortion</i>, <i>Disruption</i> (a cyberattack that took systems or services offline), <i>DDoS</i>, <i>Crypto theft</i>, <i>Fraud</i>, <i>State-linked</i> (a government has attributed it to another state), and <i>IT outage</i> where the organisation says it was not an attack.</li>
+        <li><b>Data taken</b>, <b>records</b> and <b>attacker</b> come only from what the organisation, a regulator, an investigator or credible news reports have said. "Not disclosed" means data was accessed but the organisation hasn't said what. An attacker marked "(claimed)" has only been named by the attackers themselves. These details were added in mid-December 2026 and are filled in from mid-November onwards.</li>
         <li><b>Major</b> marks incidents affecting a whole country's services, several organisations, or millions of people's records.</li>
         <li>Incidents from July to November 2026 were added in December from public reporting, so those months may be less complete than later ones. The record shows what was reported, not every attack that happened.</li>
       </ul>
@@ -248,6 +266,9 @@ footer p{margin:6px 0}
   const CAT = {'Banking': 'Banks', 'Payments': 'Payments', 'Financial services': 'Finance & investing', 'Fraud': 'Fraud',
     'Crypto': 'Crypto', 'Government': 'Public sector', 'Infrastructure': 'Energy, water & transport',
     'Cloud & telecom': 'Tech & telecoms', 'Travel & identity': 'Travel', 'Retail & consumer': 'Shops & brands'};
+  const TYPE = {'IT outage (not an attack)': 'IT outage, not an attack'};
+  const TYPES = ['Data breach', 'Supplier breach', 'Ransomware / extortion', 'Disruption', 'DDoS', 'Crypto theft', 'Fraud', 'State-linked', 'IT outage (not an attack)', 'Other', 'Unknown'];
+  const recs = (n) => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('en-GB') + ' million' : n.toLocaleString('en-GB');
   const HEAT = ['#f2f4f6', '#e7eef4', '#b9cfe0', '#7fa8c6', '#3f7aa6', '#1f5f8b'];
 
   function parseCSV(text) {
@@ -289,6 +310,7 @@ footer p{margin:6px 0}
     const it = el('div', 'item');
     const m = el('div', 'meta');
     m.append(el('span', null, fmt(r._t)), el('span', null, r.region), el('span', null, CAT[r.sector] || r.sector));
+    if (r.attack_type) m.append(el('span', 'tag type', TYPE[r.attack_type] || r.attack_type));
     if (r._sev >= 4) m.append(el('span', 'tag big', 'Major'));
     if (r.ai_link === 'Confirmed') m.append(el('span', 'tag ai', 'AI confirmed'));
     if (r.ai_link === 'Suspected') m.append(el('span', 'tag ai', 'AI suspected'));
@@ -298,6 +320,11 @@ footer p{margin:6px 0}
     const draw = (t, more) => { p.replaceChildren(); body(p, t); if (more) { const b = el('button', 'more', 'More'); b.onclick = () => draw(full, false); p.append(b, document.createTextNode(' ')); } src(); };
     draw(short, short !== full);
     it.append(m, p);
+    const fx = [];
+    if (r.data_taken) fx.push(['Data taken', r.data_taken === 'None reported' ? 'none reported' : r.data_taken === 'Not disclosed' ? 'not disclosed' : r.data_taken.split(/;\s*/).join(' · ')]);
+    if (+r.records) fx.push(['Records', recs(+r.records)]);
+    if (r.attacker) fx.push(['Attacker', r.attacker]);
+    if (fx.length) { const f = el('p', 'facts'); fx.forEach(([k, v], i) => { if (i) f.append(document.createTextNode('   ·   ')); f.append(el('b', null, k + ': '), document.createTextNode(v)); }); it.append(f); }
     return it;
   }
   function pager(listId, btnId, rows, step, emptyMsg) {
@@ -449,23 +476,32 @@ footer p{margin:6px 0}
     // Search
     const catSel = $('cat');
     Object.entries(CAT).forEach(([k, v]) => { if (inc.some((r) => r.sector === k)) { const o = el('option', null, v); o.value = k; catSel.append(o); } });
+    const typeSel = $('atype');
+    TYPES.forEach((k) => { if (inc.some((r) => r.attack_type === k)) { const o = el('option', null, TYPE[k] || k); o.value = k; typeSel.append(o); } });
     const run = () => {
-      const q = $('q').value.trim().toLowerCase(), c = catSel.value, w = $('where').value;
-      if (!q && !c && !w) { $('count').textContent = `${inc.length} incidents in the record. Type above to search.`; $('search-list').replaceChildren(); $('search-more').hidden = true; return; }
-      const rows = inc.filter((r) => (!c || r.sector === c) && (!w || isUK(r)) && (!q || (r.event + ' ' + r.region + ' ' + r.source).toLowerCase().includes(q)));
+      const q = $('q').value.trim().toLowerCase(), c = catSel.value, w = $('where').value, ty = typeSel.value;
+      if (!q && !c && !w && !ty) { $('count').textContent = `${inc.length} incidents in the record. Type above to search.`; $('search-list').replaceChildren(); $('search-more').hidden = true; return; }
+      const rows = inc.filter((r) => (!c || r.sector === c) && (!ty || r.attack_type === ty) && (!w || isUK(r)) && (!q || (r.event + ' ' + r.region + ' ' + r.source + ' ' + (r.attacker || '')).toLowerCase().includes(q)));
       $('count').textContent = `${rows.length} incident${rows.length === 1 ? '' : 's'} found`;
       pager('search-list', 'search-more', rows, 10, 'No incidents match. Try another name or a shorter word.');
     };
     let tm; $('q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 150); });
-    catSel.onchange = run; $('where').onchange = run; run();
+    catSel.onchange = run; typeSel.onchange = run; $('where').onchange = run; run();
 
     // Categories, last 30 days
     const cc = {}; m30.forEach((r) => { const k = CAT[r.sector] || r.sector; cc[k] = (cc[k] || 0) + 1; });
     const items = Object.entries(cc).sort((a, z) => z[1] - a[1]);
-    const BW = 420, rh = 28, lw = 170, mxc = Math.max(1, ...items.map((z) => z[1]));
-    let bs = `<svg viewBox="0 0 ${BW} ${items.length * rh + 4}" role="img" aria-label="Incidents by category, last 30 days">`;
-    items.forEach(([k, v], i) => { const w = (BW - lw - 36) * v / mxc; bs += `<text x="${lw - 10}" y="${i * rh + 18}" text-anchor="end">${k.replace('&', '&amp;')}</text><rect x="${lw}" y="${i * rh + 6}" width="${w}" height="16" rx="3" fill="#1f5f8b"/><text class="v" x="${lw + w + 6}" y="${i * rh + 18}">${v}</text>`; });
-    $('cats').innerHTML = bs + '</svg>';
+    const bars = (id, items, label, lw) => {
+      const BW = 420, rh = 28, mxc = Math.max(1, ...items.map((z) => z[1]));
+      let bs = `<svg viewBox="0 0 ${BW} ${items.length * rh + 4}" role="img" aria-label="${label}">`;
+      items.forEach(([k, v], i) => { const w = (BW - lw - 36) * v / mxc; bs += `<text x="${lw - 10}" y="${i * rh + 18}" text-anchor="end">${k.replace(/&/g, '&amp;')}</text><rect x="${lw}" y="${i * rh + 6}" width="${w}" height="16" rx="3" fill="#1f5f8b"/><text class="v" x="${lw + w + 6}" y="${i * rh + 18}">${v}</text>`; });
+      $(id).innerHTML = items.length ? bs + '</svg>' : '<p class="sub">No data yet.</p>';
+    };
+    bars('cats', items, 'Incidents by category, last 30 days', 170);
+    const tc = {}; m30.forEach((r) => { if (r.attack_type) { const k = TYPE[r.attack_type] || r.attack_type; tc[k] = (tc[k] || 0) + 1; } });
+    bars('types', Object.entries(tc).sort((a, z) => z[1] - a[1]), 'Incidents by type of attack, last 30 days', 190);
+    const dc = {}; m30.forEach((r) => (r.data_taken || '').split(/;\s*/).forEach((k) => { if (k && k !== 'Not disclosed' && k !== 'None reported') dc[k] = (dc[k] || 0) + 1; }));
+    bars('taken', Object.entries(dc).sort((a, z) => z[1] - a[1]), 'What data was taken, last 30 days', 190);
 
     // AI split
     const tot = since.length || 1;
