@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track the Hacks: cyberattacks, data breaches and outages, logged daily</title>
-<meta name="description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.">
+<meta name="description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated three times a day: around 06:30, 12:00 and 18:00 UK time.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Track the Hacks">
-<meta property="og:description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.">
+<meta property="og:description" content="A running, sourced record of cyberattacks, data breaches and IT outages affecting the public, in the UK and worldwide. Updated three times a day: around 06:30, 12:00 and 18:00 UK time.">
 <meta property="og:url" content="https://trackthehacks.com/">
 <meta property="og:image" content="https://trackthehacks.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -137,7 +137,7 @@ footer p{margin:6px 0}
 <main class="wrap">
   <div class="intro">
     <h1 id="headline">Cyberattacks, data breaches and outages, logged every day</h1>
-    <p class="dek">A running, sourced record of incidents affecting banks, public services, travel, utilities, shops and online services, in the UK and around the world. Updated four times a day: 06:00, 11:00, 16:00 and 21:00 UK time.</p>
+    <p class="dek">A running, sourced record of incidents affecting banks, public services, travel, utilities, shops and online services, in the UK and around the world. Updated three times a day: around 06:30, 12:00 and 18:00 UK time.</p>
     <div class="stats" id="stats">
       <div class="stat"><div class="n skel">–</div><div class="l">Incidents in the last 7 days</div></div>
       <div class="stat"><div class="n skel">–</div><div class="l">In the UK, last 7 days</div></div>
@@ -321,20 +321,22 @@ footer p{margin:6px 0}
       $('upd-top').textContent = 'Updated ' + s;
       $('updated').textContent = 'Last updated ' + s + ' (UK time)';
     }
-    const SLOTS = [6, 11, 16, 21];
+    // Scheduled runs start about 06:23, 11:52 and 17:52 UK time; data lands a few minutes later.
+    const SLOTS = [6 * 60 + 30, 12 * 60, 18 * 60]; // minutes after midnight, UK time
+    const fmt = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     const nowMs = Date.now();
     const ukParts = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London'}).formatToParts(new Date(nowMs));
-    const ukH = +ukParts.find((p) => p.type === 'hour').value % 24, ukM = +ukParts.find((p) => p.type === 'minute').value;
-    const nextH = SLOTS.find((h) => h > ukH);
+    const ukNow = (+ukParts.find((p) => p.type === 'hour').value % 24) * 60 + +ukParts.find((p) => p.type === 'minute').value;
+    const nextS = SLOTS.find((m) => m > ukNow);
     // Most recent scheduled slot that has passed, and minutes since it.
-    const lastH = [...SLOTS].reverse().find((h) => h <= ukH);
-    const sinceSlot = lastH === undefined ? (ukH + 24 - SLOTS[SLOTS.length - 1]) * 60 + ukM : (ukH - lastH) * 60 + ukM;
+    const lastS = [...SLOTS].reverse().find((m) => m <= ukNow);
+    const sinceSlot = lastS === undefined ? ukNow + 24 * 60 - SLOTS[SLOTS.length - 1] : ukNow - lastS;
     const slotMs = nowMs - sinceSlot * 60000;
     const updMs = updated ? new Date(updated).getTime() : 0;
     // Until that slot's data arrives (allowing up to 90 min for the run), show it as due rather than skipping ahead.
     const due = updMs < slotMs && sinceSlot <= 90;
     const nxt = due ? 'Next update due now'
-      : 'Next update around ' + (nextH === undefined ? '06:00 tomorrow' : String(nextH).padStart(2, '0') + ':00') + ' (UK time)';
+      : 'Next update around ' + (nextS === undefined ? fmt(SLOTS[0]) + ' tomorrow' : fmt(nextS)) + ' (UK time)';
     $('upd-top').textContent += (updated ? ' · ' : '') + nxt;
     $('updated').textContent += (updated ? ' · ' : '') + nxt;
     const ukw = wk.filter(isUK).length;
