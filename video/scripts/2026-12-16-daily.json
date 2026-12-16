@@ -1,0 +1,31 @@
+{
+  "slug": "track-the-hacks-2026-12-16",
+  "kind": "daily",
+  "date_label": "Wed 16 Dec 2026",
+  "max_seconds": 45,
+  "title": "The Range, Wilko and Homebase hacked + Sainsbury's | Today in hacks, 16 Dec",
+  "caption": "Today in hacks, 16 Dec 2026. UK: The Range, Wilko and Homebase say customer details were accessed (partial card numbers at The Range); Sainsbury's Christmas food-to-order site hit. US: MetLife confirms a breach in an SEC filing. Australia: Universal Store. Threat level: Severe. Full tracker and sources: johnnyhall81.github.io/track-the-hacks",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#scamalert", "#AI"],
+  "scenes": [
+    {"type": "hook", "number": "5", "label": "new breaches in 24 hours", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "Five new breaches since yesterday, and the threat level stays severe. Here's today in hacks."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "headline": {"line1": "Shoppers", "line2": "hit again"},
+     "cards": [
+       {"label": "The Range · Wilko · Homebase", "sub": "contact details; partial card numbers at The Range", "cue": "Range"},
+       {"label": "Sainsbury's", "sub": "Christmas food-to-order site", "cue": "Sainsbury's"}
+     ],
+     "say": "In the UK, The Range, Wilko and Homebase say customer details were accessed, including partial card numbers at The Range. And Sainsbury's Christmas food-to-order site was hit too."},
+    {"type": "cards", "chip": "Worldwide", "color": "amber",
+     "headline": {"line1": "Around", "line2": "the world", "line2_color": "amber"},
+     "cards": [
+       {"label": "MetLife", "sub": "US group-benefits portals, confirmed in SEC filing", "cue": "MetLife"},
+       {"label": "Universal Store", "sub": "Australian retailer: customer and staff data", "cue": "Universal"}
+     ],
+     "say": "In the US, insurer MetLife confirmed a breach in an SEC filing. And Australian retailer Universal Store says customer and staff data was accessed."},
+    {"type": "quote", "chip": "The warning", "text": "We have never seen a threat environment like this before.",
+     "attribution": "Nikesh Arora, CEO, Palo Alto Networks",
+     "say": "Palo Alto Networks' boss says, we have never seen a threat environment like this before."},
+    {"type": "cta", "say": "Shopped at The Range, Wilko or Homebase? Watch for scam emails. Follow for daily updates."}
+  ]
+}
