@@ -1,3 +1,6 @@
 # Track the Hacks videos
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
+
+- track-the-hacks-2026-12-16.mp4 (+ .txt caption): daily, 16 Dec 2026
+- tth-affected-the-range-2026-12-16.mp4 (+ .txt caption): explainer, The Range / Wilko / Homebase, 16 Dec 2026
