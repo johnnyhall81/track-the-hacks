@@ -25,6 +25,46 @@ Every scene has `say` (the narration, which is also the burnt-in captions) and a
 
 `cue` is a word from `say`: the card animates in when that word is spoken.
 
+## Formats
+
+There is one news video each morning, plus at most one extra video later in the day. All of them use the same scene types and the same publishing steps.
+
+| kind | when | slug and script file | length |
+|---|---|---|---|
+| `daily` | morning, Mon–Sat | `track-the-hacks-YYYY-MM-DD` · `YYYY-MM-DD-daily.json` | max 45 s, ~90–110 words, 4–6 scenes |
+| `weekly` | morning, Sunday | `track-the-hacks-week-YYYY-MM-DD` · `YYYY-MM-DD-weekly.json` | max 59 s, ~140–150 words, 7–9 scenes |
+| `explainer` | evening, when a UK breach qualifies | `tth-affected-<org>-YYYY-MM-DD` · `YYYY-MM-DD-explainer-<org>.json` | max 50 s, ~100–120 words, 5–6 scenes |
+| `scam` | Thursday evening | `tth-scam-YYYY-MM-DD` · `YYYY-MM-DD-scam.json` | max 50 s, ~100–120 words, 5–6 scenes |
+| `breaking` | midday/evening refresh, only for a new UK severity 4–5 incident | `tth-breaking-<org>-YYYY-MM-DD` · `YYYY-MM-DD-breaking-<org>.json` | max 30 s, ~55–70 words, 3–4 scenes |
+
+`<org>` is a short lowercase slug of the main organisation, e.g. `the-range`, `sainsburys`.
+
+### "Were you affected?" explainer (`explainer`)
+For people who got the email, or are worried they might. It answers four questions: who, what was taken, what to do now, and which scams to watch for.
+- **Pick** one UK incident that is dated within the last 3 days, has severity ≥ 3 (or ≥ 2 when customers' personal or payment data is involved), and affects members of the public (customers, patients, account holders). Skip any organisation that already has an explainer in `video/scripts/` or a breaking video in the last 12 hours. Prefer the highest severity, then the biggest consumer brand, then the most recent. If nothing qualifies, make no video.
+- **Scenes:** (1) `hook`: `number` = the brand name, or a short name if it is long (e.g. "THE RANGE"); `label` "Were you affected?"; `badge` "What to do". (2) `cards` "What was taken": only the data types the row lists, plus one card for what was NOT affected if the row says so (`color` green). (3) `cards` "Do this now": 2–3 cards with `big` "1", "2", "3", as practical steps that fit the data taken (e.g. watch your bank statements for partial-card data; change a reused password only if passwords were taken; you don't need to cancel your card if the company says full card details are safe). (4) `cards` "Scams to expect", or a `quote` scene: the usual follow-up tricks for that data (fake "refund", "verify your order" or delivery messages pretending to be the brand, calls quoting your address). Present these as general guidance ("criminals often…"). Never say a scam is already happening unless a row says so. (5) `cta`: `button` "FOLLOW FOR BREACH ALERTS".
+- **Title** e.g. "The Range data breach: were you affected? What to do now". **Hashtags:** #databreach #<brand> #UKnews #scamalert #cybersecurity.
+
+### Scam of the week (`scam`)
+- **Pick** the most useful scam or fraud warning from `warnings.csv` in the last 14 days, UK first: NCSC, FCA, Action Fraud, banks, the police or a regulator. Or use a Fraud/Payments row in `incidents.csv`. If nothing in the last 14 days fits, make an explainer instead, or no video.
+- **Scenes:** `hook` (`number` = the scam's short name, e.g. "SIM SWAP"; `label` "Scam of the week"; `badge` = who is warning, e.g. "NCSC warning") → `cards` "How it works" (2–3 steps, plainly put, only as the source describes) → `cards` "Red flags" → `cards` "Protect yourself" with `big` 1/2/3 → `cta` (`button` "FOLLOW FOR SCAM ALERTS").
+- **Title** e.g. "SIM swap scam: how criminals steal your codes (NCSC warning)". **Hashtags:** #scamalert #fraud #UKnews #cybersecurity plus 1 topical.
+
+### Breaking alert (`breaking`)
+- **Only when** a refresh run has just added a NEW UK incident (not an update to an existing row) with severity 4 or 5. At most one breaking video a day. Skip it if the organisation already had a video today.
+- **Scenes:** `hook` (`number` "BREAKING", `label` = the organisation, `badge` e.g. "Customer data accessed", `badge_color` red) → `cards` with what the organisation said (2–3 cards) → optionally one `cards` "What to do" card → `cta` (`button` "FOLLOW FOR BREACH ALERTS").
+- **Title** e.g. "BREAKING: <Org> cyber attack, customer data accessed". **Hashtags:** #breakingnews #databreach #UKnews #cybersecurity plus #<brand>.
+
+### Publishing (every kind)
+1. Render: `python3 video/make_video.py video/scripts/<file>.json <scratch>/out`, then check `contact.png`: nothing cut off or overlapping, names spelt right (max 2 re-renders, shortening text).
+2. Commit the script JSON to `main`.
+3. On the `videos` branch, add `<slug>.mp4` and `<slug>.txt` (the caption), delete files older than 7 days, and update its README. Never force-push. Public URL: `https://raw.githubusercontent.com/johnnyhall81/track-the-hacks/videos/<slug>.mp4` (check it returns HTTP 200).
+4. Buffer: `upload_asset` with that URL, then wait for `ready`. Then make one `create_post` per channel with `schedulingType` "automatic", `mode` "shareNow":
+   - YouTube `6b2273bdb77058c040e456fc`: caption + "\n\nFull tracker and sources: https://johnnyhall81.github.io/track-the-hacks\n\n" + hashtags; `metadata.youtube` {type "short", title, categoryId "25", isAiGenerated true, madeForKids false, privacy "public"}.
+   - TikTok `6b2279c8b77058c040e4926e`: caption + "\n\nFull tracker and sources: johnnyhall81.github.io/track-the-hacks\n\n" + hashtags; `metadata.tiktok` {title ≤ 90 chars, isAiGenerated true}.
+   - Instagram `6b227db4b77058c040e4c0ce`: caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags; `metadata.instagram` {type "reel", shouldShareToFeed true, isAiGenerated true}.
+   Then confirm with `list_posts` that each post is `sent`.
+
 ## Editorial rules
 - Use only items in `data/` (sourced and confirmed). Never use unconfirmed leak-site or social-media claims.
 - Lead with the UK. Name the companies and what the company said. Don't speculate about cause or AI involvement beyond the row's `ai_link`.
