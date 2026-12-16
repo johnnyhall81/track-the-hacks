@@ -350,7 +350,7 @@ footer p{margin:6px 0}
     }
     // Scheduled runs start about 06:23, 11:52 and 17:52 UK time; data lands a few minutes later.
     const SLOTS = [6 * 60 + 30, 12 * 60, 18 * 60]; // minutes after midnight, UK time
-    const fmt = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     const nowMs = Date.now();
     const ukParts = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London'}).formatToParts(new Date(nowMs));
     const ukNow = (+ukParts.find((p) => p.type === 'hour').value % 24) * 60 + +ukParts.find((p) => p.type === 'minute').value;
@@ -363,7 +363,7 @@ footer p{margin:6px 0}
     // Until that slot's data arrives (allowing up to 90 min for the run), show it as due rather than skipping ahead.
     const due = updMs < slotMs && sinceSlot <= 90;
     const nxt = due ? 'Next update due now'
-      : 'Next update around ' + (nextS === undefined ? fmt(SLOTS[0]) + ' tomorrow' : fmt(nextS)) + ' (UK time)';
+      : 'Next update around ' + (nextS === undefined ? hhmm(SLOTS[0]) + ' tomorrow' : hhmm(nextS)) + ' (UK time)';
     $('upd-top').textContent += (updated ? ' · ' : '') + nxt;
     $('updated').textContent += (updated ? ' · ' : '') + nxt;
     const ukw = wk.filter(isUK).length;
