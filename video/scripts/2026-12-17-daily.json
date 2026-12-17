@@ -1,0 +1,41 @@
+{
+  "slug": "track-the-hacks-2026-12-17",
+  "kind": "daily",
+  "date_label": "Thu 17 Dec 2026",
+  "max_seconds": 45,
+  "title": "Wolves TV data breach + US Justice Dept hacked | Today in hacks, 17 Dec",
+  "caption": "Today in hacks, 17 Dec 2026. UK: Wolves TV's streaming supplier StreamAMG was breached, and subscribers' names, emails, billing addresses and card expiry details may have been taken. US: the Justice Department confirms an alert system was hit in the AI-assisted hacking wave, and Resy went offline. South Korea: Woori Bank and SC First Bank disclose leaks. Threat level: Severe. Full tracker: trackthehacks.com",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#Wolves", "#AI"],
+  "scenes": [
+    {"type": "hook", "number": "8", "label": "new hacks since yesterday", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "Eight new hacks since yesterday, and the threat level stays severe."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "headline": {"line1": "Wolves TV", "line2": "supplier breached"},
+     "cards": [
+       {"label": "Names & emails", "icon": "mail", "cue": "Names"},
+       {"label": "Billing addresses", "icon": "home", "cue": "billing"},
+       {"label": "Card expiry details", "sub": "full card numbers not held", "icon": "card", "color": "amber", "cue": "expiry"}
+     ],
+     "source": "Wolverhampton Wanderers FC",
+     "say": "In the UK, Wolves TV's streaming supplier was breached. Names, emails, billing addresses and card expiry details may have been taken."},
+    {"type": "cards", "chip": "United States", "color": "amber",
+     "headline": {"line1": "AI-assisted", "line2": "hacking wave", "line2_color": "amber"},
+     "cards": [
+       {"label": "Justice Department", "sub": "alert system hit, taken offline", "icon": "server", "cue": "Justice"},
+       {"label": "Resy", "sub": "booking app offline over seven hours", "icon": "clock", "cue": "Resy"}
+     ],
+     "say": "In the US, the Justice Department confirmed an alert system was hit in the AI-assisted hacking wave. Booking app Resy went offline for over seven hours."},
+    {"type": "cards", "chip": "Worldwide", "color": "blue",
+     "cards": [
+       {"label": "Woori Bank", "sub": "South Korea: data leak disclosed", "icon": "bank", "cue": "Woori"},
+       {"label": "SC First Bank", "sub": "South Korea: 236 customers exposed", "icon": "bank", "cue": "First"}
+     ],
+     "say": "Woori Bank and SC First Bank in South Korea disclosed data leaks too."},
+    {"type": "quote", "chip": "The warning",
+     "text": "Behind every piece of information stolen in this attack is a person who trusted the NHS to keep their details safe.",
+     "attribution": "ICO, fining NHS Dumfries and Galloway",
+     "say": "The UK data watchdog fined NHS Dumfries and Galloway, saying behind every piece of stolen information is a person who trusted the NHS."},
+    {"type": "cta",
+     "say": "Wolves TV subscriber? Ignore emails asking for card details. Follow for daily updates."}
+  ]
+}
