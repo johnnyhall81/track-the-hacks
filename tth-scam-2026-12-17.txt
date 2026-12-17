@@ -1,0 +1,3 @@
+Scam of the week: the UK's National Cyber Security Centre warns criminals are hijacking phone numbers through SIM swaps to intercept security codes and take over accounts. Here's how it works, the red flags, and how to protect yourself. The NCSC's advice: use passkeys or an authenticator app instead of text-message codes.
+
+#scamalert #fraud #UKnews #cybersecurity #simswap
