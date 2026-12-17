@@ -1,0 +1,40 @@
+{
+  "slug": "tth-scam-2026-12-17",
+  "kind": "scam",
+  "date_label": "Thu 17 Dec 2026",
+  "max_seconds": 50,
+  "title": "SIM swap scam: how criminals steal your security codes (NCSC warning)",
+  "caption": "Scam of the week: the UK's National Cyber Security Centre warns criminals are hijacking phone numbers through SIM swaps to intercept security codes and take over accounts. Here's how it works, the red flags, and how to protect yourself. The NCSC's advice: use passkeys or an authenticator app instead of text-message codes.",
+  "hashtags": ["#scamalert", "#fraud", "#UKnews", "#cybersecurity", "#simswap"],
+  "scenes": [
+    {"type": "hook", "chip": "SCAM OF THE WEEK", "chip_color": "amber", "number": "SIM SWAP",
+     "label": "Scam of the week", "badge": "NCSC warning", "badge_cue": "warns", "badge_color": "amber",
+     "say": "Scam of the week. The National Cyber Security Centre warns criminals are hijacking phone numbers with SIM swaps."},
+    {"type": "cards", "chip": "How it works", "color": "amber",
+     "cards": [
+       {"big": "1", "label": "They take your number", "sub": "Moved onto a SIM they control", "icon": "phone", "cue": "move"},
+       {"big": "2", "label": "Your codes go to them", "sub": "Security texts reach the criminal", "icon": "lock", "cue": "codes"},
+       {"big": "3", "label": "Accounts taken over", "sub": "Using the codes they intercept", "icon": "user", "cue": "take"}
+     ],
+     "source": "NCSC warning, 14 Dec 2026",
+     "say": "Here's how it works. Criminals move your phone number onto their own SIM. Your security codes then go to them, not you. And they use those codes to take over your accounts."},
+    {"type": "message", "chip": "Red flags", "sender": "Network Alerts", "channel": "Text message",
+     "text": "Your SIM swap request has been received. If this wasn't you, cancel within 1 hr at sim-help.example",
+     "highlights": ["SIM swap request", "within 1 hr", "sim-help.example"],
+     "flags": [
+       {"icon": "alert", "text": "A SIM change you didn't ask for", "cue": "change"},
+       {"icon": "clock", "text": "Pressure to act fast", "cue": "pressure"},
+       {"icon": "link", "text": "A link that isn't your network's", "cue": "link"}
+     ],
+     "say": "Scammers often send messages like this. Watch for a SIM change you didn't ask for, pressure to act fast, and a link that isn't your network's site."},
+    {"type": "cards", "chip": "Protect yourself", "chip_icon": "shield", "color": "blue",
+     "cards": [
+       {"big": "1", "label": "Use passkeys or an app", "sub": "Instead of text-message codes", "cue": "passkeys"},
+       {"big": "2", "label": "Lost signal? Act fast", "sub": "Call your network from another phone", "cue": "signal"},
+       {"big": "3", "label": "Never share a code", "sub": "Whoever asks for it", "cue": "share"}
+     ],
+     "say": "One. Switch to passkeys or an authenticator app instead of text codes, as the NCSC advises. Two. If your phone suddenly loses signal, call your network from another phone. Three. Never share a code you're sent."},
+    {"type": "cta", "button": "Follow for scam alerts", "button_cue": "Follow",
+     "say": "Follow for scam alerts."}
+  ]
+}
