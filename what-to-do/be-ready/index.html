@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be ready for an outage: a 3-day home checklist | Track the Hacks</title>
+<meta name="description" content="Cyberattacks and outages can take out power, payments and phones. The UK government's Be Ready checklist, explained, with a printable list you can tick off at home.">
+<meta property="og:title" content="Be ready for an outage: a 3-day home checklist">
+<meta property="og:description" content="Cyberattacks and outages can take out power, payments and phones. The UK government's Be Ready checklist, explained, with a printable list you can tick off.">
+<meta property="og:url" content="https://trackthehacks.com/what-to-do/be-ready/">
+<meta property="og:image" content="https://trackthehacks.com/og.png">
+<link rel="canonical" href="https://trackthehacks.com/what-to-do/be-ready/">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.kit{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--line)}
+.kit>li{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.kit h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.kit label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.kit input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.kit label span b{font-weight:600}
+.kit label span small{display:block;color:var(--muted);font-size:.88rem;line-height:1.45;margin-top:2px}
+.kit input:checked+span b{text-decoration:line-through;text-decoration-color:var(--faint);color:var(--muted)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin-top:6px}
+.prog{font-size:.9rem;color:var(--muted)}
+.prog b{color:var(--ink)}
+.meter{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px;width:200px;max-width:45vw}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.btns{display:flex;gap:8px}
+.btns button{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btns button:hover{background:var(--soft)}
+.calc{background:var(--soft);border-radius:12px;padding:14px 18px;margin:6px 0 18px;font-size:.95rem}
+.calc input{width:60px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;margin:0 6px}
+.calc b{font-size:1.05rem}
+@media print{
+  header,footer,.crumb,.btns,.recent,.no-print,.calc input{display:none!important}
+  .bar{position:static}
+  body{font-size:12pt}
+  .kit label{padding:4px 0}
+}
+</style>
+<script data-goatcounter="https://trackthehacks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="../../">Track the Hacks</a>
+    <span class="nav"><a href="../../">Tracker</a> · <a href="../">What to do</a></span>
+  </div>
+</header>
+
+<main class="read">
+  <p class="crumb"><a href="../">What to do</a> › Be ready for an outage</p>
+  <h1>Be ready for an outage</h1>
+  <p class="dek">A cyberattack or a technical fault can knock out power, card payments, cash machines or phone signal, sometimes for days. The UK government's Be Ready campaign asks every household to keep three days of supplies at home. Here's that checklist, with the reasons behind each item, to tick off as you go.</p>
+
+  <div class="now">
+    <h2>Start with these four</h2>
+    <ol>
+      <li><b>A torch with spare batteries.</b> The government says torches are safer than candles.</li>
+      <li><b>Some cash, in coins and notes,</b> in case card payments or cash machines go down.</li>
+      <li><b>A charged power bank</b> and <b>a battery or wind-up FM radio</b>, so you can still get news if the power or the internet goes.</li>
+      <li><b>Important phone numbers written on paper,</b> including your bank, your energy supplier and family. A dead phone means no contacts list.</li>
+    </ol>
+  </div>
+
+  <h2>Why this matters for cyberattacks</h2>
+  <p>When ITV reported the campaign's launch in October 2026, it said the guidance warns that key services could be disrupted by severe weather or cyberattacks. The tracker logs these outages every day. On 17 December an attack on Orlen, Poland's largest energy company, halted gas trading and affected filling stations in Lithuania. Recent attacks have also taken bank apps, payment systems and council services offline.</p>
+  <p>You don't need a bunker or a "survival kit". Most of this is everyday stuff, and the government suggests building it up gradually.</p>
+
+  <h2>The 3-day checklist</h2>
+  <p class="small no-print">Tick items off as you go. Your ticks are saved on this device only. You can also print the list.</p>
+
+  <div class="calc no-print">
+    How many people at home? <input id="ppl" type="number" min="1" max="20" value="2" aria-label="Number of people"> people
+    <br>Drinking water for 3 days: <b id="water">18 litres</b> <span class="small">(3 litres per person per day; more for cooking and washing)</span>
+  </div>
+
+  <div class="bar">
+    <div><div class="prog"><b id="done">0</b> of <b id="total">0</b> ready</div><div class="meter"><i id="meter"></i></div></div>
+    <div class="btns"><button type="button" id="print">Print</button><button type="button" id="reset">Clear ticks</button></div>
+  </div>
+
+  <ul class="kit" id="kit">
+    <li><h3>Water and food</h3>
+      <label><input type="checkbox" data-k="water"><span><b>Bottled water for 3 days</b><small>3 litres per person per day for drinking, plus extra for cooking and washing. Pets need water too.</small></span></label>
+      <label><input type="checkbox" data-k="food"><span><b>Food that keeps for 3 days</b><small>Tinned meat, fish or vegetables, dried fruit and nuts. The government says to buy food you'd usually eat, so nothing goes to waste. Don't forget a tin opener that doesn't need power.</small></span></label>
+    </li>
+    <li><h3>Light and warmth</h3>
+      <label><input type="checkbox" data-k="torch"><span><b>Torch and spare batteries</b><small>Safer than candles. A head torch leaves your hands free.</small></span></label>
+      <label><input type="checkbox" data-k="warm"><span><b>Blankets, sleeping bags and warm clothes</b><small>In winter, a power cut can also mean no heating.</small></span></label>
+    </li>
+    <li><h3>News and keeping in touch</h3>
+      <label><input type="checkbox" data-k="radio"><span><b>Battery or wind-up FM radio</b><small>Radio can still reach you when the internet, mobile data or the power is down.</small></span></label>
+      <label><input type="checkbox" data-k="power"><span><b>Charged power bank</b><small>Top it up every few months. Keep a charging cable with it.</small></span></label>
+      <label><input type="checkbox" data-k="numbers"><span><b>Important numbers on paper</b><small>Family, your GP, your bank (or 159, which connects you to most UK banks), your energy supplier and your neighbours.</small></span></label>
+    </li>
+    <li><h3>Money and documents</h3>
+      <label><input type="checkbox" data-k="cash"><span><b>Cash: a mix of coins and notes</b><small>For when card machines, banking apps or cash machines stop working. A card from a second bank helps too.</small></span></label>
+      <label><input type="checkbox" data-k="docs"><span><b>Printed copies of ID and key documents</b><small>Useful if you can't get online to reach them. Keep them somewhere safe.</small></span></label>
+    </li>
+    <li><h3>Health</h3>
+      <label><input type="checkbox" data-k="firstaid"><span><b>First aid kit</b></span></label>
+      <label><input type="checkbox" data-k="meds"><span><b>Essential medicines and a written list of them</b><small>Note each medicine and its dose. The government suggests ordering repeat prescriptions up to 5 working days before you need them.</small></span></label>
+      <label><input type="checkbox" data-k="hygiene"><span><b>Hand sanitiser, wet wipes and bathroom products</b></span></label>
+    </li>
+    <li><h3>If they apply to you</h3>
+      <label><input type="checkbox" data-k="baby"><span><b>Baby formula, nappies and wipes</b><small>Ready-to-feed formula is best, as it doesn't need water or power.</small></span></label>
+      <label><input type="checkbox" data-k="pets"><span><b>Pet food and bottled water</b></span></label>
+    </li>
+    <li><h3>Plans, not things</h3>
+      <label><input type="checkbox" data-k="plan"><span><b>A household plan</b><small>Where to meet, who checks on whom, and who needs extra help.</small></span></label>
+      <label><input type="checkbox" data-k="shutoff"><span><b>Know how to turn off your gas, electricity and water</b></span></label>
+      <label><input type="checkbox" data-k="smoke"><span><b>Smoke alarms tested monthly</b></span></label>
+      <label><input type="checkbox" data-k="psr"><span><b>Priority Services Register, if you need it</b><small>A free register run by energy and water companies for people who'd need extra help in a power or water cut, for example because of a medical condition, age or a disability. Ask your supplier.</small></span></label>
+      <label><input type="checkbox" data-k="neighbours"><span><b>Swapped numbers with a neighbour</b></span></label>
+    </li>
+  </ul>
+
+  <h2>In a power cut</h2>
+  <p>Call <b>105</b> in England, Scotland and Wales, or <b>03457 643643</b> in Northern Ireland. It's free and puts you through to your local network operator, whoever your supplier is.</p>
+
+  <h2>Get your accounts ready too</h2>
+  <p>A lot of outages are attacks on systems, so it's worth making sure a breach somewhere else can't lock you out of your own accounts:</p>
+  <ul>
+    <li>Use a different password for your email and your bank, and turn on two-step verification. See <a href="../passwords/">Password exposed</a>.</li>
+    <li>Know how you'd pay if your bank's app went down. See <a href="../bank-down/">Your bank or app is down</a>.</li>
+  </ul>
+
+  <div class="myth">
+    <b>Watch out</b>
+    <p>Scammers follow the news. During an outage you may get texts or calls offering "help" or asking you to confirm details. Check only through official websites, the radio, or numbers you've written down yourself.</p>
+  </div>
+
+  <h2>Recent outages and disruptive attacks</h2>
+  <p class="small">From the tracker, updated three times a day.</p>
+  <div class="recent" id="recent" data-sectors="Infrastructure|Cloud & telecom|Banking|Payments|Government" data-types="Disruption|DDoS|IT outage (not an attack)|Unknown"><div class="small">Loading…</div></div>
+  <p class="small"><a href="../../">See the full tracker →</a></p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://beready.campaign.gov.uk/be-ready-for-emergencies/">GOV.UK: Be Ready for emergencies (checklist and advice)</a></li>
+    <li><a href="https://www.itv.com/news/2026-10-23/what-items-are-on-the-be-ready-checklist-and-how-can-households-get-prepared">ITV News: What items are on the Be Ready checklist</a></li>
+    <li><a href="https://live.euronext.com/en/financial-news/cyberattack-hits-orlen-gas-trading-plus-czech-and-lithuanian-operations">Reuters: cyberattack hits Orlen (17 Dec 2026)</a></li>
+    <li><a href="https://stopscamsuk.org.uk/our-programmes/159-phone-number/">Stop Scams UK: 159</a></li>
+  </ul>
+  <p class="small">Last checked 18 December 2026. This is general guidance. Follow official advice in a real emergency.</p>
+</main>
+
+<footer>
+  <p><a href="../">More guides: what to do after a breach</a> · <a href="../../">Back to the tracker</a></p>
+</footer>
+<script src="../guide.js"></script>
+<script>
+(() => {
+  const KEY = 'tth-be-ready';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const boxes = [...document.querySelectorAll('#kit input[type=checkbox]')];
+  const done = document.getElementById('done'), meter = document.getElementById('meter');
+  document.getElementById('total').textContent = boxes.length;
+  function update() {
+    const n = boxes.filter((b) => b.checked).length;
+    done.textContent = n; meter.style.width = (100 * n / boxes.length) + '%';
+  }
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', () => {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('reset').onclick = () => { boxes.forEach((b) => { b.checked = false; }); saved = {}; try { localStorage.removeItem(KEY); } catch (e) {} update(); };
+  const ppl = document.getElementById('ppl'), water = document.getElementById('water');
+  ppl.addEventListener('input', () => { const n = Math.max(1, Math.min(20, parseInt(ppl.value, 10) || 1)); water.textContent = (n * 9) + ' litres'; });
+})();
+</script>
+</body>
+</html>
