@@ -50,7 +50,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 </style></head><body><div id="stage">
 <div id="haze" class="layer"></div><div id="floorwrap"><div id="floor"></div></div>
 <div id="scenes" class="layer"></div>
-<div id="top"><span id="topmark"></span><div class="brand">TRACK THE HACKS</div><div class="date" id="date"></div></div>
+<div id="top"><span id="topmark"></span><div class="brand">TRACKTHEHACKS.COM</div><div class="date" id="date"></div></div>
 <div id="prog"><i></i></div>
 <div id="cap"></div>
 <div id="vig" class="layer"></div><div id="grain" class="layer"></div>
@@ -157,7 +157,7 @@ B.map=(s)=>{const tags=(s.world||[]).map(w=>`<div class="anim" data-cue="${w._t}
  <div style="position:absolute;left:60px;right:180px;top:1050px;display:flex;gap:14px">${tags}${tags?'<div style="margin-left:auto;align-self:center" class="src">WORLDWIDE</div>':''}</div>`};
 B.cta=(s)=>`<div class="content" style="top:370px;display:flex;flex-direction:column;align-items:center;text-align:center">
  <div class="identmark" style="filter:drop-shadow(0 20px 60px rgba(255,59,48,.45))">${mark(220,false)}</div>
- <div style="font:900 92px/1 InterD;letter-spacing:.02em;margin-top:34px">${esc(s.title||'TRACK THE HACKS')}</div>
+ <div style="font:900 70px/1 InterD;letter-spacing:.01em;margin-top:34px;white-space:nowrap">${esc(s.title||'TRACKTHEHACKS.COM')}</div>
  <div style="font:600 34px InterS;color:var(--muted);margin-top:18px">${esc(s.tagline||'UK breaches, sourced. Every morning.')}</div>
  <div class="anim" data-cue="${s._button_t}" data-fx="stamp" style="margin-top:56px;padding:30px 64px;border-radius:999px;background:${C.red};font:900 44px InterD;letter-spacing:.03em;box-shadow:0 20px 60px rgba(255,59,48,.45)">${esc(s.button||'FOLLOW FOR DAILY UPDATES').toUpperCase()}</div>
  <div style="margin-top:44px;padding:18px 28px;border:2px solid var(--line);border-radius:16px;background:var(--surf);font:700 28px JBM">${esc(s.url||'trackthehacks.com')}</div>
