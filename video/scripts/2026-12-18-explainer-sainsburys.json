@@ -1,0 +1,43 @@
+{
+  "slug": "tth-affected-sainsburys-2026-12-18",
+  "kind": "explainer",
+  "date_label": "Fri 18 Dec 2026",
+  "max_seconds": 50,
+  "title": "Sainsbury's Food to Order data breach: were you affected? What to do now",
+  "caption": "Ordered Christmas food from Sainsbury's Food to Order website? Sainsbury's says customers' names, email and home addresses and phone numbers may have been accessed. Passwords, Nectar details and card numbers were not compromised, and orders are going ahead. Here's what to do now, and the scam messages to watch for.",
+  "hashtags": ["#databreach", "#Sainsburys", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {"type": "hook", "chip": "DATA BREACH", "chip_color": "red", "number": "SAINSBURY'S", "sub": "Food to Order website",
+     "label": "Were you affected?", "badge": "What to do",
+     "say": "Sainsbury's says customer details on its Christmas Food to Order website may have been accessed. Were you affected? Here's what to do."},
+    {"type": "cards", "chip": "What may have been accessed", "color": "red",
+     "cards": [
+       {"label": "Names", "icon": "user", "cue": "names"},
+       {"label": "Email addresses", "icon": "mail", "cue": "email"},
+       {"label": "Home addresses", "icon": "home", "cue": "home"},
+       {"label": "Phone numbers", "icon": "phone", "cue": "phone"},
+       {"label": "Cards, passwords, Nectar", "sub": "not compromised", "icon": "card", "color": "green", "tag": "SAFE", "cue": "Card"}
+     ],
+     "source": "Sainsbury's, via ITV News",
+     "say": "Sainsbury's says names, email addresses, home addresses and phone numbers may have been accessed. Card numbers, passwords and Nectar details were not compromised."},
+    {"type": "cards", "chip": "Do this now", "chip_icon": "shield", "color": "blue",
+     "headline": {"line1": "Three steps.", "line2": "Two minutes.", "line2_color": "blue"},
+     "cards": [
+       {"big": "1", "label": "Don't click email links", "sub": "Go to the Sainsbury's site yourself", "cue": "click"},
+       {"big": "2", "label": "Be wary of calls", "sub": "Even if they know your address", "cue": "calls"},
+       {"big": "3", "label": "No need to cancel cards", "sub": "Card numbers weren't taken", "cue": "cancel"}
+     ],
+     "say": "One. Don't click links in emails. Go to the website yourself. Two. Be wary of calls, even if they know your address. Three. There's no need to cancel your card."},
+    {"type": "message", "chip": "Scams to watch for", "sender": "Order Support", "channel": "Text message",
+     "text": "Your Christmas order is on hold. Confirm your payment within 2 hrs at order-check.example",
+     "highlights": ["on hold", "within 2 hrs", "order-check.example"],
+     "flags": [
+       {"icon": "alert", "text": "A problem with your order", "cue": "problem"},
+       {"icon": "clock", "text": "A deadline to rush you", "cue": "deadline"},
+       {"icon": "link", "text": "A link that isn't the shop's site", "cue": "link"}
+     ],
+     "say": "After breaches like this, criminals often send fake order messages. Watch for a problem with your order, a deadline, and a link that isn't the shop's site."},
+    {"type": "cta", "button": "Follow for breach alerts", "button_cue": "Follow",
+     "say": "If in doubt, contact Sainsbury's directly. Follow for breach alerts."}
+  ]
+}
