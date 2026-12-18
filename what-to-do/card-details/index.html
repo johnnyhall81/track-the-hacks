@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card details exposed in a data breach? What to do | Track the Hacks</title>
+<meta name="description" content="A company says your card details were caught up in a data breach. Do you need to cancel your card? Plain-English steps, your refund rights and the scams to watch for. UK guide.">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="../../">Track the Hacks</a>
+    <span class="nav"><a href="../../">Tracker</a> · <a href="../" aria-current="page">What to do</a></span>
+  </div>
+</header>
+
+<main class="read">
+  <p class="crumb"><a href="../">What to do</a> › Card details</p>
+  <h1>Card details exposed in a data breach? What to do</h1>
+  <p class="dek">A company has told you your card details were caught up in a breach. Here's whether you need a new card, what your rights are if money goes, and the scam to watch for.</p>
+
+  <div class="now">
+    <h2>Do this now</h2>
+    <ol>
+      <li><b>Check exactly what was taken.</b> Read the company's email: does it say full card numbers, or only part of the number (such as the last four digits)?</li>
+      <li><b>If full card details may be out, ask your bank for a new card.</b> Call the number on the back of your card. It's free, and it stops the old number working.</li>
+      <li><b>Check your statements</b> for the next few months, including small payments you don't recognise.</li>
+      <li><b>Be ready for scam calls and messages</b> that mention the breach. If someone calls "from your bank", hang up and call <b>159</b>.</li>
+    </ol>
+  </div>
+
+  <h2>Do I need to cancel my card?</h2>
+  <p><b>Usually not, if only part of the number was taken.</b> The first or last few digits on their own can't be used to pay for anything.</p>
+  <p><b>Yes, if the company says the full card number and expiry date were taken, or won't say what was taken.</b> A replacement card is free and takes a few days. It's cheap insurance.</p>
+  <p>Companies usually say which it was in their notice. For example, Lakeland said no payment details were exposed in its December breach, while mont-bell said partial card numbers and expiry dates were taken.</p>
+
+  <div class="myth">
+    <b>Myth</b>
+    <p>"The company says no full card details were taken, so I'm safe." Your card is safe, but your name, email and the last digits of your card make a scam call far more convincing. The follow-up scam is usually the bigger risk.</p>
+  </div>
+
+  <h2>If money is taken: your rights</h2>
+  <p>If someone uses your card details without your permission, the payment is "unauthorised", and the rules are on your side:</p>
+  <ul>
+    <li>Your bank should refund it by <b>the end of the next business day</b> after you report it, plus any charges or interest it caused.</li>
+    <li>Tell your bank as soon as you can. You have up to <b>13 months</b> from the payment date, but don't wait.</li>
+    <li>The bank can only refuse if you authorised the payment, acted fraudulently, or didn't keep your card details, PIN or password safe in a way that let the payment happen.</li>
+  </ul>
+  <p>It's different if you were <b>tricked into making a payment yourself</b> (for example, moving money to a "safe account"). Since 7 October 2024, most victims can get money back up to £85,000, though your bank may not refund the first £100.</p>
+
+  <h2>Spotting the follow-up scam</h2>
+  <p>After a breach, criminals often contact people pretending to be the company or their bank, quoting real details to sound genuine. Watch for:</p>
+  <ul>
+    <li>A call "from your bank's fraud team" about your card. A genuine bank won't ask you to move money to a "safe account" or to read out your PIN or full password.</li>
+    <li>A text or email offering a "refund" or asking you to "verify your card" after the breach.</li>
+  </ul>
+  <p><b>159</b> connects you to your bank's real fraud line. It covers banks holding more than 99% of UK current accounts, and scammers can't fake it. Forward scam texts to <b>7726</b>; it's free.</p>
+
+  <h2>Reporting fraud</h2>
+  <p>If you've lost money, tell your bank first. Then report it: in England, Wales and Northern Ireland to <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online or on 0300 123 2040 (it replaced Action Fraud in December 2025); in Scotland, to Police Scotland on 101.</p>
+
+  <h2>Recent breaches involving card details</h2>
+  <p class="small">From the tracker, updated three times a day.</p>
+  <div class="recent" id="recent"><div class="small">Loading…</div></div>
+  <p class="small"><a href="../../">See the full tracker →</a></p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.fca.org.uk/consumers/fraudulent-payments">FCA: Fraudulent and unauthorised payments</a></li>
+    <li><a href="https://stopscamsuk.org.uk/our-programmes/159-phone-number/">Stop Scams UK: 159</a></li>
+    <li><a href="https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message">NCSC: Report a scam text message</a></li>
+    <li><a href="https://www.gov.uk/government/news/report-fraud-new-service-from-city-of-london-police">GOV.UK: Report Fraud replaces Action Fraud</a></li>
+  </ul>
+  <p class="small">Last checked 18 December 2026. This is general guidance, not financial or legal advice. If you're unsure, speak to your bank.</p>
+</main>
+
+<footer>
+  <p><a href="../">More guides: what to do after a breach</a> · <a href="../../">Back to the tracker</a></p>
+</footer>
+
+<script>
+(() => {
+  const TAGS = ['Card details', 'Partial card details'];
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    const head = rows.shift() || [];
+    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  }
+  const box = document.getElementById('recent');
+  const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
+  fetch('../../data/incidents.csv', {cache: 'no-cache'}).then((r) => r.text()).then((t) => {
+    const rows = parseCSV(t).filter((r) => (r.data_taken || '').split(/;\s*/).some((k) => TAGS.includes(k)))
+      .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+    if (!rows.length) { box.replaceChildren(el('div', 'small', 'None logged recently.')); return; }
+    box.replaceChildren(...rows.map((r) => {
+      const d = el('div');
+      const dt = new Date(r.date + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+      d.append(el('div', 'm', dt + ' · ' + r.region + ' · ' + r.data_taken.split(/;\s*/).filter((k) => TAGS.includes(k)).join(', ')));
+      const txt = r.event.length > 150 ? r.event.slice(0, 145).replace(/\s\S*$/, '') + '…' : r.event;
+      d.append(document.createTextNode(txt + ' '));
+      if (r.url) { const a = el('a', null, (r.source || 'Source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }
+      return d;
+    }));
+  }).catch(() => box.replaceChildren(el('div', 'small', 'Could not load recent incidents.')));
+})();
+</script>
+</body>
+</html>

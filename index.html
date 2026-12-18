@@ -30,6 +30,10 @@ header{border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .logo span{color:var(--blue)}
 .upd{font-size:.85rem;color:var(--muted)}
+.tr{display:flex;align-items:baseline;gap:14px}
+.wtd{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.wtd:hover{color:var(--ink)}
+.item .facts a.guide{color:var(--muted);white-space:nowrap}
 .intro{padding:28px 0 8px}
 h1{font-family:var(--serif);font-weight:400;font-size:2.3rem;line-height:1.15;margin:0 0 10px}
 .dek{font-size:1.1rem;color:var(--muted);margin:0;max-width:42em}
@@ -133,7 +137,7 @@ footer p{margin:6px 0}
 <header>
   <div class="top" style="max-width:920px;margin:0 auto">
     <a class="logo" href="./">Track the Hacks</a>
-    <span class="upd" id="upd-top"></span>
+    <span class="tr"><span class="upd" id="upd-top"></span><a class="wtd" href="what-to-do/">What to do</a></span>
   </div>
 </header>
 
@@ -255,6 +259,7 @@ footer p{margin:6px 0}
 
   <footer>
     <p>Compiled by <a href="https://www.linkedin.com/in/john-hall-6203a4320/" target="_blank" rel="noopener">John Hall</a>. Suggestions and corrections: <a href="https://github.com/johnnyhall81/track-the-hacks/issues" target="_blank" rel="noopener">open an issue</a>.</p>
+    <p>Caught up in a breach? <a href="what-to-do/">Plain-English guides on what to do next</a>.</p>
     <p><span id="updated"></span> · <a href="https://github.com/johnnyhall81/track-the-hacks/tree/main/data">Download the data</a></p>
   </footer>
 </main>
@@ -324,8 +329,17 @@ footer p{margin:6px 0}
     if (r.data_taken) fx.push(['Data taken', r.data_taken === 'None reported' ? 'none reported' : r.data_taken === 'Not disclosed' ? 'not disclosed' : r.data_taken.split(/;\s*/).join(' · ')]);
     if (+r.records) fx.push(['Records', recs(+r.records)]);
     if (r.attacker) fx.push(['Attacker', r.attacker]);
-    if (fx.length) { const f = el('p', 'facts'); fx.forEach(([k, v], i) => { if (i) f.append(document.createTextNode('   ·   ')); f.append(el('b', null, k + ': '), document.createTextNode(v)); }); it.append(f); }
+    if (fx.length) { const f = el('p', 'facts'); fx.forEach(([k, v], i) => { if (i) f.append(document.createTextNode('   ·   ')); f.append(el('b', null, k + ': '), document.createTextNode(v)); });
+      const g = guideFor(r.data_taken); if (g) { const a = el('a', 'guide', 'What to do →'); a.href = g; f.append(document.createTextNode('   ·   '), a); }
+      it.append(f); }
     return it;
+  }
+  const GUIDES = {'Card details': 'what-to-do/card-details/', 'Partial card details': 'what-to-do/card-details/'};
+  function guideFor(dt) {
+    const tags = (dt || '').split(/;\s*/).filter((k) => k && k !== 'Not disclosed' && k !== 'None reported');
+    if (!tags.length) return '';
+    for (const k of tags) if (GUIDES[k]) return GUIDES[k];
+    return 'what-to-do/';
   }
   function pager(listId, btnId, rows, step, emptyMsg) {
     let n = step; const list = $(listId), btn = $(btnId);
