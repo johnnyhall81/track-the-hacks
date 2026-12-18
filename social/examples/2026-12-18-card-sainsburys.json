@@ -1,0 +1,17 @@
+{
+  "slug": "tth-card-sainsburys-2026-12-18",
+  "kind": "card",
+  "date_label": "15 DEC 2026",
+  "card": {
+    "chip": "UK DATA BREACH",
+    "name": "Sainsbury's",
+    "sub": "Christmas Food to Order website",
+    "lead": "Customer details *may have been accessed.*",
+    "cards": ["Names", "Email addresses", "Home addresses", "Phone numbers"],
+    "safe": "Card numbers, passwords, Nectar",
+    "source": "Sainsbury's, via ITV News",
+    "note": "Main site & Argos unaffected"
+  },
+  "caption": "Sainsbury's says customers' names, email and home addresses and phone numbers may have been accessed through its Christmas Food to Order website. Card numbers, passwords and Nectar details were not compromised. Criminals often follow breaches like this with fake order or refund messages, so go to the website yourself rather than clicking links.",
+  "hashtags": ["#databreach", "#Sainsburys", "#UKnews", "#cybersecurity"]
+}

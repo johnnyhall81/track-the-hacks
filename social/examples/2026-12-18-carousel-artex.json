@@ -1,0 +1,12 @@
+{
+  "slug": "tth-carousel-artex-2026-12-18",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "AI-LINKED", "text": "Hackers using an *AI tool called ARTEX* broke into 81 US government servers within hours of a Microsoft patch.", "source": "BleepingComputer", "motif": "lock"},
+    {"text": "CrowdStrike says the same group targeted about *290 organisations* in nearly 60 countries.", "source": "CrowdStrike, 13 Dec", "motif": "dots"},
+    {"text": "In South Korea, ARTEX was used to breach *seven financial firms*, exposing about 66,000 people.", "source": "ThreatBook / CrowdStrike", "motif": "lock-racks"},
+    {"text": "Ireland's cyber agency warns of *\"significantly elevated cyber risk\"* from AI attack frameworks such as ARTEX.", "source": "NCSC Ireland", "motif": "blue"}
+  ],
+  "caption": "ARTEX: the AI hacking tool behind a wave of break-ins. Hackers used it to get into 81 US government servers within hours of a Microsoft patch, CrowdStrike says the same group targeted about 290 organisations, and in South Korea it was used against seven financial firms. Every item is sourced on the tracker.",
+  "hashtags": ["#cybersecurity", "#AI", "#ARTEX", "#hacking", "#UKnews"]
+}

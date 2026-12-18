@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../video/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterD;src:url(../video/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:InterB;src:url(../video/fonts/Inter-Bold.otf)}
+@font-face{font-family:Mono;src:url(../video/fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#0A0C10;color:#F4F6F9;position:relative;overflow:hidden}
+#bg{position:absolute;inset:0}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.15) 0%,rgba(10,12,16,.55) 45%,#0A0C10 72%)}
+.wrap{position:absolute;inset:72px;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;font-family:Mono;letter-spacing:.12em;font-size:28px;border-bottom:2px solid #2A3240;padding-bottom:22px}
+.brand{display:flex;gap:14px;align-items:center}
+.dim{color:#8D96A6;font-size:24px}
+.n{color:#8D96A6;font-size:24px;border:2px solid #2A3240;border-radius:30px;padding:8px 18px;background:rgba(10,12,16,.6)}
+.chip{display:inline-block;background:#FF3B30;color:#fff;font-family:Mono;font-size:26px;letter-spacing:.16em;padding:12px 20px;border-radius:8px;align-self:flex-start}
+.big{font-family:Anton;font-size:178px;line-height:1.02;margin-top:28px;text-transform:uppercase;white-space:nowrap}
+.sub{font-family:InterD;font-size:48px;color:#8D96A6;margin-top:10px}
+.lead{font-family:InterD;font-size:54px;line-height:1.12;margin-top:40px}
+.story{font-family:InterD;font-size:76px;line-height:1.1;letter-spacing:-.01em;margin-top:auto;margin-bottom:56px}
+em{font-style:normal;color:#FF3B30}
+.cards{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c{background:#141921;border:2px solid #2A3240;border-left:6px solid #FF3B30;border-radius:14px;padding:20px 22px;font-family:InterB;font-size:34px}
+.c.g{border-left-color:#30D158;grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.c.g small{font-family:Mono;font-size:22px;color:#30D158;border:2px solid #30D158;padding:6px 12px;border-radius:6px;letter-spacing:.12em;white-space:nowrap}
+.c.w{grid-column:span 2}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;font-family:Mono;font-size:22px;letter-spacing:.1em;color:#8D96A6;border-top:2px solid #2A3240;padding-top:22px;text-transform:uppercase}
+.foot b{color:#F4F6F9;font-size:28px;text-transform:none;white-space:nowrap}
+.story+.foot{margin-top:0}
+</style></head><body><canvas id="bg" width="1080" height="1350"></canvas><div class="shade" id="shade"></div><div class="wrap" id="w"></div>
+<script>
+const P=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const lock='<svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" stroke="#F4F6F9" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#FF3B30"/><rect x="11" y="13.6" width="2" height="4.6" rx="1" fill="#0A0C10"/></svg>';
+let h='<div class="bar"><div class="brand">'+lock+'TRACKTHEHACKS.COM</div>'+(P.page?'<div class="n">'+esc(P.page)+'</div>':'<div class="dim">'+esc(P.date_label||'')+'</div>')+'</div>';
+const foot='<div class="foot"><div>'+(P.source?'Source: '+esc(P.source):'')+(P.note?'<br>'+esc(P.note):'')+'</div><b>trackthehacks.com</b></div>';
+if(P.mode==='slide'){
+  h+='<div class="story">'+(P.chip?'<div class="chip" style="margin-bottom:34px">'+esc(P.chip)+'</div><br>':'')+md(P.text)+'</div>'+foot;
+}else{
+  document.getElementById('shade').style.display='none';
+  h+='<div class="chip" style="margin-top:56px">'+esc(P.chip||'UK DATA BREACH')+'</div><div class="big" id="big">'+esc(P.name)+'</div>';
+  if(P.sub)h+='<div class="sub">'+esc(P.sub)+'</div>';
+  if(P.lead)h+='<div class="lead">'+md(P.lead)+'</div>';
+  const cs=(P.cards||[]).map(l=>'<div class="c">'+esc(l)+'</div>');
+  if(cs.length%2)cs[cs.length-1]=cs[cs.length-1].replace('class="c"','class="c w"');
+  if(P.safe)cs.push('<div class="c g"><span>'+esc(P.safe)+'</span><small>NOT AFFECTED</small></div>');
+  if(cs.length)h+='<div class="cards">'+cs.join('')+'</div>';
+  h+=foot;
+}
+document.getElementById('w').innerHTML=h;
+const b=document.getElementById('big');if(b){let f=178;while(b.scrollWidth>936&&f>80){f-=4;b.style.fontSize=f+'px'}}
+// code-drawn background (no photos)
+const c=document.getElementById('bg').getContext('2d');let r=7+(P.seed||0)*13;const R=()=>(r=(r*9301+49297)%233280)/233280;
+const m=P.motif||'binary';
+const g=c.createRadialGradient((P.seed||0)%2?900:150,250,20,540,400,900);g.addColorStop(0,'rgba(255,59,48,.26)');g.addColorStop(1,'rgba(10,12,16,0)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+if(P.mode==='slide'){c.font='22px Mono';
+for(let row=0;row<34;row++){const y=150+row*26;for(let col=0;col<46;col++){const x=20+col*23+(row%2)*11;const v=R();
+ if(m==='blue'){if(v<.5){c.fillStyle='rgba(77,163,255,'+(0.08+0.25*R())+')';c.fillText(v<.25?'1':'0',x,y)}}
+ else if(m==='dots'){if(v<.12){c.fillStyle='rgba(255,59,48,'+(0.3+0.6*R())+')';c.beginPath();c.arc(x,y,3+3*R(),0,7);c.fill()}else{c.fillStyle='rgba(141,150,166,.12)';c.fillRect(x,y,2,2)}}
+ else if(m==='racks'||m==='lock-racks'){if(v<.35){c.fillStyle='rgba(244,246,249,'+(0.05+0.2*R())+')';c.fillRect(x,y-14,18,4)}}
+ else {if(v<.4){c.fillStyle=(R()<.08?'rgba(255,59,48,.7)':'rgba(141,150,166,'+(0.06+0.2*R())+')');c.fillText(R()<.5?'1':'0',x,y)}}}}
+if(m==='lock'||m==='lock-racks'){const cx=540,top=250;for(let y=0;y<420;y+=14)for(let x=-200;x<=200;x+=14){let on=false;
+ if(y>=170)on=!(Math.hypot(x,y-280)<28||(Math.abs(x)<10&&y>280&&y<360));
+ else{const dd=Math.hypot(x,y-150);if(dd>110&&dd<150&&y<=150)on=true;if(Math.abs(Math.abs(x)-130)<20&&y>150)on=true}
+ if(on){c.fillStyle='rgba(255,59,48,'+(0.25+0.35*R())+')';c.fillRect(cx+x,top+y,8,8)}}}}
+document.title='ready';
+</script></body></html>
