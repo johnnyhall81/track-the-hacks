@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-18.mp4 (+ .txt caption): daily, 18 Dec 2026
 - tth-scam-2026-12-17.mp4 (+ .txt caption): scam of the week, SIM swap (NCSC warning), 17 Dec 2026
 - track-the-hacks-2026-12-17.mp4 (+ .txt caption): daily, 17 Dec 2026
 - track-the-hacks-2026-12-16.mp4 (+ .txt caption): daily, 16 Dec 2026
