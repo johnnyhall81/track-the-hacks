@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Card details exposed in a data breach? What to do | Track the Hacks</title>
 <meta name="description" content="A company says your card details were caught up in a data breach. Do you need to cancel your card? Plain-English steps, your refund rights and the scams to watch for. UK guide.">
+<meta property="og:title" content="Card details exposed in a data breach? What to do">
+<meta property="og:description" content="A company says your card details were caught up in a data breach. Do you need to cancel your card? Plain-English steps, your refund rights and the scams to watch for. UK guide.">
+<meta property="og:url" content="https://trackthehacks.com/what-to-do/card-details/">
+<meta property="og:image" content="https://trackthehacks.com/og.png">
+<link rel="canonical" href="https://trackthehacks.com/what-to-do/card-details/">
 <link rel="stylesheet" href="../guide.css">
+<script data-goatcounter="https://trackthehacks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
   <div class="top">
     <a class="logo" href="../../">Track the Hacks</a>
-    <span class="nav"><a href="../../">Tracker</a> · <a href="../" aria-current="page">What to do</a></span>
+    <span class="nav"><a href="../../">Tracker</a> · <a href="../">What to do</a></span>
   </div>
 </header>
 
@@ -47,7 +53,7 @@
     <li>Tell your bank as soon as you can. You have up to <b>13 months</b> from the payment date, but don't wait.</li>
     <li>The bank can only refuse if you authorised the payment, acted fraudulently, or didn't keep your card details, PIN or password safe in a way that let the payment happen.</li>
   </ul>
-  <p>It's different if you were <b>tricked into making a payment yourself</b> (for example, moving money to a "safe account"). Since 7 October 2024, most victims can get money back up to £85,000, though your bank may not refund the first £100.</p>
+  <p>It's different if you were <b>tricked into making a payment yourself</b> (for example, moving money to a "safe account"). For payments made since 7 October 2024, you may be able to get up to £85,000 back, though your bank may not refund the first £100.</p>
 
   <h2>Spotting the follow-up scam</h2>
   <p>After a breach, criminals often contact people pretending to be the company or their bank, quoting real details to sound genuine. Watch for:</p>
@@ -62,7 +68,7 @@
 
   <h2>Recent breaches involving card details</h2>
   <p class="small">From the tracker, updated three times a day.</p>
-  <div class="recent" id="recent"><div class="small">Loading…</div></div>
+  <div class="recent" id="recent" data-tags="Card details|Partial card details"><div class="small">Loading…</div></div>
   <p class="small"><a href="../../">See the full tracker →</a></p>
 
   <h2>Sources</h2>
@@ -78,41 +84,6 @@
 <footer>
   <p><a href="../">More guides: what to do after a breach</a> · <a href="../../">Back to the tracker</a></p>
 </footer>
-
-<script>
-(() => {
-  const TAGS = ['Card details', 'Partial card details'];
-  function parseCSV(text) {
-    const rows = []; let row = [], f = '', q = false;
-    for (let i = 0; i < text.length; i++) {
-      const c = text[i];
-      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
-      else if (c === '"') q = true;
-      else if (c === ',') { row.push(f); f = ''; }
-      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
-      else f += c;
-    }
-    if (f !== '' || row.length) { row.push(f); rows.push(row); }
-    const head = rows.shift() || [];
-    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-  }
-  const box = document.getElementById('recent');
-  const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
-  fetch('../../data/incidents.csv', {cache: 'no-cache'}).then((r) => r.text()).then((t) => {
-    const rows = parseCSV(t).filter((r) => (r.data_taken || '').split(/;\s*/).some((k) => TAGS.includes(k)))
-      .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-    if (!rows.length) { box.replaceChildren(el('div', 'small', 'None logged recently.')); return; }
-    box.replaceChildren(...rows.map((r) => {
-      const d = el('div');
-      const dt = new Date(r.date + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-      d.append(el('div', 'm', dt + ' · ' + r.region + ' · ' + r.data_taken.split(/;\s*/).filter((k) => TAGS.includes(k)).join(', ')));
-      const txt = r.event.length > 150 ? r.event.slice(0, 145).replace(/\s\S*$/, '') + '…' : r.event;
-      d.append(document.createTextNode(txt + ' '));
-      if (r.url) { const a = el('a', null, (r.source || 'Source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }
-      return d;
-    }));
-  }).catch(() => box.replaceChildren(el('div', 'small', 'Could not load recent incidents.')));
-})();
-</script>
+<script src="../guide.js"></script>
 </body>
 </html>

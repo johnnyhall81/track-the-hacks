@@ -329,17 +329,25 @@ footer p{margin:6px 0}
     if (r.data_taken) fx.push(['Data taken', r.data_taken === 'None reported' ? 'none reported' : r.data_taken === 'Not disclosed' ? 'not disclosed' : r.data_taken.split(/;\s*/).join(' · ')]);
     if (+r.records) fx.push(['Records', recs(+r.records)]);
     if (r.attacker) fx.push(['Attacker', r.attacker]);
-    if (fx.length) { const f = el('p', 'facts'); fx.forEach(([k, v], i) => { if (i) f.append(document.createTextNode('   ·   ')); f.append(el('b', null, k + ': '), document.createTextNode(v)); });
-      const g = guideFor(r.data_taken); if (g) { const a = el('a', 'guide', 'What to do →'); a.href = g; f.append(document.createTextNode('   ·   '), a); }
+    const gl = guideFor(r); if (fx.length || gl) { const f = el('p', 'facts'); fx.forEach(([k, v], i) => { if (i) f.append(document.createTextNode('   ·   ')); f.append(el('b', null, k + ': '), document.createTextNode(v)); });
+      if (gl) { const a = el('a', 'guide', 'What to do →'); a.href = gl; if (fx.length) f.append(document.createTextNode('   ·   ')); f.append(a); }
       it.append(f); }
     return it;
   }
-  const GUIDES = {'Card details': 'what-to-do/card-details/', 'Partial card details': 'what-to-do/card-details/'};
-  function guideFor(dt) {
-    const tags = (dt || '').split(/;\s*/).filter((k) => k && k !== 'Not disclosed' && k !== 'None reported');
-    if (!tags.length) return '';
-    for (const k of tags) if (GUIDES[k]) return GUIDES[k];
-    return 'what-to-do/';
+  const GUIDE_ORDER = [
+    [['Card details', 'Partial card details'], 'card-details'],
+    [['Bank details', 'ID numbers', 'Financial data'], 'bank-details-ni'],
+    [['Passwords'], 'passwords'],
+    [['Order or booking details'], 'booking-order-address'],
+  ];
+  function guideFor(r) {
+    const tags = (r.data_taken || '').split(/;\s*/).filter((k) => k && k !== 'Not disclosed' && k !== 'None reported');
+    if (tags.length) {
+      for (const [ks, slug] of GUIDE_ORDER) if (tags.some((k) => ks.includes(k))) return 'what-to-do/' + slug + '/';
+      return 'what-to-do/breach-email/';
+    }
+    if ((r.sector === 'Banking' || r.sector === 'Payments') && ['Disruption', 'DDoS', 'IT outage (not an attack)', 'Unknown'].includes(r.attack_type)) return 'what-to-do/bank-down/';
+    return '';
   }
   function pager(listId, btnId, rows, step, emptyMsg) {
     let n = step; const list = $(listId), btn = $(btnId);
