@@ -1,0 +1,41 @@
+{
+  "slug": "track-the-hacks-2026-12-18",
+  "kind": "daily",
+  "date_label": "Fri 18 Dec 2026",
+  "max_seconds": 45,
+  "title": "Lakeland data breach + Booking.com ID provider hacked | Today in hacks, 18 Dec",
+  "caption": "Today in hacks, 18 Dec 2026. UK: Lakeland says a supplier was breached, exposing customers' emails, postcodes, phone numbers and order histories, but no payment details. France: budgeting app Linxo exposed IBANs and balances of up to 400,000 users, and Bybit Card holders' details leaked at processor Thredd. Booking.com says its ID-verification provider was breached and Hostelworld confirms guest bookings were stolen. Threat level: Severe. Full tracker: trackthehacks.com",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#Lakeland", "#BookingCom"],
+  "scenes": [
+    {"type": "hook", "number": "13", "label": "new hacks since yesterday", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "Thirteen new hacks logged since yesterday, and the threat level stays severe."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "headline": {"line1": "Lakeland", "line2": "supplier breached"},
+     "cards": [
+       {"label": "Emails & phone numbers", "icon": "mail", "cue": "emails"},
+       {"label": "Postcodes", "icon": "home", "cue": "postcodes"},
+       {"label": "Order histories", "icon": "clock", "cue": "order"},
+       {"label": "No payment details", "icon": "card", "color": "green", "tag": "SAFE", "cue": "payment"}
+     ],
+     "source": "Lakeland",
+     "say": "In the UK, Lakeland says a supplier was breached. Customer emails, postcodes, phone numbers and order histories were exposed, but no payment details."},
+    {"type": "cards", "chip": "Money", "color": "amber",
+     "cards": [
+       {"label": "Linxo, France", "sub": "IBANs and balances, up to 400,000 users", "icon": "bank", "cue": "Linxo"},
+       {"label": "Bybit Card", "sub": "holders' details leaked at processor Thredd", "icon": "card", "cue": "Bybit"}
+     ],
+     "say": "In finance, French budgeting app Linxo exposed bank details and balances of up to four hundred thousand users. Bybit Card holders' details leaked at processor Thredd."},
+    {"type": "cards", "chip": "Worldwide", "color": "blue",
+     "cards": [
+       {"label": "Booking.com", "sub": "ID-verification provider breached", "icon": "id", "cue": "Booking"},
+       {"label": "Hostelworld", "sub": "guest booking details stolen", "icon": "globe", "cue": "Hostelworld"}
+     ],
+     "say": "Booking dot com says its ID check provider was breached, and Hostelworld confirms guest bookings were stolen."},
+    {"type": "quote", "chip": "The warning",
+     "text": "We are frankly seeing an increased likelihood of services being unavailable for periods – short or extended.",
+     "attribution": "Richard Browne, Ireland's National Cyber Security Centre",
+     "say": "Ireland's cyber security centre warns: we are frankly seeing an increased likelihood of services being unavailable."},
+    {"type": "cta",
+     "say": "Got a message quoting your booking? Check it with the company directly. Follow for daily updates."}
+  ]
+}
