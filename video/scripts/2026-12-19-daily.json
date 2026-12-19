@@ -1,0 +1,38 @@
+{
+  "slug": "track-the-hacks-2026-12-19",
+  "kind": "daily",
+  "date_label": "Sat 19 Dec 2026",
+  "max_seconds": 45,
+  "title": "Nobody's Child data breach + Orlen cyber attack halts gas trading | Today in hacks, 19 Dec",
+  "caption": "Today in hacks, 19 Dec 2026. UK: Nobody's Child says its reviews provider was breached, exposing customers' names, contact details and orders, and hackers accessed admin functions of Gatherwell's lottery websites. Deloitte says payroll data of 389,450 people leaked, and AMP Bank says ID documents of about 4,950 home-loan applicants were exposed at a supplier. Poland's Orlen was hit by a serious cyberattack that halted gas trading. Threat level: Severe. Full tracker: trackthehacks.com",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#Deloitte", "#Orlen"],
+  "scenes": [
+    {"type": "hook", "number": "25+", "label": "hacks logged since yesterday", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "Over twenty-five hacks logged since yesterday. Threat level: severe."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "cards": [
+       {"label": "Nobody's Child", "sub": "Names, contact details, orders", "icon": "user", "cue": "Nobody's"},
+       {"label": "Gatherwell", "sub": "Lottery website admin accessed", "icon": "server", "cue": "Gatherwell"}
+     ],
+     "source": "Nobody's Child; Jumbo Interactive",
+     "say": "In the UK, fashion brand Nobody's Child says its reviews provider was breached, exposing customers' names, contact details and orders. And hackers got into admin systems at lottery firm Gatherwell."},
+    {"type": "cards", "chip": "Money", "color": "amber",
+     "cards": [
+       {"label": "Deloitte", "sub": "389,450 people: payroll and bank details", "icon": "bank", "cue": "Deloitte"},
+       {"label": "AMP Bank", "sub": "ID documents of ~4,950 loan applicants", "icon": "id", "cue": "AMP"}
+     ],
+     "say": "Deloitte says payroll data of three hundred and eighty-nine thousand people leaked, including bank details. AMP Bank says ID documents of nearly five thousand loan applicants were exposed."},
+    {"type": "cards", "chip": "Worldwide", "color": "blue",
+     "cards": [
+       {"label": "Orlen, Poland", "sub": "Serious cyberattack halts gas trading", "icon": "alert", "cue": "Orlen"}
+     ],
+     "say": "Poland's energy giant Orlen was hit by a serious cyberattack that halted gas trading."},
+    {"type": "quote", "chip": "The warning",
+     "text": "Expects cyberattacks on Poland to intensify, including with advanced AI tools.",
+     "attribution": "Krzysztof Gawkowski, Poland's Digital Minister",
+     "note": "(paraphrased)",
+     "say": "Poland's digital minister expects more attacks, including with advanced AI tools."},
+    {"type": "cta",
+     "say": "Got a breach email? Don't click its links. Go to the company's site yourself. Follow for daily updates."}
+  ]
+}
