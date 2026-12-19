@@ -1,0 +1,28 @@
+{
+  "slug": "tth-breaking-hmrc-2026-12-19",
+  "kind": "breaking",
+  "date_label": "Sat 19 Dec 2026",
+  "max_seconds": 30,
+  "title": "BREAKING: HMRC hack, 8.5 million people's data taken and they were never told",
+  "caption": "The UK data watchdog has reprimanded HMRC after hackers used a flaw left unpatched since 2017 to take call-centre records of 8.5 million people in 2023: names, addresses and the dates and times of calls. HMRC accepts the findings, says the data is low sensitivity and will not contact those affected. Full tracker: trackthehacks.com",
+  "hashtags": ["#breakingnews", "#databreach", "#UKnews", "#cybersecurity", "#HMRC"],
+  "scenes": [
+    {"type": "hook", "number": "BREAKING", "label": "HMRC", "badge": "8.5m people's data taken", "badge_cue": "million", "badge_color": "red",
+     "say": "Breaking. The UK data watchdog says hackers took records of eight and a half million people from HMRC."},
+    {"type": "cards", "chip": "What was taken", "color": "red",
+     "cards": [
+       {"label": "Names and addresses", "icon": "home", "cue": "Names"},
+       {"label": "Call dates and times", "icon": "clock", "cue": "call"},
+       {"label": "Victims not contacted", "sub": "HMRC calls it low sensitivity", "icon": "bell", "cue": "contact"}
+     ],
+     "source": "ICO; HMRC",
+     "say": "Names, addresses and call-centre records were taken in twenty twenty-three through a flaw left unpatched. HMRC says the data is low sensitivity and won't contact those affected."},
+    {"type": "cards", "chip": "What to do", "color": "green",
+     "cards": [
+       {"label": "Call claiming to be HMRC?", "sub": "Hang up, ring the official number", "big": "1", "icon": "phone", "cue": "Hang"}
+     ],
+     "say": "Get a call claiming to be HMRC? Hang up and ring back on the official number."},
+    {"type": "cta", "button": "FOLLOW FOR BREACH ALERTS",
+     "say": "Follow for breach alerts."}
+  ]
+}
