@@ -1,0 +1,29 @@
+{
+  "slug": "tth-card-apcoa-2026-12-19",
+  "kind": "card",
+  "date_label": "18 DEC 2026",
+  "card": {
+    "chip": "UK SUPPLIER BREACH",
+    "name": "APCOA UK",
+    "sub": "Blue Badge portal",
+    "lead": "Blue Badge holders' data *was compromised.*",
+    "cards": [
+      "Names",
+      "Email addresses",
+      "Home addresses",
+      "Phone numbers",
+      "Vehicle registrations",
+      "Blue Badge records"
+    ],
+    "safe": "Bank & payment details, passwords",
+    "source": "APCOA UK, via The Register",
+    "note": "Supplier: Mobile Worker Plus"
+  },
+  "caption": "Parking operator APCOA UK says a cyberattack on its technology supplier Mobile Worker Plus compromised data from its Blue Badge portal, including names, email and home addresses, phone numbers, vehicle registrations and Blue Badge permit records. It says bank and payment details and passwords were not accessed. Criminals often follow breaches like this with convincing messages about permits or fines, so check directly with the official source rather than clicking links.",
+  "hashtags": [
+    "#databreach",
+    "#APCOA",
+    "#UKnews",
+    "#cybersecurity"
+  ]
+}
