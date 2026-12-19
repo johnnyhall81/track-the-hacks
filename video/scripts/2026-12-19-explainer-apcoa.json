@@ -1,0 +1,43 @@
+{
+  "slug": "tth-affected-apcoa-2026-12-19",
+  "kind": "explainer",
+  "date_label": "Sat 19 Dec 2026",
+  "max_seconds": 50,
+  "title": "APCOA Blue Badge data breach: were you affected? What to do now",
+  "caption": "Used APCOA UK's Blue Badge portal? The parking operator says a cyberattack on its technology supplier Mobile Worker Plus compromised Blue Badge holders' names, email and home addresses, phone numbers, vehicle registrations and permit records. APCOA says bank and payment details and passwords were not accessed. Here's what to do now, and the scam messages to watch for.",
+  "hashtags": ["#databreach", "#APCOA", "#BlueBadge", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {"type": "hook", "chip": "DATA BREACH", "chip_color": "red", "number": "APCOA", "sub": "Blue Badge portal",
+     "label": "Were you affected?", "badge": "What to do",
+     "say": "Parking firm APCOA says Blue Badge holders' details were compromised in a cyberattack on its supplier. Were you affected? Here's what to do."},
+    {"type": "cards", "chip": "What was compromised", "color": "red",
+     "cards": [
+       {"label": "Names and phone numbers", "icon": "user", "cue": "names"},
+       {"label": "Email and home addresses", "icon": "home", "cue": "addresses"},
+       {"label": "Vehicle registrations", "icon": "id", "cue": "vehicle"},
+       {"label": "Blue Badge permit records", "icon": "id", "cue": "permit"},
+       {"label": "Bank details, passwords", "sub": "not accessed", "icon": "card", "color": "green", "tag": "SAFE", "cue": "Bank"}
+     ],
+     "source": "APCOA UK, via The Register",
+     "say": "APCOA says names, phone numbers, email and home addresses, vehicle registrations and permit records were compromised. Bank details and passwords were not accessed."},
+    {"type": "cards", "chip": "Do this now", "chip_icon": "shield", "color": "blue",
+     "headline": {"line1": "Three steps.", "line2": "Two minutes.", "line2_color": "blue"},
+     "cards": [
+       {"big": "1", "label": "Don't click permit links", "sub": "Contact your council yourself", "cue": "click"},
+       {"big": "2", "label": "Be wary of calls", "sub": "Even if they know your car", "cue": "calls"},
+       {"big": "3", "label": "Never pay by link", "sub": "Check with the official source", "cue": "pay"}
+     ],
+     "say": "One. Don't click permit links. Contact your council yourself. Two. Be wary of calls, even if they know your car. Three. Never pay a fine or fee from a link."},
+    {"type": "message", "chip": "Scams to watch for", "sender": "Permit Services", "channel": "Text message",
+     "text": "Your Blue Badge permit has been suspended. Pay the 10 GBP fee today at badge-renew.example",
+     "highlights": ["suspended", "today", "badge-renew.example"],
+     "flags": [
+       {"icon": "alert", "text": "A problem with your permit", "cue": "problem"},
+       {"icon": "clock", "text": "A deadline to rush you", "cue": "deadline"},
+       {"icon": "link", "text": "A link to pay a fee", "cue": "link"}
+     ],
+     "say": "After breaches like this, criminals often send fake permit messages. Watch for a problem with your permit, a deadline, and a link to pay."},
+    {"type": "cta", "button": "Follow for breach alerts", "button_cue": "Follow",
+     "say": "If in doubt, contact APCOA or your council directly. Follow for breach alerts."}
+  ]
+}
