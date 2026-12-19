@@ -1,0 +1,3 @@
+The UK data watchdog has reprimanded HMRC after hackers used a flaw left unpatched since 2017 to take call-centre records of 8.5 million people in 2023: names, addresses and the dates and times of calls. HMRC accepts the findings, says the data is low sensitivity and will not contact those affected. Full tracker: trackthehacks.com
+
+#breakingnews #databreach #UKnews #cybersecurity #HMRC

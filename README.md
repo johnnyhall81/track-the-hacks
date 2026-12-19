@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-breaking-hmrc-2026-12-19.mp4 (+ .txt caption): breaking, HMRC, 19 Dec 2026
 - track-the-hacks-2026-12-19.mp4 (+ .txt caption): daily, 19 Dec 2026
 - tth-affected-sainsburys-2026-12-18.mp4 (+ .txt caption): explainer, Sainsbury's Food to Order, 18 Dec 2026
 - track-the-hacks-2026-12-18.mp4 (+ .txt caption): daily, 18 Dec 2026
