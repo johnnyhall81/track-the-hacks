@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-affected-apcoa-2026-12-19.mp4 (+ .txt caption): explainer, APCOA UK Blue Badge portal, 19 Dec 2026
 - tth-card-apcoa-2026-12-19-1.png (+ .txt caption): Instagram breach card, APCOA UK Blue Badge portal, 19 Dec 2026
 - tth-breaking-hmrc-2026-12-19.mp4 (+ .txt caption): breaking, HMRC, 19 Dec 2026
 - track-the-hacks-2026-12-19.mp4 (+ .txt caption): daily, 19 Dec 2026
