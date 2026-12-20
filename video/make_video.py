@@ -22,6 +22,67 @@ MODEL_URLS = {
     'voices-v1.0.bin': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin',
 }
 TYPES = {'hook', 'cards', 'stats', 'quote', 'message', 'map', 'cta'}
+
+# ---------------- numbers: digits on screen, words in the voice ----------------
+# Scripts write numbers as digits ("97", "8.5 million", "£102,900", "14–20 Dec"); captions show them as written,
+# and spoken() turns them into words only for the text-to-speech, so the voice reads them correctly (British style).
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
+_SCALES = [(10**12, 'trillion'), (10**9, 'billion'), (10**6, 'million'), (1000, 'thousand')]
+_MONTHS = {'Jan': 'January', 'Feb': 'February', 'Mar': 'March', 'Apr': 'April', 'Jun': 'June', 'Jul': 'July', 'Aug': 'August',
+           'Sep': 'September', 'Sept': 'September', 'Oct': 'October', 'Nov': 'November', 'Dec': 'December'}
+_ORD = {'one': 'first', 'two': 'second', 'three': 'third', 'five': 'fifth', 'eight': 'eighth', 'nine': 'ninth', 'twelve': 'twelfth'}
+
+def _under1000(n):
+    h, r = divmod(n, 100); out = []
+    if h: out.append(_ONES[h] + ' hundred')
+    if r:
+        if h: out.append('and')
+        out.append(_ONES[r] if r < 20 else _TENS[r // 10] + ('-' + _ONES[r % 10] if r % 10 else ''))
+    return ' '.join(out)
+
+def num_words(n):
+    if n < 1000: return _under1000(n) if n else 'zero'
+    out = []
+    for v, name in _SCALES:
+        if n >= v:
+            q, n = divmod(n, v); out.append(num_words(q) + ' ' + name)
+    if n: out.append(('and ' if n < 100 else '') + _under1000(n))
+    return ' '.join(out)
+
+def _ordinal(n):
+    w = num_words(n); last = re.split(r'([ -])', w)
+    t = last[-1]
+    last[-1] = _ORD.get(t, (t[:-1] + 'ieth') if t.endswith('y') else t + 'th')
+    return ''.join(last)
+
+def _num(s):
+    s = s.replace(',', '')
+    if '.' in s:
+        a, b = s.split('.', 1)
+        return num_words(int(a or 0)) + ' point ' + ' '.join(_ONES[int(d)] for d in b)
+    n = int(s)
+    if 2010 <= n <= 2099 and len(s) == 4:   # years: 2026 -> twenty twenty-six
+        return 'twenty ' + num_words(n - 2000)
+    return num_words(n)
+
+_CUR = {'£': 'pounds', '$': 'dollars', '€': 'euros'}
+_SUF = {'k': 'thousand', 'm': 'million', 'bn': 'billion', 'tn': 'trillion'}
+_NUM = r'\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?'
+
+def spoken(text):
+    t = text
+    mon = '|'.join(_MONTHS)
+    t = re.sub(r'\b(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(' + mon + r')\b\.?',                                     # 14–20 Dec
+               lambda m: _ordinal(int(m.group(1))) + ' to ' + _ordinal(int(m.group(2))) + ' ' + _MONTHS[m.group(3)], t)
+    t = re.sub(r'\b(\d{1,2})\s+(' + mon + r')\b\.?', lambda m: _ordinal(int(m.group(1))) + ' ' + _MONTHS[m.group(2)], t)
+    t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: _ordinal(int(m.group(1))), t)
+    t = re.sub(r'([£$€])(' + _NUM + r')(bn|tn|m|k)?\b(\s+(?:million|billion|trillion|thousand))?',
+               lambda m: _num(m.group(2)) + (' ' + _SUF[m.group(3)] if m.group(3) else '') + (m.group(4) or '') + ' ' + _CUR[m.group(1)], t)
+    t = re.sub(r'\b(' + _NUM + r')(bn|tn|m|k)\b', lambda m: _num(m.group(1)) + ' ' + _SUF[m.group(2)], t)
+    t = re.sub(r'(' + _NUM + r')\s*%', lambda m: _num(m.group(1)) + ' percent', t)
+    t = re.sub(r'(?<![\w.])(' + _NUM + r')(?![\w])', lambda m: _num(m.group(1)), t)
+    return t
 KIND = {  # accent colour, default hook chip, music tempo
     'daily': ('red', 'TODAY IN HACKS', 100), 'weekly': ('red', 'WEEK IN HACKS', 96),
     'explainer': ('blue', 'DATA BREACH', 86), 'scam': ('amber', 'SCAM ALERT', 92), 'breaking': ('red', 'BREAKING', 118)}
@@ -30,7 +91,7 @@ LEVELS = ['guarded', 'elevated', 'high', 'severe']
 # ---------------- text timing ----------------
 def word_times(text, dur):
     words = text.split()
-    wts = [len(w) + 2 + (5 if w[-1] in '.?!' else 3 if w[-1] in ',;:' else 0) for w in words]
+    wts = [len(spoken(w)) + 2 + (5 if w[-1] in '.?!' else 3 if w[-1] in ',;:' else 0) for w in words]  # time digits by their spoken length
     tot = sum(wts) or 1; t = 0; out = []
     for w, x in zip(words, wts):
         out.append([w, round(t / tot * dur, 3)]); t += x
@@ -102,7 +163,7 @@ def tts(script, build):
     while True:
         durs = []
         for i, sc in enumerate(script['scenes']):
-            a, sr = k.create(sc['say'], voice=voice, speed=speed, lang='en-gb')
+            a, sr = k.create(spoken(sc['say']), voice=voice, speed=speed, lang='en-gb')
             sf.write(f'{build}/vo_{i}.wav', a, sr); durs.append(len(a) / sr)
         total = sum(d + GAP for d in durs) + TAIL
         if total <= max_s or speed >= MAX_SPEED: break

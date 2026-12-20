@@ -77,4 +77,4 @@ For people who got the email, or are worried they might. It answers four questio
 ## Editorial rules
 - Use only items in `data/` (sourced and confirmed). Never use unconfirmed leak-site or social-media claims.
 - Lead with the UK. Name the companies and what the company said. Don't speculate about cause or AI involvement beyond the row's `ai_link`.
-- Write numbers in `say` as words ("one point seven million") so the voice reads them correctly.
+- Write numbers as digits everywhere, including `say` ("97", "8.5 million", "500,000", "£102,900", "14–20 Dec"): the on-screen captions show `say` exactly as written. Never spell numbers out as words. The renderer converts digits to words for the voice only (`spoken()` in make_video.py), so the narration still reads them correctly.
