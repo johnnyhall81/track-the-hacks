@@ -74,6 +74,11 @@ For people who got the email, or are worried they might. It answers four questio
    - Instagram `6b227db4b77058c040e4c0ce`: caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags; `metadata.instagram` {type "reel", shouldShareToFeed true, isAiGenerated true}.
    Then confirm with `list_posts` that each post is `sent`.
 
+## Hooks, captions and endings (every kind, from 20 Dec 2026)
+- **Caption, first sentence = the hook.** Open with the single most striking sourced fact of the video, in plain words, with the organisation named, e.g. "HMRC lost 8.5 million people's call-centre records in 2023, and it won't be telling them." Never open with the date or "Today in hacks"; put "Today in hacks, <date>" / "Week in hacks, <dates>" in the second sentence if at all. The first ~120 characters are all most viewers see, so they must make sense alone. No clickbait ("you won't believe", "shocking"), no fear-selling, no claims beyond the row.
+- **End on a question that invites replies,** both in the caption (its last sentence) and spoken in the `cta` scene before "Follow for daily updates": short, answerable and tied to the video, e.g. "Did you get a breach email this week? Which company?", "Do you use text codes or an app to log in?", "Shop at The Range? Did you get the email?". Never ask people to post personal details (card, account or order numbers), and never ask a question that implies an unconfirmed claim.
+- **Save-worthy beats:** where a video gives steps (explainer "Do this now", scam "Protect yourself", the daily tip), a caption line "Save this for when it happens to you." is fine once per caption.
+
 ## Editorial rules
 - Use only items in `data/` (sourced and confirmed). Never use unconfirmed leak-site or social-media claims.
 - Lead with the UK. Name the companies and what the company said. Don't speculate about cause or AI involvement beyond the row's `ai_link`.

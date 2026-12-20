@@ -1,0 +1,45 @@
+{
+  "slug": "tth-guide-breach-email-2026-12-20",
+  "kind": "carousel",
+  "slides": [
+    {
+      "chip": "SAVE THIS",
+      "text": "Got a *\"your data was breached\"* email? Here's what to do, in 5 steps.",
+      "source": "trackthehacks.com/what-to-do",
+      "motif": "lock"
+    },
+    {
+      "text": "1. *Don't click* links or call numbers in the email. Scammers copy real breach notices.",
+      "source": "NCSC / GOV.UK",
+      "motif": "dots"
+    },
+    {
+      "text": "2. Go to the company's *own website or app* and check what it says was taken.",
+      "source": "NCSC",
+      "motif": "lock-racks"
+    },
+    {
+      "text": "3. If a *password* was involved, change it, and anywhere else you used the same one.",
+      "source": "NCSC",
+      "motif": "racks"
+    },
+    {
+      "text": "4. Expect *scam messages* about the breach. A \"refund\" or \"compensation\" link is a red flag.",
+      "source": "GOV.UK",
+      "motif": "binary"
+    },
+    {
+      "text": "5. Forward fake emails to *report@phishing.gov.uk* and scam texts to *7726*. Both are free.",
+      "source": "GOV.UK",
+      "motif": "blue"
+    }
+  ],
+  "caption": "More than 20 UK brands warned customers about breaches in 10 days this month, The Record reports, and scammers copy those emails. Here are 5 steps for when one lands in your inbox, from NCSC and GOV.UK guidance. Save this for when it happens to you. Have you had a breach email this month? Which company?",
+  "hashtags": [
+    "#databreach",
+    "#scamalert",
+    "#UKnews",
+    "#cybersecurity",
+    "#onlinesafety"
+  ]
+}
