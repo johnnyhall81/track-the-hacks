@@ -135,7 +135,8 @@ body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:Inte
 .leg i{{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:10px;vertical-align:middle}}
 .call{{text-align:right}}
 .call .n{{font-family:InterB;font-size:80px;line-height:1;color:#1f5f8b}}
-.call .n span{{color:#c27a12;font-size:56px;margin-left:18px}}
+.call .n em{{font-style:normal;font-size:56px;margin-left:12px}}
+.call .n span{{color:#c27a12;font-size:56px;margin-left:26px}}
 .call .l{{font-size:24px;color:#5b6670;margin-top:8px}}
 .thr{{display:inline-block;margin-top:14px;background:#17212b;color:#fff;font-family:JBM;font-size:20px;letter-spacing:.14em;padding:8px 14px;border-radius:6px}}
 .thr b{{color:#FF3B30}}
@@ -146,7 +147,7 @@ body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:Inte
 <div class="head"><div><div class="t">Week by week</div>
  <div class="s">Incidents logged each week since July 2026</div>
  <div class="leg"><span><i style="background:#1f5f8b"></i>Worldwide</span><span><i style="background:#c27a12"></i>UK</span></div></div>
- <div class="call"><div class="n">{allc[-1]}<span>{ukc[-1]} UK</span></div>
+ <div class="call"><div class="n">{allc[-1]}<em>worldwide</em><span>{ukc[-1]} UK</span></div>
  <div class="l">week of {html.escape(wk_lbl)}{', ' + html.escape(chg) if chg else ''}</div>
  {f'<div class="thr">THREAT LEVEL <b>{thr}</b></div>' if thr else ''}</div></div>
 <div class="foot"><span>Track the Hacks · every incident sourced</span><span class="u">Full dashboard: trackthehacks.com</span></div>
