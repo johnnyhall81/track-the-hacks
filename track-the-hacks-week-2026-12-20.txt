@@ -1,0 +1,3 @@
+Week in hacks, 14–20 Dec 2026: 97 incidents logged, 16 in the UK. Sainsbury's and The Range, Wilko and Homebase warned customers their data was accessed, and the ICO says hackers took HMRC call-centre records of 8.5 million people. Spain's Redsys says 500,000 bank cards were affected and Poland's Orlen halted gas trading after a cyberattack. Threat level: Severe. Full tracker: trackthehacks.com
+
+#cybersecurity #databreach #UKnews #HMRC #Sainsburys
