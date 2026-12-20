@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-guide-breach-email-2026-12-20-1.png … -6.png (+ .txt caption): save-this guide carousel, breach email checklist, 20 Dec 2026
 - track-the-hacks-week-2026-12-20.mp4 (+ .txt caption): weekly, week 14–20 Dec 2026
 - tth-affected-apcoa-2026-12-19.mp4 (+ .txt caption): explainer, APCOA UK Blue Badge portal, 19 Dec 2026
 - tth-card-apcoa-2026-12-19-1.png (+ .txt caption): Instagram breach card, APCOA UK Blue Badge portal, 19 Dec 2026
