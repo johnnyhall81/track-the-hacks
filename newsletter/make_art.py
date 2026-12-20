@@ -6,7 +6,7 @@
 
 logo:   1200x1200 square (LinkedIn shows it small; upload as the newsletter logo).
 header: 1920x1080 edition cover. Keep the headline to about 10 words.
-  python3 newsletter/make_art.py chart OUT.png --week-end 2026-12-20 --threat Severe
+  python3 newsletter/make_art.py chart OUT.png --week-end 2026-12-20
 chart:  1600x900 card of the site's "Week by week" chart (incidents per week, worldwide and UK) up to that Sunday,
         with the week's numbers called out; same layout every edition so readers learn to read it.
 Uses the fonts in video/fonts and the colours in video/STYLE.md. Needs Playwright (Chromium preinstalled).
@@ -134,10 +134,10 @@ body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:Inte
 .leg{{display:flex;gap:30px;font-size:26px;color:#5b6670;margin-top:22px}}
 .leg i{{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:10px;vertical-align:middle}}
 .call{{text-align:right}}
-.call .n{{font-family:InterB;font-size:80px;line-height:1;color:#1f5f8b}}
-.call .n em{{font-style:normal;font-size:56px;margin-left:12px}}
-.call .n span{{color:#c27a12;font-size:56px;margin-left:26px}}
-.call .l{{font-size:24px;color:#5b6670;margin-top:8px}}
+.call .n{{font-family:InterB;font-size:60px;line-height:1;color:#1f5f8b}}
+.call .n em{{font-style:normal}}
+.call .n span{{color:#c27a12;margin-left:30px}}
+.call .l{{font-size:24px;color:#5b6670;margin-top:16px}}
 .thr{{display:inline-block;margin-top:14px;background:#17212b;color:#fff;font-family:JBM;font-size:20px;letter-spacing:.14em;padding:8px 14px;border-radius:6px}}
 .thr b{{color:#FF3B30}}
 .foot{{position:absolute;left:{L-60}px;right:70px;bottom:38px;display:flex;justify-content:space-between;font-size:24px;color:#8a949d}}
@@ -147,9 +147,9 @@ body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:Inte
 <div class="head"><div><div class="t">Week by week</div>
  <div class="s">Incidents logged each week since July 2026</div>
  <div class="leg"><span><i style="background:#1f5f8b"></i>Worldwide</span><span><i style="background:#c27a12"></i>UK</span></div></div>
- <div class="call"><div class="n">{allc[-1]}<em>worldwide</em><span>{ukc[-1]} UK</span></div>
+ <div class="call"><div class="n">{allc[-1]} <em>worldwide</em><span>{ukc[-1]} UK</span></div>
  <div class="l">week of {html.escape(wk_lbl)}{', ' + html.escape(chg) if chg else ''}</div>
- {f'<div class="thr">THREAT LEVEL <b>{thr}</b></div>' if thr else ''}</div></div>
+ </div></div>
 </body></html>"""
 
 def main():
@@ -160,7 +160,7 @@ def main():
     ap.add_argument("--week", default="")
     ap.add_argument("--headline", default="")
     ap.add_argument("--week-end", default="", help="chart: the Sunday the edition covers, YYYY-MM-DD")
-    ap.add_argument("--threat", default="", help="chart: threat level shown on the card, e.g. Severe")
+    ap.add_argument("--threat", default="", help="(unused: the chart no longer shows a threat badge)")
     a = ap.parse_args()
     if a.kind == "logo":
         doc, w, h = logo_html(), 1200, 1200
