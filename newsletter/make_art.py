@@ -6,6 +6,9 @@
 
 logo:   1200x1200 square (LinkedIn shows it small; upload as the newsletter logo).
 header: 1920x1080 edition cover. Keep the headline to about 10 words.
+  python3 newsletter/make_art.py chart OUT.png --week-end 2026-12-20 --threat Severe
+chart:  1600x900 card of the site's "Week by week" chart (incidents per week, worldwide and UK) up to that Sunday,
+        with the week's numbers called out; same layout every edition so readers learn to read it.
 Uses the fonts in video/fonts and the colours in video/STYLE.md. Needs Playwright (Chromium preinstalled).
 """
 import argparse, html, pathlib
@@ -64,16 +67,105 @@ body{{width:1920px;height:1080px}}
   <div class="mono">{html.escape(week)}</div></div>
 </div></body></html>"""
 
+def weekly_counts(week_end):
+    """Incidents per week, Monday to Sunday, exactly as the site's "Week by week" chart counts them
+    (rows dated from 1 Jul 2026, weeks from the Monday before, complete weeks up to week_end)."""
+    import csv, datetime as dt, re
+    root = pathlib.Path(__file__).resolve().parent.parent
+    start = dt.date(2026, 7, 1); first = start - dt.timedelta(days=start.weekday())
+    end = dt.date.fromisoformat(week_end)
+    weeks = []; w = first
+    while w + dt.timedelta(days=6) <= end:
+        weeks.append(w); w += dt.timedelta(days=7)
+    uk_re = re.compile(r"\bUK\b|United Kingdom|Britain|British")
+    allc = [0] * len(weeks); ukc = [0] * len(weeks)
+    for r in csv.DictReader(open(root / "data" / "incidents.csv", newline="", encoding="utf-8")):
+        try: d = dt.date.fromisoformat(r["date"])
+        except ValueError: continue
+        if d < start or d > end: continue
+        i = (d - first).days // 7
+        if 0 <= i < len(weeks):
+            allc[i] += 1
+            if uk_re.search(r["region"]): ukc[i] += 1
+    return weeks, allc, ukc
+
+def chart_html(week_end, threat):
+    """1600x900 card of the site's "Week by week" chart (same colours: worldwide #1f5f8b, UK #c27a12),
+    with this week's numbers called out, for the newsletter. Same layout every week so readers learn it."""
+    weeks, allc, ukc = weekly_counts(week_end)
+    W, H = 1600, 900; L, R, T, B = 150, 1460, 270, 770
+    top = max(25, -(-max(allc + [5]) // 25) * 25)
+    n = len(weeks)
+    x = lambda i: L + (R - L) * i / max(1, n - 1)
+    y = lambda v: B - (B - T) * v / top
+    svg = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="position:absolute;left:0;top:0">']
+    for k in range(6):
+        v = top * k / 5
+        svg.append(f'<line x1="{L}" x2="{R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e3e6e9" stroke-width="2"/>'
+                   f'<text x="{L-18}" y="{y(v)+9:.1f}" text-anchor="end" class="ax">{int(v)}</text>')
+    lm = None
+    for i, w in enumerate(weeks):
+        m = (w + __import__("datetime").timedelta(days=3)).strftime("%b")
+        if m != lm:
+            lm = m; svg.append(f'<text x="{x(i):.1f}" y="{B+46}" text-anchor="middle" class="ax">{m}</text>')
+    pa = " ".join(("M" if i == 0 else "L") + f"{x(i):.1f} {y(v):.1f}" for i, v in enumerate(allc))
+    pu = " ".join(("M" if i == 0 else "L") + f"{x(i):.1f} {y(v):.1f}" for i, v in enumerate(ukc))
+    svg.append(f'<path d="{pa} L{x(n-1):.1f} {y(0):.1f} L{x(0):.1f} {y(0):.1f} Z" fill="#1f5f8b" opacity=".08"/>')
+    svg.append(f'<path d="{pa}" fill="none" stroke="#1f5f8b" stroke-width="6" stroke-linejoin="round"/>')
+    svg.append(f'<path d="{pu}" fill="none" stroke="#c27a12" stroke-width="6" stroke-linejoin="round"/>')
+    for i, v in enumerate(allc): svg.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="7" fill="#1f5f8b"/>')
+    for i, v in enumerate(ukc): svg.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="6" fill="#c27a12"/>')
+    xl = x(n - 1)
+    svg.append(f'<circle cx="{xl:.1f}" cy="{y(allc[-1]):.1f}" r="13" fill="#1f5f8b" stroke="#fff" stroke-width="5"/>')
+    svg.append(f'<circle cx="{xl:.1f}" cy="{y(ukc[-1]):.1f}" r="11" fill="#c27a12" stroke="#fff" stroke-width="5"/>')
+    svg.append('</svg>')
+    prev = allc[-2] if n > 1 else 0
+    chg = (f"{'up' if allc[-1] >= prev else 'down'} from {prev} the week before") if n > 1 else ""
+    wk = weeks[-1]; wk_lbl = f"{wk.day}–{(wk + __import__('datetime').timedelta(days=6)).strftime('%-d %b %Y')}"
+    thr = html.escape(threat.upper()) if threat else ""
+    return f"""<html><head><style>{BASE}
+@font-face{{font-family:InterB;src:url({FONTS}/Inter-Bold.otf)}}
+@font-face{{font-family:InterS;src:url({FONTS}/Inter-SemiBold.otf)}}
+body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:InterM}}
+.ax{{font:26px InterM;fill:#5b6670}}
+.head{{position:absolute;left:{L-60}px;right:70px;top:56px;display:flex;justify-content:space-between;align-items:flex-start}}
+.t{{font-family:InterB;font-size:52px;letter-spacing:-.01em}}
+.s{{font-size:26px;color:#5b6670;margin-top:8px}}
+.leg{{display:flex;gap:30px;font-size:26px;color:#5b6670;margin-top:22px}}
+.leg i{{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:10px;vertical-align:middle}}
+.call{{text-align:right}}
+.call .n{{font-family:InterB;font-size:80px;line-height:1;color:#1f5f8b}}
+.call .n span{{color:#c27a12;font-size:56px;margin-left:18px}}
+.call .l{{font-size:24px;color:#5b6670;margin-top:8px}}
+.thr{{display:inline-block;margin-top:14px;background:#17212b;color:#fff;font-family:JBM;font-size:20px;letter-spacing:.14em;padding:8px 14px;border-radius:6px}}
+.thr b{{color:#FF3B30}}
+.foot{{position:absolute;left:{L-60}px;right:70px;bottom:38px;display:flex;justify-content:space-between;font-size:24px;color:#8a949d}}
+.foot .u{{font-family:InterS;color:#1f5f8b}}
+</style></head><body>
+{''.join(svg)}
+<div class="head"><div><div class="t">Week by week</div>
+ <div class="s">Incidents logged each week since July 2026</div>
+ <div class="leg"><span><i style="background:#1f5f8b"></i>Worldwide</span><span><i style="background:#c27a12"></i>UK</span></div></div>
+ <div class="call"><div class="n">{allc[-1]}<span>{ukc[-1]} UK</span></div>
+ <div class="l">week of {html.escape(wk_lbl)}{', ' + html.escape(chg) if chg else ''}</div>
+ {f'<div class="thr">THREAT LEVEL <b>{thr}</b></div>' if thr else ''}</div></div>
+<div class="foot"><span>Track the Hacks · every incident sourced</span><span class="u">Full dashboard: trackthehacks.com</span></div>
+</body></html>"""
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["logo", "header"])
+    ap.add_argument("kind", choices=["logo", "header", "chart"])
     ap.add_argument("out")
     ap.add_argument("--no", default="1")
     ap.add_argument("--week", default="")
     ap.add_argument("--headline", default="")
+    ap.add_argument("--week-end", default="", help="chart: the Sunday the edition covers, YYYY-MM-DD")
+    ap.add_argument("--threat", default="", help="chart: threat level shown on the card, e.g. Severe")
     a = ap.parse_args()
     if a.kind == "logo":
         doc, w, h = logo_html(), 1200, 1200
+    elif a.kind == "chart":
+        doc, w, h = chart_html(a.week_end, a.threat), 1600, 900
     else:
         doc, w, h = header_html(a.no, a.week, a.headline), 1920, 1080
     with sync_playwright() as p:
