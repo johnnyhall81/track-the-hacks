@@ -377,6 +377,13 @@ def main():
     if script.get('hashtags'): cap += '\n\n' + ' '.join(script['hashtags'])
     open(os.path.join(a.out_dir, 'caption.txt'), 'w').write(cap + '\n')
     stills(data, a.out_dir)
+    # Cover frame for Instagram/TikTok grids: the last frame of the hook scene, where the hook is settled and the
+    # burnt-in captions are hidden (stage.html clears them in the hook's last 0.13 s, the pause after its last word). Pass it to Buffer as
+    # assets[].video.metadata.thumbnailOffset so the grid shows "97 hacks logged" rather than half a caption.
+    L0 = data['scenes'][0]['_len']
+    cover_ms = int((L0 - 0.065) * 1000)   # middle of the hook's caption-free window (its last 0.13 s, see stage.html)
+    json.dump({'cover_ms': cover_ms, 'total_s': data['total']}, open(os.path.join(a.out_dir, 'meta.json'), 'w'))
+    print(f'cover frame for thumbnailOffset: {cover_ms} ms')
     mb = os.path.getsize(out) / 1e6
     print(out, f'{data["total"]:.1f}s, {mb:.1f} MB, rendered in {time.time()-t0:.0f}s')
     if mb > 50: print('WARNING: over 50 MB')

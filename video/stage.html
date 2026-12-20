@@ -216,7 +216,7 @@ function renderAt(T,frame){
  const pg=s._pages.find(p=>p.includes(a))||[]; const key=i+':'+pg.join(',');
  if(cap.dataset.key!==key){cap.innerHTML='<div>'+pg.map(k=>`<span class="w" data-k="${k}">${esc(W[k][0])}</span>`).join(' ')+'</div>';cap.dataset.key=key}
  cap.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',+w.dataset.k==a));
- cap.style.opacity=lt<L-0.05?1:0;
+ cap.style.opacity=lt<L-(i==0?0.13:0.05)?1:0;  // hook: captions clear in the pause after its last word, giving a clean cover frame (make_video.py meta.json cover_ms)
 }
 window.build=build; window.renderAt=renderAt;
 </script></body></html>
