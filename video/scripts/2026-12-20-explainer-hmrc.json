@@ -1,0 +1,130 @@
+{
+  "slug": "tth-affected-hmrc-2026-12-20",
+  "kind": "explainer",
+  "date_label": "Sun 20 Dec 2026",
+  "max_seconds": 50,
+  "title": "HMRC data breach: 8.5 million people's records taken. What to do now",
+  "caption": "HMRC lost call-centre records of 8.5 million people to hackers in 2023, and it won't be telling them. The UK data watchdog says names, addresses and the dates and times of calls were taken through a flaw left unpatched since 2017; HMRC calls the data low sensitivity. Here's what to do now, and the fake HMRC messages criminals often send. Save this for when it happens to you. Have you had a fake HMRC call or text this year?",
+  "hashtags": [
+    "#databreach",
+    "#HMRC",
+    "#UKnews",
+    "#scamalert",
+    "#cybersecurity"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "chip": "DATA BREACH",
+      "chip_color": "red",
+      "number": "HMRC",
+      "sub": "8.5 million people",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "Hackers took call-centre records of 8.5 million people from HMRC, and HMRC won't be telling them. Here's what to do."
+    },
+    {
+      "type": "cards",
+      "chip": "What was taken",
+      "color": "red",
+      "headline": {
+        "big": "8.5m",
+        "text": "people's records",
+        "sub": "taken in 2023"
+      },
+      "cards": [
+        {
+          "label": "Names",
+          "icon": "user",
+          "cue": "Names"
+        },
+        {
+          "label": "Addresses",
+          "icon": "home",
+          "cue": "addresses"
+        },
+        {
+          "label": "Dates and times of calls",
+          "icon": "clock",
+          "cue": "calls"
+        },
+        {
+          "label": "No letter coming",
+          "sub": "HMRC won't contact those affected",
+          "icon": "bell",
+          "cue": "contact"
+        }
+      ],
+      "source": "ICO reprimand of HMRC, via The Record",
+      "say": "The data watchdog says names, addresses and the dates and times of calls were taken. HMRC calls it low sensitivity and won't contact those affected."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "headline": {
+        "line1": "Three steps.",
+        "line2": "Two minutes.",
+        "line2_color": "blue"
+      },
+      "cards": [
+        {
+          "big": "1",
+          "label": "Call claiming to be HMRC?",
+          "sub": "Hang up, ring the official number",
+          "cue": "Hang"
+        },
+        {
+          "big": "2",
+          "label": "Never pay from a link",
+          "sub": "Log in to GOV.UK yourself",
+          "cue": "link"
+        },
+        {
+          "big": "3",
+          "label": "Report fake HMRC messages",
+          "sub": "Use HMRC's phishing page on GOV.UK",
+          "cue": "Report"
+        }
+      ],
+      "say": "One. Hang up on calls claiming to be HMRC and ring the official number. Two. Never pay from a link. Three. Report fake HMRC messages on GOV.UK."
+    },
+    {
+      "type": "message",
+      "chip": "Scams to watch for",
+      "sender": "Tax Refund Dept",
+      "channel": "Text message",
+      "text": "You are due a tax refund of 312 GBP. Claim it today at tax-refund-claim.example",
+      "highlights": [
+        "tax refund",
+        "today",
+        "tax-refund-claim.example"
+      ],
+      "flags": [
+        {
+          "icon": "money",
+          "text": "Money you're owed",
+          "cue": "refunds"
+        },
+        {
+          "icon": "clock",
+          "text": "A deadline to rush you",
+          "cue": "deadline"
+        },
+        {
+          "icon": "link",
+          "text": "A link to claim it",
+          "cue": "link"
+        }
+      ],
+      "say": "Criminals often send fake tax refunds. Watch for money you're owed, a deadline, and a link."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Have you had a fake HMRC call or text this year? Follow for breach alerts."
+    }
+  ]
+}
