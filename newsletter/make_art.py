@@ -91,9 +91,9 @@ def weekly_counts(week_end):
 
 def chart_html(week_end, threat):
     """1600x900 card of the site's "Week by week" chart (same colours: worldwide #1f5f8b, UK #c27a12),
-    with this week's numbers called out, for the newsletter. Same layout every week so readers learn it."""
+    with this week's numbers called out, for the newsletter (no footer: the caption links to the dashboard). Same layout every week so readers learn it."""
     weeks, allc, ukc = weekly_counts(week_end)
-    W, H = 1600, 900; L, R, T, B = 150, 1460, 270, 770
+    W, H = 1600, 900; L, R, T, B = 150, 1460, 270, 800
     top = max(25, -(-max(allc + [5]) // 25) * 25)
     n = len(weeks)
     x = lambda i: L + (R - L) * i / max(1, n - 1)
@@ -150,7 +150,6 @@ body{{width:{W}px;height:{H}px;background:#ffffff;color:#17212b;font-family:Inte
  <div class="call"><div class="n">{allc[-1]}<em>worldwide</em><span>{ukc[-1]} UK</span></div>
  <div class="l">week of {html.escape(wk_lbl)}{', ' + html.escape(chg) if chg else ''}</div>
  {f'<div class="thr">THREAT LEVEL <b>{thr}</b></div>' if thr else ''}</div></div>
-<div class="foot"><span>Track the Hacks · every incident sourced</span><span class="u">Full dashboard: trackthehacks.com</span></div>
 </body></html>"""
 
 def main():
