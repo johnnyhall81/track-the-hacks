@@ -63,7 +63,7 @@ body{{width:1920px;height:1080px}}
 <div class="wrap">
  <div class="top">{mark(110)}<div class="brand">TrackTheHacks<span>.com</span> Weekly</div></div>
  <div><div class="rule"></div><div class="hl">{hl}</div></div>
- <div class="foot"><div><span class="chip mono">No. {html.escape(str(no))}</span></div>
+ <div class="foot"><div>{f'<span class="chip mono">No. {html.escape(str(no))}</span>' if no else ''}</div>
   <div class="mono">{html.escape(week)}</div></div>
 </div></body></html>"""
 
@@ -156,7 +156,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["logo", "header", "chart"])
     ap.add_argument("out")
-    ap.add_argument("--no", default="1")
+    ap.add_argument("--no", default="", help="header: edition number chip; leave out for no chip")
     ap.add_argument("--week", default="")
     ap.add_argument("--headline", default="")
     ap.add_argument("--week-end", default="", help="chart: the Sunday the edition covers, YYYY-MM-DD")
