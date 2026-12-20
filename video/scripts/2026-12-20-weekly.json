@@ -1,0 +1,54 @@
+{
+  "slug": "track-the-hacks-week-2026-12-20",
+  "kind": "weekly",
+  "date_label": "Week 14–20 Dec 2026",
+  "max_seconds": 59,
+  "title": "Sainsbury's & HMRC data breaches, Orlen cyber attack | Week in hacks 14–20 Dec",
+  "caption": "Week in hacks, 14–20 Dec 2026: 97 incidents logged, 16 in the UK. Sainsbury's and The Range, Wilko and Homebase warned customers their data was accessed, and the ICO says hackers took HMRC call-centre records of 8.5 million people. Spain's Redsys says 500,000 bank cards were affected and Poland's Orlen halted gas trading after a cyberattack. Threat level: Severe. Full tracker: trackthehacks.com",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#HMRC", "#Sainsburys"],
+  "scenes": [
+    {"type": "hook", "number": "97", "label": "hacks logged this week", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "Ninety-seven hacks logged this week. Threat level: severe."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "cards": [
+       {"label": "Sainsbury's", "sub": "Names, emails, addresses, phone numbers", "icon": "user", "cue": "Sainsbury's"},
+       {"label": "The Range, Wilko, Homebase", "sub": "Names, contacts, partial card numbers", "icon": "card", "cue": "Range"}
+     ],
+     "source": "Sainsbury's; CDS Superstores",
+     "say": "In the UK, Sainsbury's and The Range, Wilko and Homebase said customer names and contact details were accessed, with partial card numbers at the Homebase group."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "cards": [
+       {"label": "HMRC", "sub": "8.5 million call-centre records taken", "icon": "id", "cue": "HMRC"},
+       {"label": "HyperJar", "sub": "Card and personal data accessed", "icon": "card", "cue": "HyperJar"},
+       {"label": "AJ Bell", "sub": "Customer information accessed", "icon": "bank", "cue": "Bell"}
+     ],
+     "source": "ICO; HyperJar; AJ Bell",
+     "say": "The ICO says hackers took HMRC call-centre records of eight and a half million people, who won't be contacted. HyperJar and AJ Bell also had customer data accessed."},
+    {"type": "cards", "chip": "Money", "color": "amber",
+     "cards": [
+       {"label": "Redsys, Spain", "sub": "500,000 bank cards affected", "icon": "card", "cue": "Redsys"},
+       {"label": "CSG Forte, US", "sub": "Billing for Comcast and DISH disrupted", "icon": "money", "cue": "CSG"}
+     ],
+     "say": "Spain's Redsys says half a million bank cards were affected, and an attack disrupted US billing platform CSG Forte."},
+    {"type": "cards", "chip": "Worldwide", "color": "blue",
+     "cards": [
+       {"label": "Orlen, Poland", "sub": "Cyberattack halts gas trading", "icon": "alert", "cue": "Orlen"},
+       {"label": "Blastmail, Japan", "sub": "16 million email addresses taken", "icon": "mail", "cue": "Blastmail"},
+       {"label": "Booking.com", "sub": "ID-check provider breached", "icon": "id", "cue": "Booking"}
+     ],
+     "say": "Worldwide, Poland's Orlen halted gas trading after a cyberattack, Japan's Blastmail lost sixteen million email addresses, and Booking.com says an ID-check provider was breached."},
+    {"type": "quote", "chip": "The warning",
+     "text": "A dangerous AI-related event could be only months, possibly weeks, away.",
+     "attribution": "Andy Burnham, UK Prime Minister",
+     "note": "(paraphrased)",
+     "say": "Prime Minister Andy Burnham warned a dangerous AI event could be months, possibly weeks, away."},
+    {"type": "cards", "chip": "Your tip", "color": "green",
+     "cards": [
+       {"label": "Card mentioned?", "sub": "Watch your bank statements", "big": "1", "cue": "statements"},
+       {"label": "Ditch text codes", "sub": "Use an authenticator app or passkey", "big": "2", "cue": "app"}
+     ],
+     "say": "Tip: if a breach email mentions your card, watch your statements, and use app codes, not texts."},
+    {"type": "cta",
+     "say": "Follow for daily updates."}
+  ]
+}
