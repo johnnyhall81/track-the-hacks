@@ -158,7 +158,7 @@ def tts(script, build):
     from kokoro_onnx import Kokoro
     import soundfile as sf
     k = Kokoro(*ensure_models())
-    voice = script.get('voice', 'bf_emma'); speed = float(script.get('speed', 1.08))
+    voice = script.get('voice', 'bf_lily'); speed = float(script.get('speed', 1.08))
     max_s = float(script.get('max_seconds', 59))
     while True:
         durs = []
