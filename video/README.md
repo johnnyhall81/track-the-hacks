@@ -74,6 +74,28 @@ For people who got the email, or are worried they might. It answers four questio
    - TikTok `6b2279c8b77058c040e4926e`: caption + "\n\nFull tracker and sources: trackthehacks.com\n\n" + hashtags; `metadata.tiktok` {title ≤ 90 chars, isAiGenerated true}.
    - Instagram `6b227db4b77058c040e4c0ce`: caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags; `metadata.instagram` {type "reel", shouldShareToFeed true, isAiGenerated true}.
    Then confirm with `list_posts` that each post is `sent`.
+5. **X (posted by hand by John):** write the ready-to-paste X post for this video, see "X posts" below.
+
+## X posts (every run that publishes a video or image post, from 21 Dec 2026)
+The X account is [@TrackTheHacks](https://x.com/TrackTheHacks). It is **not in Buffer** (the free plan stops at three channels), so John posts there by hand. Never try to post to X. Instead, for each video or image post a run publishes:
+- Write one X post and send it with `SendUserMessage` **as its own message**: the first line is "X post, attach <file name>:", then the post text alone in a code block so it can be copied as is. The file to attach is the .mp4 or .png the run already sends with `SendUserFile`; send it if it hasn't been sent.
+- **At most 3 a day, one per story.** If a run makes both a video and a card on the same organisation, write one X post and attach the video.
+- **Length:** 280 characters at most, counting every link as 23. Check it with a script; don't estimate.
+- **Text:** the most striking sourced fact first, organisation named, never the date. For a breach: what was (or may have been) taken, then what the organisation says was not. For the daily or weekly video: the lead story, then up to two others in a few words. End with trackthehacks.com on its own line. No thread, no @mentions, at most one hashtag.
+- Same editorial rules as the captions: facts only from `data/`, "may" stays "may", AI only per `ai_link`, no leak-site or social-media claims, numbers as digits.
+- If the run sends a PushNotification for that video or post, end it with "X post ready to paste in the session."
+
+Example:
+```
+Eurostar says a supplier's app was breached on 17 Dec.
+
+May have been accessed: names, emails, phone numbers, dates of birth, booking details.
+Not compromised, it says: payment, passport or password data.
+
+It hasn't said how many are affected.
+
+trackthehacks.com
+```
 
 ## Hooks, captions and endings (every kind, from 20 Dec 2026)
 - **Caption, first sentence = the hook.** Open with the single most striking sourced fact of the video, in plain words, with the organisation named, e.g. "HMRC lost 8.5 million people's call-centre records in 2023, and it won't be telling them." Never open with the date or "Today in hacks"; put "Today in hacks, <date>" / "Week in hacks, <dates>" in the second sentence if at all. The first ~120 characters are all most viewers see, so they must make sense alone. No clickbait ("you won't believe", "shocking"), no fear-selling, no claims beyond the row.

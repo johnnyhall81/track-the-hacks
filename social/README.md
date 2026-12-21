@@ -46,3 +46,4 @@ Same as the videos: facts only from `data/` CSVs, the organisation named with wh
    - **Instagram** `6b227db4b77058c040e4c0ce`: `metadata.instagram` = `{type "post", shouldShareToFeed true, isAiGenerated true}`, text = caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags.
    - **TikTok** `6b2279c8b77058c040e4926e` (photo post): `metadata.tiktok` = `{title (≤ 90 chars, the hook in short), isAiGenerated true}`, text = caption + "\n\nFull tracker and sources: trackthehacks.com\n\n" + hashtags. If TikTok refuses the post (e.g. the image size or count), note the error and carry on; Instagram still counts.
 5. A couple of minutes later, confirm with `list_posts` that each is `sent`.
+6. **X (posted by hand by John):** write the ready-to-paste X post for this image post, following "X posts" in `../video/README.md`. For a carousel or guide, attach the first 4 images at most (X's limit) and say which.
