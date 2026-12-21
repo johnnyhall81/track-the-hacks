@@ -1,0 +1,3 @@
+Eurostar passengers' names, contact details, dates of birth and booking references may have been accessed in a security incident at one of its suppliers. Eurostar says no payment, passport or password information was compromised and that all affected customers have been told; it hasn't said how many. Criminals often use real booking details to make fake refund or cancellation messages look genuine, so go to the official website or app rather than clicking a link. Have you had a message from Eurostar about this?
+
+#databreach #Eurostar #UKnews #cybersecurity
