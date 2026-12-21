@@ -1,0 +1,40 @@
+{
+  "slug": "track-the-hacks-2026-12-21",
+  "kind": "daily",
+  "date_label": "Mon 21 Dec 2026",
+  "max_seconds": 45,
+  "title": "Ofgem services offline + Tommee Tippee data breach | Today in hacks, 21 Dec",
+  "caption": "Energy regulator Ofgem took online services offline after attempts to exploit a Microsoft flaw; it says no data was lost. Today in hacks, 21 Dec: Tommee Tippee, Tala and Linzi told customers their data was accessed at reviews provider Yotpo, South Korea's nuclear operator says a hacker took data on about 17,000 staff, and police in India are investigating suspected unauthorised transfers from Bank of Maharashtra accounts. Has a shop emailed you about a data breach this month?",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#Ofgem", "#TommeeTippee"],
+  "scenes": [
+    {"type": "hook", "number": "20+", "label": "hacks added since yesterday", "badge": "Threat level: Severe", "badge_cue": "severe",
+     "say": "More than 20 hacks added since yesterday. Threat level: severe."},
+    {"type": "cards", "chip": "United Kingdom", "color": "red",
+     "cards": [
+       {"label": "Ofgem", "sub": "Services offline; no data lost, it says", "icon": "alert", "cue": "Ofgem"},
+       {"label": "Tommee Tippee, Tala, Linzi", "sub": "Customer data accessed via Yotpo", "icon": "user", "cue": "Tommee"}
+     ],
+     "source": "The Telegraph; Yotpo client notices",
+     "say": "Energy regulator Ofgem took services offline after attempts to exploit a Microsoft flaw. It says no data was lost. Tommee Tippee, Tala and Linzi say customer data was accessed at reviews provider Yotpo."},
+    {"type": "cards", "chip": "Money", "color": "amber",
+     "cards": [
+       {"label": "Bank of Maharashtra, India", "sub": "Suspected unauthorised transfers", "icon": "bank", "cue": "Maharashtra"}
+     ],
+     "source": "Business Standard",
+     "say": "Police in India are investigating suspected unauthorised transfers from Bank of Maharashtra accounts."},
+    {"type": "cards", "chip": "Worldwide", "color": "blue",
+     "cards": [
+       {"label": "Korea's nuclear operator", "sub": "Data on about 17,000 staff taken", "icon": "id", "cue": "nuclear"},
+       {"label": "Nojima, Japan", "sub": "Up to 18.48 million customer records", "icon": "mail", "cue": "Nojima"}
+     ],
+     "source": "Seoul Economic Daily; Nojima notice",
+     "say": "South Korea's nuclear operator says a hacker took data on 17,000 staff; plant controls weren't affected. Japan's Nojima says up to 18.48 million customer records leaked."},
+    {"type": "quote", "chip": "The warning",
+     "text": "Expect a significant increase in cyberattacks over the months ahead.",
+     "attribution": "Tony Burke, Australia's Home Affairs Minister",
+     "note": "(paraphrased)",
+     "say": "Australia's home affairs minister expects many more attacks in the months ahead."},
+    {"type": "cta",
+     "say": "Tip: scammers copy shop emails, so don't click the links. Has a shop emailed you about a breach? Follow for daily updates."}
+  ]
+}
