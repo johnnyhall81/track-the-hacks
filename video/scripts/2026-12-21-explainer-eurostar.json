@@ -1,0 +1,67 @@
+{
+  "slug": "tth-affected-eurostar-2026-12-21",
+  "kind": "explainer",
+  "date_label": "Mon 21 Dec 2026",
+  "max_seconds": 50,
+  "title": "Eurostar data breach: were you affected? What to do now",
+  "caption": "Eurostar passengers' names, contact details, dates of birth and booking references may have been accessed through a supplier's app. Eurostar says no payment, passport or password information was compromised and that all affected customers have been told; it hasn't said how many. Here's what to do now, and the fake booking messages criminals often send. Save this for when it happens to you. Travelling by Eurostar this Christmas? Did you get the email?",
+  "hashtags": ["#databreach", "#Eurostar", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {
+      "type": "hook",
+      "chip": "DATA BREACH",
+      "chip_color": "red",
+      "number": "EUROSTAR",
+      "sub": "via a supplier's app",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "Eurostar passengers' details may have been accessed through a supplier's app. Were you affected? Here's what to do."
+    },
+    {
+      "type": "cards",
+      "chip": "What may have been taken",
+      "color": "red",
+      "cards": [
+        {"label": "Names and contact details", "sub": "Emails and phone numbers", "icon": "mail", "cue": "Names"},
+        {"label": "Dates of birth", "icon": "user", "cue": "birth"},
+        {"label": "Travel and booking details", "sub": "Dates, routes, references, seats", "icon": "clock", "cue": "booking"},
+        {"label": "Payment, passport, passwords", "sub": "Not compromised, Eurostar says", "icon": "check", "color": "green", "tag": "SAFE", "cue": "payment"}
+      ],
+      "source": "Eurostar, via The Mirror and BleepingComputer",
+      "say": "Names, contact details, dates of birth and booking details may have been accessed. Eurostar says no payment, passport or password data was compromised, and everyone affected has been told."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "headline": {"line1": "Three steps.", "line2": "Two minutes.", "line2_color": "blue"},
+      "cards": [
+        {"big": "1", "label": "Look for Eurostar's email", "sub": "It says all affected have been told", "cue": "email"},
+        {"big": "2", "label": "Check your booking yourself", "sub": "Official website or app only", "cue": "booking"},
+        {"big": "3", "label": "Don't tap links about your trip", "sub": "Or open attachments", "cue": "tap"}
+      ],
+      "say": "One. Look for Eurostar's email. Two. Check your booking on the official website or app. Three. Don't tap links in messages about your trip."
+    },
+    {
+      "type": "message",
+      "chip": "Scams to watch for",
+      "sender": "Rail Travel Desk",
+      "channel": "Text message",
+      "text": "Your train is cancelled. Claim your refund today at rail-refund-desk.example",
+      "highlights": ["cancelled", "today", "rail-refund-desk.example"],
+      "flags": [
+        {"icon": "alert", "text": "Bad news about your trip", "cue": "bad"},
+        {"icon": "clock", "text": "A deadline to rush you", "cue": "deadline"},
+        {"icon": "link", "text": "A link to claim a refund", "cue": "link"}
+      ],
+      "say": "Criminals often use real booking details to look genuine. Watch for bad news, a deadline, and a link."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Travelling by Eurostar this Christmas? Did you get the email? Follow for breach alerts."
+    }
+  ]
+}
