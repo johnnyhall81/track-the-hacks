@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-21.mp4 (+ .txt caption): daily, 21 Dec 2026
 - tth-affected-hmrc-2026-12-20.mp4 (+ .txt caption): explainer, HMRC call-centre records, 20 Dec 2026
 - tth-card-cambridgeshire-councils-2026-12-20-1.png (+ .txt caption): breach card, Cambridgeshire councils, 20 Dec 2026
 - tth-guide-breach-email-2026-12-20-1.png … -6.png (+ .txt caption): save-this guide carousel, breach email checklist, 20 Dec 2026
