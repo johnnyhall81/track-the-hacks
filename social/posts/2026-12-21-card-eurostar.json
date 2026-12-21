@@ -1,0 +1,24 @@
+{
+  "slug": "tth-card-eurostar-2026-12-21",
+  "kind": "card",
+  "date_label": "19 DEC 2026",
+  "card": {
+    "chip": "UK SUPPLIER BREACH",
+    "name": "EUROSTAR",
+    "sub": "App run by an unnamed supplier",
+    "lead": "Passengers' personal and travel details *may have been accessed.*",
+    "cards": [
+      "Names",
+      "Email addresses",
+      "Phone numbers",
+      "Dates of birth",
+      "Travel dates & routes",
+      "Booking refs & seats"
+    ],
+    "safe": "Payment, passport & password data",
+    "source": "Eurostar, via The Mirror",
+    "note": "Number affected not stated"
+  },
+  "caption": "Eurostar passengers' names, contact details, dates of birth and booking references may have been accessed in a security incident at one of its suppliers. Eurostar says no payment, passport or password information was compromised and that all affected customers have been told; it hasn't said how many. Criminals often use real booking details to make fake refund or cancellation messages look genuine, so go to the official website or app rather than clicking a link. Have you had a message from Eurostar about this?",
+  "hashtags": ["#databreach", "#Eurostar", "#UKnews", "#cybersecurity"]
+}
