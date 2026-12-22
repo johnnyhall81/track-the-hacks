@@ -1,0 +1,99 @@
+{
+  "slug": "track-the-hacks-2026-12-22",
+  "kind": "daily",
+  "date_label": "Tue 22 Dec 2026",
+  "max_seconds": 45,
+  "title": "Slater and Gordon + Howard Kennedy cyber incidents, Guitar Center data breach | 22 Dec",
+  "caption": "Law firm Slater and Gordon confirms unauthorised access to part of its internal document storage, and Howard Kennedy says it has a cyber security incident. Today in hacks, 22 Dec: Guitar Center says card numbers of 4,372,397 people were exposed, Portugal's biggest bank CGD suspended its app and website after a cyberattack, and a cyber event disrupted Orlando Health's systems. Do you check your bank statements every week?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#lawfirm",
+    "#GuitarCenter"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "36",
+      "label": "hacks logged since yesterday",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "36 hacks logged since yesterday. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "United Kingdom",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Slater and Gordon",
+          "sub": "Internal document storage accessed",
+          "icon": "lock",
+          "cue": "Slater"
+        },
+        {
+          "label": "Howard Kennedy",
+          "sub": "Cyber security incident confirmed",
+          "icon": "alert",
+          "cue": "Howard"
+        }
+      ],
+      "source": "Solicitor News; The Lawyer; The Times",
+      "say": "Law firm Slater and Gordon confirms unauthorised access to its internal document storage. Howard Kennedy reports a cyber incident. Neither has said what was taken."
+    },
+    {
+      "type": "cards",
+      "chip": "Money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Guitar Center, US",
+          "sub": "Card numbers of 4,372,397 people",
+          "icon": "card",
+          "cue": "Guitar"
+        },
+        {
+          "label": "CGD, Portugal's biggest bank",
+          "sub": "App and website suspended",
+          "icon": "bank",
+          "cue": "Portugal's"
+        }
+      ],
+      "source": "State breach filings; SAPO",
+      "say": "Guitar Center says card numbers of 4,372,397 people were exposed. Portugal's biggest bank, CGD, suspended its app and website after a cyberattack."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "Orlando Health, Florida",
+          "sub": "Systems and phone lines disrupted",
+          "icon": "health",
+          "cue": "Orlando"
+        },
+        {
+          "label": "Daiwa Securities, Japan",
+          "sub": "Robo-advisor customer data leaked",
+          "icon": "user",
+          "cue": "Daiwa"
+        }
+      ],
+      "source": "WESH; Daiwa Securities notice",
+      "say": "Orlando Health says a cyber event disrupted systems and phone lines. Japan's Daiwa Securities says customer data leaked from its robo-advisor."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Cybercriminals are opportunistic.",
+      "attribution": "Abigail Bradshaw, Australian Signals Directorate",
+      "say": "Australia's cyber agency chief: cybercriminals are opportunistic."
+    },
+    {
+      "type": "cta",
+      "say": "Tip: if card numbers leak, check statements for payments you don't recognise. Do you check yours weekly? Follow for daily updates."
+    }
+  ]
+}
