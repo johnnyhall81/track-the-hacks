@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-22.mp4 (+ .txt caption): daily, 22 Dec 2026
 - tth-affected-eurostar-2026-12-21.mp4 (+ .txt caption): explainer, Eurostar supplier app, 21 Dec 2026
 - tth-card-eurostar-2026-12-21-1.png (+ .txt caption): breach card, Eurostar supplier app, 21 Dec 2026
 - track-the-hacks-2026-12-21.mp4 (+ .txt caption): daily, 21 Dec 2026
