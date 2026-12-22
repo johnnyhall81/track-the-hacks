@@ -1,0 +1,14 @@
+{
+  "slug": "tth-guide-card-details-2026-12-22",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "SAVE THIS", "text": "Told your *card details* were caught up in a data breach? Here's what to do, in 5 steps.", "source": "trackthehacks.com/what-to-do", "motif": "lock"},
+    {"text": "1. Check *exactly what was taken*: the full card number, or only part of it, like the last 4 digits.", "source": "trackthehacks.com/what-to-do", "motif": "dots"},
+    {"text": "2. If full card details may be out, call the number on the back of your card for a *new card*. It's free.", "source": "trackthehacks.com/what-to-do", "motif": "lock-racks"},
+    {"text": "3. *Check your statements* for the next few months, including *small payments* you don't recognise.", "source": "trackthehacks.com/what-to-do", "motif": "racks"},
+    {"text": "4. A call \"from your bank\" about the breach? *Hang up* and call *159* to reach your bank's real fraud line.", "source": "Stop Scams UK", "motif": "binary"},
+    {"text": "5. Money taken without your OK? Your bank should *refund it* by the next business day. Report fraud on *0300 123 2040*.", "source": "FCA / GOV.UK", "motif": "blue"}
+  ],
+  "caption": "The Range, Wilko and Homebase, Wolves TV and HyperJar have all told UK customers this month that card data was caught up in a breach. Here are 5 steps for when it's your card, from FCA and Stop Scams UK guidance. Save this for when it happens to you. Have you ever had to replace a card after a breach?",
+  "hashtags": ["#databreach", "#scamalert", "#UKnews", "#cybersecurity", "#fraud"]
+}
