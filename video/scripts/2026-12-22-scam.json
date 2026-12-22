@@ -1,0 +1,121 @@
+{
+  "slug": "tth-scam-2026-12-22",
+  "kind": "scam",
+  "date_label": "Tue 22 Dec 2026",
+  "max_seconds": 50,
+  "title": "Booking scam: fake messages that quote your real trip",
+  "caption": "Guests of Trivago Deals and Hostelworld got scam messages quoting their real bookings after both firms were breached this month. Galgorm Resort guests and Flair Airlines customers were targeted too. If a message about your trip knows your hotel and dates, that doesn't make it genuine. Here's how the scam works, the red flags, and how to protect yourself. Save this for when it happens to you. Travelling this Christmas? Have you had a message like this?",
+  "hashtags": [
+    "#scamalert",
+    "#fraud",
+    "#UKnews",
+    "#cybersecurity",
+    "#travelscam"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "chip": "SCAM OF THE WEEK",
+      "chip_color": "amber",
+      "number": "BOOKING SCAM",
+      "label": "It knows your trip?",
+      "badge": "After 4 travel breaches",
+      "badge_cue": "breaches",
+      "badge_color": "amber",
+      "say": "A message about your trip that knows your hotel and dates. After 4 travel firms reported breaches this month, guests are getting exactly that."
+    },
+    {
+      "type": "cards",
+      "chip": "How it works",
+      "color": "amber",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Booking data is stolen",
+          "sub": "Trivago Deals, Hostelworld",
+          "icon": "server",
+          "cue": "stolen"
+        },
+        {
+          "big": "2",
+          "label": "A message quotes it",
+          "sub": "WhatsApp, text or email",
+          "icon": "phone",
+          "cue": "WhatsApp"
+        },
+        {
+          "big": "3",
+          "label": "It asks you to pay",
+          "sub": "Or to enter card details",
+          "icon": "card",
+          "cue": "pay"
+        }
+      ],
+      "source": "Trivago Deals, Hostelworld, Flair Airlines reports",
+      "say": "Here's how it works. Booking details are stolen, as at Trivago Deals and Hostelworld. Then a WhatsApp, text or email quotes your real booking and asks you to pay, or enter card details."
+    },
+    {
+      "type": "message",
+      "chip": "Red flags",
+      "sender": "Hotel Reservations",
+      "channel": "WhatsApp",
+      "text": "Your stay 27-29 Dec needs confirming. Re-enter your card in 12 hrs or it will be cancelled: stay-confirm.example",
+      "highlights": [
+        "Re-enter your card",
+        "12 hrs",
+        "stay-confirm.example"
+      ],
+      "flags": [
+        {
+          "icon": "card",
+          "text": "Asks for card details again",
+          "cue": "card"
+        },
+        {
+          "icon": "clock",
+          "text": "A deadline to rush you",
+          "cue": "deadline"
+        },
+        {
+          "icon": "link",
+          "text": "A link outside the app",
+          "cue": "link"
+        }
+      ],
+      "say": "Criminals often send messages like this. Watch for a request to re-enter your card, a deadline, and a link outside the official app."
+    },
+    {
+      "type": "cards",
+      "chip": "Protect yourself",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Real details aren't proof",
+          "sub": "Stolen data makes scams convincing",
+          "cue": "proof"
+        },
+        {
+          "big": "2",
+          "label": "Check in the official app",
+          "sub": "Or call the hotel's own number",
+          "cue": "app"
+        },
+        {
+          "big": "3",
+          "label": "Never pay through a link",
+          "sub": "In a message about your booking",
+          "cue": "link"
+        }
+      ],
+      "say": "One. Real booking details are not proof. Two. Check your booking in the official app, or call the hotel directly. Three. Never pay through a link in a message."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for scam alerts",
+      "button_cue": "Follow",
+      "say": "Travelling this Christmas? Have you had a message like this? Follow for scam alerts."
+    }
+  ]
+}
