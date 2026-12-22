@@ -56,11 +56,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;mar
 .heat .n{font:600 11px var(--sans);pointer-events:none}
 .heat rect.c{cursor:pointer}
 .heat rect.sel{stroke:var(--ink);stroke-width:2}
-.heat .tot{font:700 12px var(--sans);fill:var(--ink);pointer-events:none;font-variant-numeric:tabular-nums}
-.heat .tot.part{fill:var(--muted);font-weight:600}
+.heat .tot{font:500 10.5px var(--sans);fill:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.heat .tot.part{opacity:.6}
+.heat .bar{fill:#b9cfe0;pointer-events:none}
+.heat .bar.part{fill:none;stroke:#b9cfe0;stroke-width:1;stroke-dasharray:2 2}
 .heat rect.w{cursor:pointer;fill:transparent}
-.heat rect.w:hover{fill:var(--soft)}
-.heat .sep{stroke:var(--line);stroke-width:1}
+.heat rect.w:hover+.bar,.heat rect.w.sel+.bar{fill:#3f7aa6}
+.heat rect.w.sel{stroke:none}
 .scale{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-top:10px}
 .scale i{display:inline-block;width:14px;height:14px;border-radius:3px}
 .daybox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
@@ -160,7 +162,7 @@ footer p{margin:6px 0}
 
   <section id="calendar">
     <h2>Every day since July</h2>
-    <p class="sub">Each square is one day, with the number of incidents reported. Darker means more. Tap a day, or a week's total, to see what happened. Grey totals are part weeks.</p>
+    <p class="sub">Each square is one day, with the number of incidents reported. Darker means more. Tap a day, or a week's bar, to see what happened. Dashed bars are weeks still in progress.</p>
     <div class="panel">
       <div class="heatwrap"><div class="heat-days" id="heat-days"></div><div class="heat-scroll" id="heat-scroll"><div class="heat" id="heat"></div></div></div>
       <div class="scale"><span>Fewer</span><i style="background:#e7eef4"></i><i style="background:#b9cfe0"></i><i style="background:#7fa8c6"></i><i style="background:#3f7aa6"></i><i style="background:#1f5f8b"></i><span>More</span></div>
@@ -405,16 +407,15 @@ footer p{margin:6px 0}
     const holder = $('heat-scroll');
     const ml = 2, mt = 22, avail = holder.clientWidth || 820;
     const cs = Math.max(24, Math.min(36, Math.floor((avail - ml - 2) / nW)));
-    const gy = mt + 7 * cs + 10, th = 26, W = ml + nW * cs + 2, H = gy + th + 2;
+    const gy = mt + 7 * cs + 8, th = 40, bh = 22, W = ml + nW * cs + 2, H = gy + th + 2;
     const mx = Math.max(1, ...[...byDay.values()].map((v) => v.length));
     const shade = (n) => n === 0 ? HEAT[0] : HEAT[Math.min(5, 1 + Math.floor(4 * Math.sqrt((n - 1) / Math.max(1, mx - 1)) + 1e-6))];
     let s = `<svg width="${W}" height="${H}" role="img" aria-label="Calendar of incidents reported per day since July 2026">`;
     let dl = `<svg width="34" height="${H}">`;
     ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((t, i) => { if (t) dl += `<text x="28" y="${mt + i * cs + cs / 2 + 4}" text-anchor="end">${t}</text>`; });
-    dl += `<text x="28" y="${gy + th / 2 + 4}" text-anchor="end" style="font-weight:600;fill:var(--ink)">Total</text>`;
+    dl += `<text x="28" y="${gy + bh + 13}" text-anchor="end" style="font-size:10.5px">Total</text>`;
     $('heat-days').innerHTML = dl + '</svg>';
-    s += `<line class="sep" x1="${ml}" x2="${W - 2}" y1="${gy - 5}" y2="${gy - 5}"/>`;
-    const wkRows = new Map();
+    const wkRows = new Map(), wkMax = Math.max(1, ...Array.from({length: nW}, (_, w) => { let c = 0; for (let d = 0; d < 7; d++) c += (byDay.get(first + (w * 7 + d) * DAY) || []).length; return c; }));
     let lastM = -1;
     for (let w = 0; w < nW; w++) {
       const wt = first + w * 7 * DAY;
@@ -428,8 +429,10 @@ footer p{margin:6px 0}
       }
       const wr = []; for (let d = 0; d < 7; d++) { const t = wt + d * DAY; if (t <= nowT && t >= START) wr.push(...(byDay.get(t) || [])); }
       const part = wt + 6 * DAY > nowT || wt < START; wkRows.set(wt, {rows: wr, part});
+      const h = Math.max(2, Math.round(bh * wr.length / wkMax)), bw = Math.max(6, cs - 10);
       s += `<rect class="w" data-w="${wt}" x="${ml + w * cs + 1}" y="${gy}" width="${cs - 2}" height="${th}" rx="4"><title>Week of ${fmt(wt)}: ${wr.length} incident${wr.length === 1 ? '' : 's'}${part ? ' (part week)' : ''}</title></rect>`;
-      s += `<text class="tot${part ? ' part' : ''}" x="${ml + w * cs + cs / 2}" y="${gy + th / 2 + 4}" text-anchor="middle">${wr.length}</text>`;
+      s += `<rect class="bar${part ? ' part' : ''}" x="${ml + w * cs + (cs - bw) / 2 + (part ? .5 : 0)}" y="${gy + bh - h + (part ? .5 : 0)}" width="${bw - (part ? 1 : 0)}" height="${h - (part ? 1 : 0)}" rx="2"/>`;
+      s += `<text class="tot${part ? ' part' : ''}" x="${ml + w * cs + cs / 2}" y="${gy + bh + 13}" text-anchor="middle">${wr.length}</text>`;
     }
     $('heat').innerHTML = s + '</svg>';
     holder.scrollLeft = holder.scrollWidth;
