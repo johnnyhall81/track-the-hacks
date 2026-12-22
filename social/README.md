@@ -1,6 +1,6 @@
 # Track the Hacks: image posts (Instagram and TikTok)
 
-Three image formats, posted through Buffer to Instagram and to TikTok (as a TikTok photo post) by the midday and evening refresh runs. Image posts went to Instagram only until 20 Dec 2026; TikTok was added because photo carousels there earn saves and shares without depending on watch time. They are 1080×1350 (4:5) PNGs, drawn in code in the video style (see `../video/STYLE.md`): dark background, Anton/Inter type, red for the breach and green for "not affected". They never use photos, logos or AI pictures.
+Three image formats, posted through Buffer to Instagram and to TikTok (as a TikTok photo post). Whether and when to use one is a strategy call made each run with **[STRATEGY.md](STRATEGY.md)** (goal, numbers, playbook, experiments, guardrails); the "When" lines below say what each format is good for, not a schedule. Image posts went to Instagram only until 20 Dec 2026; TikTok was added because photo carousels there earn saves and shares without depending on watch time. They are 1080×1350 (4:5) PNGs, drawn in code in the video style (see `../video/STYLE.md`): dark background, Anton/Inter type, red for the breach and green for "not affected". They never use photos, logos or AI pictures.
 
 ```
 python3 social/make_post.py social/posts/<file>.json <scratch>/post
@@ -8,7 +8,7 @@ python3 social/make_post.py social/posts/<file>.json <scratch>/post
 This writes `<slug>-1.png` … `<slug>-N.png`, `caption.txt` (caption + hashtags) and `contact.png` (all pages side by side, for the visual check). If it prints `WARNING: … overflows`, shorten the text and render again. Worked examples are in `examples/`.
 
 ## Breach card (`kind: "card"`)
-- **When:** a refresh run has just added a NEW UK incidents row (not an update) with severity ≥ 3 that affects members of the public. One card per incident. Skip the organisation if it got a video or a card today.
+- **Good for:** a new UK incident that affects members of the public, as a quick at-a-glance summary (note in STRATEGY.md: single cards have reached few people on Instagram so far, so prefer a video unless there's a reason).
 - **File:** `social/posts/YYYY-MM-DD-card-<org>.json`, slug `tth-card-<org>-YYYY-MM-DD`.
 - **Fields:** `date_label` (the row's date, e.g. "15 DEC 2026"), `card` = `{chip, name, sub?, lead, cards, safe?, source, note?}`.
   - `chip`: "UK DATA BREACH", "UK CYBER ATTACK" (disruption, no data stated) or "UK SUPPLIER BREACH".
@@ -20,14 +20,14 @@ This writes `<slug>-1.png` … `<slug>-N.png`, `caption.txt` (caption + hashtags
 - **Caption:** 2–3 plain sentences: who, what the company said was and wasn't taken, then general guidance worded as such ("criminals often…"). **Hashtags:** #databreach #<Brand> #UKnews #cybersecurity.
 
 ## Story carousel (`kind: "carousel"`)
-- **When:** the evening run, on a day without an evening video, at most twice a week (count `social/posts/*-carousel-*.json` in the last 7 days). Pick a story that has built up over several days in the tracker (several rows, or one row updated several times, or a run of related warnings), UK-relevant first, and not carouselled in the last 14 days.
+- **Good for:** a story that has built up over several days in the tracker (several rows, or one row updated several times, or a run of related warnings), UK-relevant first.
 - **File:** `social/posts/YYYY-MM-DD-carousel-<topic>.json`, slug `tth-carousel-<topic>-YYYY-MM-DD`.
 - **Slides:** 3–5 × `{chip?, text, source, motif}`. One sentence per slide (≤ ~22 words), each a fact from the CSVs with its source; colour 2–4 key words with `*…*`. Only the first slide has a `chip` (e.g. "AI-LINKED" only if the rows' `ai_link` is Confirmed, otherwise "UK BREACHES", "CYBER ATTACK" etc.). `motif` sets the drawn background: `lock`, `dots`, `lock-racks`, `racks`, `binary`, `blue` (use `blue` for a warning or advice slide).
 - **Caption:** 2–3 sentences summing up the story. **Hashtags:** 4–5, incl. #cybersecurity and #UKnews where relevant.
 
 ## Save-this guide (`kind: "carousel"`, a checklist)
 - **What:** a "save this for when it happens to you" checklist taken from one of the site's What-to-do guides (`what-to-do/<slug>/index.html`: breach-email, card-details, bank-details-ni, passwords, booking-order-address, bank-down, be-ready). Utility posts like this earn far more saves than news, and saves drive reach.
-- **When:** every Sunday evening run makes one, whatever else went out that week (extra guides can be posted any day when John asks; there's no weekly limit). Pick the guide that fits the week's biggest UK breaches (e.g. card-details after a card breach); just don't post the same guide that went out in the last 7 days.
+- **Good for:** the guide that fits the week's biggest UK breaches (e.g. card-details after a card breach), on any day it's useful; avoid repeating a guide that went out in the last 7 days.
 - **File:** `social/posts/YYYY-MM-DD-guide-<guide-slug>.json`, slug `tth-guide-<guide-slug>-YYYY-MM-DD`. Example: `posts/2026-12-20-guide-breach-email.json`.
 - **Slides:** 5–6. Slide 1 has `chip` "SAVE THIS" and the problem as a question ("Got a … email? Here's what to do, in 5 steps."). Then one numbered step per slide ("1. …"), each a step the guide gives, worded as the guide words it, with the guide's official source (NCSC, GOV.UK, FCA, ICO…) as `source`. Last slide: how to report or get help (numbers and addresses exactly as the guide gives them), `motif` "blue". No invented tips, no products.
 - **Caption:** hook first (one sourced fact from the CSVs that makes the guide timely, e.g. how many UK brands warned customers this month), then "Here are N steps…, from <sources> guidance.", then "Save this for when it happens to you.", then a question. **Hashtags:** #databreach or #scamalert, #UKnews, #cybersecurity plus 1–2 topical.

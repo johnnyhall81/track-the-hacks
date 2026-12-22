@@ -35,31 +35,31 @@ Every scene has `say` (the narration, which is also the burnt-in captions) and a
 
 ## Formats
 
-There is one news video each morning, plus at most one extra video later in the day. All of them use the same scene types and the same publishing steps.
+There is one news video each morning (the baseline). Everything else — which extra videos to make, when, and on which channels — is decided each run by thinking like a strategist, using **[../social/STRATEGY.md](../social/STRATEGY.md)** (the goal, what the numbers show, the playbook, current experiments and the hard guardrails). The table says what each kind is good for, not when it must run. All kinds use the same scene types and the same publishing steps.
 
-| kind | when | slug and script file | length |
+| kind | good for | slug and script file | length |
 |---|---|---|---|
-| `daily` | morning, Mon–Sat | `track-the-hacks-YYYY-MM-DD` · `YYYY-MM-DD-daily.json` | max 45 s, ~90–110 words, 4–6 scenes |
-| `weekly` | morning, Sunday | `track-the-hacks-week-YYYY-MM-DD` · `YYYY-MM-DD-weekly.json` | max 59 s, ~140–150 words, 7–9 scenes |
-| `explainer` | evening, when a UK breach qualifies | `tth-affected-<org>-YYYY-MM-DD` · `YYYY-MM-DD-explainer-<org>.json` | max 50 s, ~100–120 words, 5–6 scenes |
-| `scam` | Thursday evening | `tth-scam-YYYY-MM-DD` · `YYYY-MM-DD-scam.json` | max 50 s, ~100–120 words, 5–6 scenes |
-| `breaking` | midday/evening refresh, only for a new UK severity 4–5 incident | `tth-breaking-<org>-YYYY-MM-DD` · `YYYY-MM-DD-breaking-<org>.json` | max 30 s, ~55–70 words, 3–4 scenes |
+| `daily` | the morning baseline, Mon–Sat | `track-the-hacks-YYYY-MM-DD` · `YYYY-MM-DD-daily.json` | max 45 s, ~90–110 words, 4–6 scenes |
+| `weekly` | the morning baseline, Sunday | `track-the-hacks-week-YYYY-MM-DD` · `YYYY-MM-DD-weekly.json` | max 59 s, ~140–150 words, 7–9 scenes |
+| `explainer` | a UK breach that affects the public: people searching "was I affected?" | `tth-affected-<org>-YYYY-MM-DD` · `YYYY-MM-DD-explainer-<org>.json` | max 50 s, ~100–120 words, 5–6 scenes |
+| `scam` | quiet news days, or a fresh scam warning | `tth-scam-YYYY-MM-DD` · `YYYY-MM-DD-scam.json` | max 50 s, ~100–120 words, 5–6 scenes |
+| `breaking` | a big new UK incident, fast | `tth-breaking-<org>-YYYY-MM-DD` · `YYYY-MM-DD-breaking-<org>.json` | max 30 s, ~55–70 words, 3–4 scenes |
 
 `<org>` is a short lowercase slug of the main organisation, e.g. `the-range`, `sainsburys`.
 
 ### "Were you affected?" explainer (`explainer`)
 For people who got the email, or are worried they might. It answers four questions: who, what was taken, what to do now, and which scams to watch for.
-- **Pick** one UK incident that is dated within the last 3 days, has severity ≥ 3 (or ≥ 2 when customers' personal or payment data is involved), and affects members of the public (customers, patients, account holders). Skip any organisation that already has an explainer in `video/scripts/` or a breaking video in the last 12 hours. Prefer the highest severity, then the biggest consumer brand, then the most recent. If nothing qualifies, make no video.
+- **Good candidates:** a recent UK incident that affects members of the public (customers, patients, account holders), especially a brand people recognise whose customers are getting emails right now. Usually skip an organisation that already has an explainer. Weigh recognisability and how many people are affected over severity alone.
 - **Scenes:** (1) `hook`: `number` = the brand name, or a short name if it is long (e.g. "THE RANGE"); `label` "Were you affected?"; `badge` "What to do". (2) `cards` "What was taken": only the data types the row lists (use the row's `data_taken` field, and its `records` count if given, e.g. "1.3 million accounts"; if `data_taken` is "Not disclosed", say the company hasn't said what was taken), plus one card for what was NOT affected if the row says so (`color` green). (3) `cards` "Do this now": 2–3 cards with `big` "1", "2", "3", as practical steps that fit the data taken (e.g. watch your bank statements for partial-card data; change a reused password only if passwords were taken; you don't need to cancel your card if the company says full card details are safe). (4) `cards` "Scams to expect", or a `quote` scene: the usual follow-up tricks for that data (fake "refund", "verify your order" or delivery messages pretending to be the brand, calls quoting your address). Present these as general guidance ("criminals often…"). Never say a scam is already happening unless a row says so. (5) `cta`: `button` "FOLLOW FOR BREACH ALERTS".
 - **Title** e.g. "The Range data breach: were you affected? What to do now". **Hashtags:** #databreach #<brand> #UKnews #scamalert #cybersecurity.
 
 ### Scam of the week (`scam`)
-- **Pick** the most useful scam or fraud warning from `warnings.csv` in the last 14 days, UK first: NCSC, FCA, Action Fraud, banks, the police or a regulator. Or use a Fraud/Payments row in `incidents.csv`. If nothing in the last 14 days fits, make an explainer instead, or no video.
+- **Good candidates:** the most useful recent scam or fraud warning from `warnings.csv`, UK first: NCSC, FCA, Report Fraud, banks, the police or a regulator; or a Fraud/Payments row in `incidents.csv`.
 - **Scenes:** `hook` (`number` = the scam's short name, e.g. "SIM SWAP"; `label` "Scam of the week"; `badge` = who is warning, e.g. "NCSC warning") → `cards` "How it works" (2–3 steps, plainly put, only as the source describes) → `cards` "Red flags" → `cards` "Protect yourself" with `big` 1/2/3 → `cta` (`button` "FOLLOW FOR SCAM ALERTS").
 - **Title** e.g. "SIM swap scam: how criminals steal your codes (NCSC warning)". **Hashtags:** #scamalert #fraud #UKnews #cybersecurity plus 1 topical.
 
 ### Breaking alert (`breaking`)
-- **Only when** a refresh run has just added a NEW UK incident (not an update to an existing row) with severity 4 or 5. At most one breaking video a day. Skip it if the organisation already had a video today.
+- **Good for** a big new UK incident (usually severity 4–5) where speed matters. Usually skip it if the organisation already had a video today.
 - **Scenes:** `hook` (`number` "BREAKING", `label` = the organisation, `badge` e.g. "Customer data accessed", `badge_color` red) → `cards` with what the organisation said (2–3 cards) → optionally one `cards` "What to do" card → `cta` (`button` "FOLLOW FOR BREACH ALERTS").
 - **Title** e.g. "BREAKING: <Org> cyber attack, customer data accessed". **Hashtags:** #breakingnews #databreach #UKnews #cybersecurity plus #<brand>.
 

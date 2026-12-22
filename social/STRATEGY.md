@@ -1,0 +1,44 @@
+# Track the Hacks — channel strategy
+
+The scheduled runs read this file before deciding what to post, and update it with what they learn. It replaces fixed posting rules ("one guide on Sunday", "two carousels a week"): **what and when to post is a judgement made each run, aimed at the goal below.** The formats themselves (how to build a video, card or carousel) stay in `../video/README.md` and `README.md`.
+
+## Goal
+Grow the TikTok, Instagram and YouTube audiences and get people to **trackthehacks.com**, by being the fastest, clearest and most trustworthy place to find out "was I affected, and what do I do?" when a UK organisation is breached.
+
+## Audience
+Ordinary UK people who just got a breach email, saw a headline or worry about scams; secondarily small-business owners and people who work in IT, finance or government. They want plain answers, quickly. They follow accounts that are reliably useful, not alarming.
+
+## What the numbers show (update this section from the weekly report; newest first)
+**22 Dec 2026** (Buffer figures 19–22 Dec, plus John's TikTok app on 20 Dec):
+- **Video beats images by far on Instagram.** Videos: 72–945 views each (best: daily 17 Dec 945, daily 18 Dec 834, daily 21 Dec 434, HMRC explainer 20 Dec 395). Single breach cards: 7–27 views. The breach-email guide carousel (20 Dec): 24 views, 0 saves.
+- **TikTok gives each video a steady ~280–370 reach** but average watch is only **2–6 seconds** — people decide in the first second or two. Instagram holds viewers longer (5–18 s; the weekly got 18 s).
+- **Morning dailies are the Instagram lead.** Evening explainers vary (APCOA 118, Eurostar 72, HMRC 395): a big recognisable UK name does far better than a niche one.
+- **TikTok photo posts (cards, guides) show 0 in Buffer so far** — unclear whether that's Buffer lag or TikTok not distributing them. Check in the TikTok app.
+- **YouTube Shorts is barely reached** (single-digit views per post). Low priority until the other two grow.
+- Buffer's TikTok figures can lag a day or more; Instagram ~a day. Judge a post after 2–3 days, not the same day.
+- Too early for follower counts (not available through Buffer; John can read them in the apps).
+
+## Playbook (current best judgement — change it when the numbers say so)
+1. **Lead with the UK brand people recognise and what happened to them**, in the first second, on screen and spoken. With 2–6 s average watch on TikTok, a count ("36 hacks") is a weaker hook than a name ("Slater and Gordon hacked").
+2. **Video first.** Image cards are cheap but reach few people on Instagram; use them only where they add something (a TikTok photo-post test, a save-worthy checklist) rather than as a default for every UK breach.
+3. **Big, recognisable, consumer-facing UK breach today → explainer video the same day**, ideally within hours of the company's email going out, while people are searching for it. Don't wait for the evening slot if the story is big.
+4. **Quiet news day → useful evergreen content** (a scam warning, a "what to do" guide as a video or carousel) rather than nothing or a weak story.
+5. **Don't post just to fill a slot.** One strong post beats three weak ones; a weak post trains the algorithm that our account is skippable.
+6. **Variety across the day:** don't put two posts on the same story in the same format on one channel.
+7. **End every post with a question people can answer** (from the README rules) — comments are the cheapest growth signal.
+
+## Hard guardrails (not strategy — always apply)
+- Editorial rules: facts only from `data/` and the guides' official sources; organisation named with what it said; "may" stays "may"; AI only per `ai_link`; never leak-site or social-media claims; numbers as digits.
+- **YouTube: one post a day through Buffer**, taken by the morning video.
+- **At most 3 posts per channel per London day** (the morning video counts), and **at least 3 hours apart** on the same channel. Over-posting can get a new account throttled.
+- The **morning daily (weekly on Sundays) video always goes out**: it's the baseline people come back for.
+- Never ask viewers for personal details; never claim a scam is happening unless a row says so.
+
+## Current experiments (each run that posts should try to serve one; record results in the Log)
+1. **Name-first hooks** on the daily: open with the lead UK organisation and what happened, not a count. Compare TikTok average watch and Instagram views with count-led dailies (≤ 21 Dec).
+2. **TikTok photo carousels:** does the card-details guide (22 Dec) get distributed? Check reach in Buffer on 24–25 Dec and ask John to check the app. If still ~0, stop TikTok photo posts and use short videos instead.
+3. **Same-day explainers:** when a big UK consumer breach lands before midday, post the explainer at midday rather than evening; compare with evening explainers.
+4. **Guides as video:** turn a "what to do" checklist into a 30–40 s video (cards scenes with steps) and compare with the image carousel.
+
+## Log (one line per run that decides; newest at the bottom; trim entries older than 30 days)
+- 2026-12-22 manual: card-details "save this" guide carousel posted to Instagram and TikTok on John's request (experiment 2).
