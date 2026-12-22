@@ -9,6 +9,11 @@ Grow the TikTok, Instagram and YouTube audiences and get people to **trackthehac
 Ordinary UK people who just got a breach email, saw a headline or worry about scams; secondarily small-business owners and people who work in IT, finance or government. They want plain answers, quickly. They follow accounts that are reliably useful, not alarming.
 
 ## What the numbers show (update this section from the weekly report; newest first)
+**22 Dec 2026, evening** (John's TikTok app screenshot, 18:31):
+- **TikTok shows photo posts to people; Buffer just doesn't report their views.** The card-details guide carousel (posted 07:44) had 269 views by 18:31, and the Cambridgeshire card (06:02) had 69. Buffer still shows 0 for both.
+- TikTok views are steady: videos 283–308 each (daily 22 Dec 308, HMRC explainer 306, HMRC breaking 298, weekly 287, APCOA 289, Eurostar 285).
+- TikTok reach per post is reliable, so John raised the TikTok cap to 4 a day.
+
 **22 Dec 2026** (Buffer figures 19–22 Dec, plus John's TikTok app on 20 Dec):
 - **Video beats images by far on Instagram.** Videos: 72–945 views each (best: daily 17 Dec 945, daily 18 Dec 834, daily 21 Dec 434, HMRC explainer 20 Dec 395). Single breach cards: 7–27 views. The breach-email guide carousel (20 Dec): 24 views, 0 saves.
 - **TikTok gives each video a steady ~280–370 reach** but average watch is only **2–6 seconds** — people decide in the first second or two. Instagram holds viewers longer (5–18 s; the weekly got 18 s).
@@ -30,13 +35,13 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 ## Hard guardrails (not strategy — always apply)
 - Editorial rules: facts only from `data/` and the guides' official sources; organisation named with what it said; "may" stays "may"; AI only per `ai_link`; never leak-site or social-media claims; numbers as digits.
 - **YouTube: one post a day through Buffer**, taken by the morning video.
-- **At most 3 posts per channel per London day** (the morning video counts), and **at least 3 hours apart** on the same channel. Over-posting can get a new account throttled.
+- **Daily caps per London day** (the morning video counts): **TikTok at most 4** (raised by John on 22 Dec 2026), **Instagram at most 3**. Posts on the same channel **at least 3 hours apart**. Over-posting can get a new account throttled.
 - The **morning daily (weekly on Sundays) video always goes out**: it's the baseline people come back for.
 - Never ask viewers for personal details; never claim a scam is happening unless a row says so.
 
 ## Current experiments (each run that posts should try to serve one; record results in the Log)
 1. **Name-first hooks** on the daily: open with the lead UK organisation and what happened, not a count. Compare TikTok average watch and Instagram views with count-led dailies (≤ 21 Dec).
-2. **TikTok photo carousels:** does the card-details guide (22 Dec) get distributed? Check reach in Buffer on 24–25 Dec and ask John to check the app. If still ~0, stop TikTok photo posts and use short videos instead.
+2. **TikTok photo carousels:** answered 22 Dec: yes, TikTok shows them to people (269 views for the card-details guide in 11 hours). Buffer reports 0 for TikTok photo posts, so check them in the TikTok app. Keep them as an option on TikTok; compare guide carousels with guide videos (experiment 4).
 3. **Same-day explainers:** when a big UK consumer breach lands before midday, post the explainer at midday rather than evening; compare with evening explainers.
 4. **Guides as video:** turn a "what to do" checklist into a 30–40 s video (cards scenes with steps) and compare with the image carousel.
 
@@ -44,3 +49,4 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 - 2026-12-22 manual: card-details "save this" guide carousel posted to Instagram and TikTok on John's request (experiment 2).
 - 2026-12-22 midday: nothing posted — TikTok already at 3 posts today (Cambridgeshire card went out 06:02, plus daily and guide) and no big UK consumer breach landed since the morning (new rows: Queensland Health, USPS claim, Trivago Deals, DeFi weekend). Instagram's last slot is left for the evening run; candidate if nothing UK lands: a scam video on fake hotel-payment messages quoting real bookings (Trivago Deals + Booking.com rows), serving experiment 4. Note: two TikTok photo posts sit in Buffer as scheduled for 23 Dec 06:25 (20-brands guide) and 24 Dec 22:03 (Eurostar card) — count them against those days' caps.
 - 2026-12-22 evening: scam video "booking messages that quote your real trip" (Trivago Deals, Hostelworld, Galgorm, Flair rows) to Instagram only — TikTok already at 3 today; no big UK consumer breach this run (new UK row only F1 Arcade, small), so evergreen-but-timely Christmas-travel scam per playbook 4; tests whether a scam video does better than image posts on Instagram (Sainsbury's/APCOA/Eurostar evening explainers got 42–118 views).
+- 2026-12-22 evening (John, live): booking-scam video scheduled to TikTok for 23 Dec 12:30 (TikTok was full today). TikTok cap raised to 4 a day; TikTok photo posts do reach people (guide 269 views), Buffer just shows 0.
