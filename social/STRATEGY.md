@@ -42,3 +42,4 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 
 ## Log (one line per run that decides; newest at the bottom; trim entries older than 30 days)
 - 2026-12-22 manual: card-details "save this" guide carousel posted to Instagram and TikTok on John's request (experiment 2).
+- 2026-12-22 midday: nothing posted — TikTok already at 3 posts today (Cambridgeshire card went out 06:02, plus daily and guide) and no big UK consumer breach landed since the morning (new rows: Queensland Health, USPS claim, Trivago Deals, DeFi weekend). Instagram's last slot is left for the evening run; candidate if nothing UK lands: a scam video on fake hotel-payment messages quoting real bookings (Trivago Deals + Booking.com rows), serving experiment 4. Note: two TikTok photo posts sit in Buffer as scheduled for 23 Dec 06:25 (20-brands guide) and 24 Dec 22:03 (Eurostar card) — count them against those days' caps.
