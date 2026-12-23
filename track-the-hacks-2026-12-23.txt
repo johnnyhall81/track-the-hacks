@@ -1,0 +1,3 @@
+F1 Arcade says guests' names, emails and booking details were exposed when a software supplier behind its bookings was breached. Today in hacks, 23 Dec: Ivanti took its IT service cloud offline after an AI-assisted attack, Sumitomo Mitsui Trust Bank halted a pension service with 3.6 million records in scope, and insurer nib is investigating access to data on about 60,000 policyholders. Did a company email you about a breach this week?
+
+#cybersecurity #databreach #UKnews #F1Arcade #AIattack
