@@ -1,0 +1,59 @@
+{
+  "slug": "tth-guide-be-ready-world-2026-12-23",
+  "kind": "explainer",
+  "date_label": "Wed 23 Dec 2026",
+  "max_seconds": 50,
+  "title": "How much cash to keep at home for an outage? 16 countries' official advice",
+  "caption": "The Netherlands tells households to keep €70 in cash per adult for an outage. Sweden says 1,000 kronor, and the UK says \"some cash\" but sets no amount. We compared official advice from 16 countries on getting ready for cyberattacks and power cuts: how many days, how much cash, how much water. Save this for when it happens to you. Would you keep cash at home?",
+  "hashtags": ["#cybersecurity", "#beready", "#UKnews", "#emergencyprep", "#cash"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "16",
+      "label": "countries' advice for an outage",
+      "chip": "SAVE THIS",
+      "badge": "Cash, water, days",
+      "badge_cue": "Here's",
+      "say": "We compared official advice from 16 countries on getting ready for an outage. Here's what they say."
+    },
+    {
+      "type": "cards",
+      "chip": "How long",
+      "color": "blue",
+      "cards": [
+        {"label": "UK, Canada, Netherlands", "big": "3 days", "cue": "UK"},
+        {"label": "Sweden and Norway", "big": "1 week", "cue": "Sweden"},
+        {"label": "Germany", "big": "10 days", "cue": "Germany"}
+      ],
+      "source": "GOV.UK; MCF; BBK",
+      "say": "The UK, Canada and the Netherlands say be ready for 3 days. Sweden and Norway say a week. Germany says 10 days."
+    },
+    {
+      "type": "cards",
+      "chip": "How much cash",
+      "color": "amber",
+      "cards": [
+        {"label": "Netherlands: €70 per adult", "sub": "About £59", "icon": "money", "cue": "Netherlands"},
+        {"label": "Sweden: 1,000 kronor per adult", "sub": "About £74", "icon": "money", "cue": "Sweden"},
+        {"label": "UK: \"some cash\"", "sub": "No amount set", "icon": "money", "cue": "UK"}
+      ],
+      "source": "DNB; MCF; Be Ready",
+      "say": "Cash: the Netherlands says €70 per adult, about £59. Sweden says 1,000 kronor, about £74. The UK says some cash, but sets no amount."
+    },
+    {
+      "type": "cards",
+      "chip": "Most agree",
+      "color": "green",
+      "cards": [
+        {"big": "1", "label": "3 litres of water a day", "sub": "Per person", "cue": "water"},
+        {"big": "2", "label": "A second way to pay", "sub": "Another card or bank", "cue": "pay"},
+        {"big": "3", "label": "A battery or wind-up radio", "cue": "radio"}
+      ],
+      "say": "Most agree on 3 litres of water per person a day, more than one way to pay, and a battery or wind-up radio."
+    },
+    {
+      "type": "cta",
+      "say": "Every country's advice is at trackthehacks.com. Would you keep cash at home? Follow for daily updates."
+    }
+  ]
+}
