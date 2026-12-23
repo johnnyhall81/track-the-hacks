@@ -4,41 +4,82 @@
   "date_label": "Wed 23 Dec 2026",
   "max_seconds": 50,
   "title": "Fidelity data breach: were you affected? What to do now",
-  "caption": "Fidelity International says hackers accessed some UK customers' personal information. It has about 1.7 million UK customers, but hasn't yet said how many were affected or what was taken. Here's what to do now, and the fake messages criminals often send after a breach like this. Save this for when it happens to you. Do you have a Fidelity pension or ISA? Have you had an email from them?",
-  "hashtags": ["#databreach", "#Fidelity", "#UKnews", "#scamalert", "#cybersecurity"],
+  "caption": "Fidelity International says names, email addresses, dates of birth and postcodes of some UK investors were taken through a platform it uses to email customers. It says client money and investments remain safe, and hasn't said how many people are affected. Here's what to do now, and the fake messages criminals often send after a breach like this. Save this for when it happens to you. Do you have a Fidelity ISA or SIPP? Did you get the email?",
+  "hashtags": [
+    "#databreach",
+    "#Fidelity",
+    "#UKnews",
+    "#scamalert",
+    "#cybersecurity"
+  ],
   "scenes": [
     {
       "type": "hook",
       "chip": "DATA BREACH",
       "chip_color": "red",
       "number": "FIDELITY",
-      "sub": "UK investment and pension provider",
+      "sub": "via its customer email platform",
       "label": "Were you affected?",
       "badge": "What to do",
-      "say": "Fidelity International says hackers accessed some UK customers' personal information. Were you affected? Here's what to do."
+      "say": "Fidelity International says some UK investors' personal details were taken. Were you affected? Here's what to do."
     },
     {
       "type": "cards",
-      "chip": "What we know",
+      "chip": "What was taken",
       "color": "red",
       "cards": [
-        {"label": "Personal information accessed", "sub": "Some UK customers, Fidelity says", "icon": "user", "cue": "personal"},
-        {"label": "Taken via an email service", "sub": "According to reports", "icon": "mail", "cue": "email"},
-        {"label": "How many and what data", "sub": "Not yet stated", "icon": "alert", "cue": "many"}
+        {
+          "label": "Names and email addresses",
+          "sub": "UK Personal Investing customers",
+          "icon": "mail",
+          "cue": "Names"
+        },
+        {
+          "label": "Dates of birth and postcodes",
+          "icon": "user",
+          "cue": "birth"
+        },
+        {
+          "label": "Money and investments",
+          "sub": "Safe and secure, Fidelity says",
+          "icon": "check",
+          "color": "green",
+          "tag": "SAFE",
+          "cue": "money"
+        }
       ],
-      "source": "Fidelity International, via LBC and PA",
-      "say": "Fidelity says some UK customers' personal information was accessed, reportedly through an email service. It hasn't said how many people, or exactly what was taken."
+      "source": "Fidelity International, via LBC, PA and The Mirror",
+      "say": "Names, email addresses, dates of birth and postcodes were taken, through a platform Fidelity uses to email customers. Fidelity says client money and investments remain safe. It hasn't said how many people."
     },
     {
       "type": "cards",
       "chip": "Do this now",
       "chip_icon": "shield",
       "color": "blue",
-      "headline": {"line1": "Three steps.", "line2": "Two minutes.", "line2_color": "blue"},
+      "headline": {
+        "line1": "Three steps.",
+        "line2": "Two minutes.",
+        "line2_color": "blue"
+      },
       "cards": [
-        {"big": "1", "label": "Log in yourself", "sub": "Official website or app only", "cue": "Log"},
-        {"big": "2", "label": "Don't click links in emails", "sub": "Even if they look like Fidelity", "cue": "click"},
-        {"big": "3", "label": "Never share login codes", "sub": "No genuine firm will ask", "cue": "codes"}
+        {
+          "big": "1",
+          "label": "Log in yourself",
+          "sub": "Official website or app only",
+          "cue": "Log"
+        },
+        {
+          "big": "2",
+          "label": "Don't click links in emails",
+          "sub": "Even if they look like Fidelity",
+          "cue": "click"
+        },
+        {
+          "big": "3",
+          "label": "Never share login codes",
+          "sub": "No genuine firm will ask",
+          "cue": "codes"
+        }
       ],
       "say": "One. Log in through the official website or app, not a link. Two. Don't click links in emails, even if they look like Fidelity. Three. Never share a login code."
     },
@@ -48,11 +89,27 @@
       "sender": "Pension Security Team",
       "channel": "Email",
       "text": "Unusual activity on your pension. Verify your identity within 24 hours at pension-verify.example",
-      "highlights": ["Unusual activity", "24 hours", "pension-verify.example"],
+      "highlights": [
+        "Unusual activity",
+        "24 hours",
+        "pension-verify.example"
+      ],
       "flags": [
-        {"icon": "alert", "text": "A scare about your savings", "cue": "scare"},
-        {"icon": "clock", "text": "A deadline to rush you", "cue": "deadline"},
-        {"icon": "link", "text": "A link to verify", "cue": "link"}
+        {
+          "icon": "alert",
+          "text": "A scare about your savings",
+          "cue": "scare"
+        },
+        {
+          "icon": "clock",
+          "text": "A deadline to rush you",
+          "cue": "deadline"
+        },
+        {
+          "icon": "link",
+          "text": "A link to verify",
+          "cue": "link"
+        }
       ],
       "say": "After a breach, criminals often send fake security alerts. Watch for a scare about your savings, a deadline, and a link."
     },
@@ -60,7 +117,7 @@
       "type": "cta",
       "button": "Follow for breach alerts",
       "button_cue": "Follow",
-      "say": "Do you have a Fidelity pension or ISA? Have you had an email? Follow for breach alerts."
+      "say": "Do you have a Fidelity ISA or SIPP? Did you get the email? Follow for breach alerts."
     }
   ]
 }
