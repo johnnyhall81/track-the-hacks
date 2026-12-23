@@ -2,7 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
-- tth-affected-fidelity-2026-12-23.mp4 (+ .txt caption): explainer, Fidelity International UK customers, 23 Dec 2026
+- tth-affected-fidelity-2026-12-23-v2.mp4 (+ tth-affected-fidelity-2026-12-23.txt caption): explainer, Fidelity International UK customers, 23 Dec 2026
 - tth-guide-cash-countries-2026-12-24-1.png … -4.png and tth-story-cash-countries-2026-12-24.png (+ .txt): carousel and story, cash advice from 16 countries, 24 Dec 2026
 - tth-guide-be-ready-world-2026-12-23.mp4 (+ .txt caption): guide video, what 16 countries advise for an outage, 23 Dec 2026
 - track-the-hacks-2026-12-23.mp4 (+ .txt caption): daily, 23 Dec 2026
