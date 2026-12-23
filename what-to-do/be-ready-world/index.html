@@ -30,7 +30,12 @@
 table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0 10px}
 td,th{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.8rem;color:var(--muted);font-weight:600}
-td:last-child{color:var(--muted);font-size:.88rem}
+td small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.cv{white-space:nowrap;font-variant-numeric:tabular-nums}.cv span{display:block}.cv small{display:inline;color:var(--muted);font-size:.8rem}
+.cur{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;color:var(--muted);margin:4px 0 2px}
+.cur button{font:inherit;font-size:.9rem;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cur button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .cty{border-top:1px solid var(--line);padding:16px 0 6px;scroll-margin-top:12px}
 .cty:target{background:var(--amber-soft);margin:0 -12px;padding:16px 12px 6px;border-radius:10px}
 .cty h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 2px;display:flex;align-items:center;gap:9px}
@@ -79,10 +84,12 @@ dd{margin:0}
 
   <h2 id="cash">How much cash?</h2>
   <p>Only a handful of authorities put a number on it. The Dutch and Danish central banks base theirs on what a person spends on food, water, medicines and travel over 3 days.</p>
+  <div class="cur" role="group" aria-label="Convert amounts to">Convert to <button type="button" data-c="GBP" aria-pressed="true">£ GBP</button><button type="button" data-c="USD" aria-pressed="false">$ USD</button><button type="button" data-c="EUR" aria-pressed="false">€ EUR</button></div>
   <table>
-    <thead><tr><th>Who</th><th>Amount</th><th>Covers</th></tr></thead>
-    <tbody><tr><td><a href="#se">Sweden</a></td><td><b>1,000 kronor per adult</b></td><td>for a week</td></tr><tr><td><a href="#at">Austria</a></td><td><b>about €100 per person</b></td><td>small notes</td></tr><tr><td><a href="#nl">Netherlands</a></td><td><b>€70 per adult, €30 per child</b></td><td>for 72 hours</td></tr><tr><td><a href="#dk">Denmark</a></td><td><b>250 kroner per person</b></td><td>about 3 days of food</td></tr><tr><td><a href="#ca">Canada</a></td><td><b>enough for 72 hours of essentials</b></td><td>no figure</td></tr><tr><td><a href="#uk">UK, US, France, Norway, Queensland, New Zealand</a></td><td><b>&quot;some cash&quot;</b></td><td>no figure</td></tr><tr><td><a href="#de">Germany, Japan, Finland</a></td><td><b>no cash amount</b></td><td></td></tr><tr><td><a href="#ie">Ireland</a></td><td><b>police advise against large amounts at home</b></td><td></td></tr></tbody>
+    <thead><tr><th>Who</th><th>What they say</th><th id="cvh">In £</th></tr></thead>
+    <tbody><tr><td><a href="#se">Sweden</a></td><td><b>1,000 kronor per adult</b><small>for a week</small></td><td class="cv" data-v="[[1000, &quot;SEK&quot;, &quot;per adult&quot;]]"></td></tr><tr><td><a href="#at">Austria</a></td><td><b>about €100 per person</b><small>small notes</small></td><td class="cv" data-v="[[100, &quot;EUR&quot;, &quot;per person&quot;]]"></td></tr><tr><td><a href="#nl">Netherlands</a></td><td><b>€70 per adult, €30 per child</b><small>for 72 hours</small></td><td class="cv" data-v="[[70, &quot;EUR&quot;, &quot;per adult&quot;], [30, &quot;EUR&quot;, &quot;per child&quot;]]"></td></tr><tr><td><a href="#dk">Denmark</a></td><td><b>250 kroner per person</b><small>about 3 days of food</small></td><td class="cv" data-v="[[250, &quot;DKK&quot;, &quot;per person&quot;]]"></td></tr><tr><td><a href="#ca">Canada</a></td><td><b>enough for 72 hours of essentials</b><small>no figure</small></td><td class="cv" data-v="[]">–</td></tr><tr><td><a href="#uk">UK, US, France, Norway, Queensland, New Zealand</a></td><td><b>&quot;some cash&quot;</b><small>no figure</small></td><td class="cv" data-v="[]">–</td></tr><tr><td><a href="#de">Germany, Japan, Finland</a></td><td><b>no cash amount</b></td><td class="cv" data-v="[]">–</td></tr><tr><td><a href="#ie">Ireland</a></td><td><b>police advise against large amounts at home</b></td><td class="cv" data-v="[]">–</td></tr></tbody>
   </table>
+  <p class="small">Converted at the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a> for 22 December 2026 (€1 = £0.83609 = $1.0690 = 11.2555 Swedish kronor = 7.4757 Danish kroner), rounded to the nearest whole unit. A guide only: rates move.</p>
   <p class="small">The ECB notes that several national authorities suggest roughly €70 to €100 per person. That figure comes from those countries, not from the ECB itself (<a href="https://www.ecb.europa.eu/press/economic-bulletin/articles/2025/html/ecb.ebart202506_02~1a773e2ca3.en.html">ECB Economic Bulletin, Sep 2025</a>).</p>
 
   <div class="uk">
@@ -100,5 +107,32 @@ dd{margin:0}
 <footer>
   <p><a href="../../">Track the Hacks</a> logs cyberattacks and outages hitting banks, governments and public services, updated three times a day.</p>
 </footer>
+<script>
+{
+  const R = {EUR: 1, GBP: 0.83609, USD: 1.0690, SEK: 11.2555, DKK: 7.4757};
+  const SYM = {GBP: '£', USD: '$', EUR: '€'};
+  const cells = [...document.querySelectorAll('.cv')];
+  const head = document.getElementById('cvh');
+  const btns = [...document.querySelectorAll('.cur button')];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(cur) {
+    head.textContent = 'In ' + SYM[cur];
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === cur)));
+    cells.forEach((td) => {
+      const v = JSON.parse(td.dataset.v || '[]');
+      if (!v.length) { td.textContent = '–'; return; }
+      td.innerHTML = v.map(([amt, from, per]) => {
+        const n = Math.round(amt / R[from] * R[cur]);
+        return '<span>' + SYM[cur] + n.toLocaleString('en-GB') + ' <small>' + esc(per) + '</small></span>';
+      }).join('');
+    });
+    try { localStorage.setItem('tth-cur', cur); } catch (e) {}
+  }
+  btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.c)));
+  let start = 'GBP';
+  try { const s = localStorage.getItem('tth-cur'); if (s && SYM[s]) start = s; } catch (e) {}
+  show(start);
+}
+</script>
 </body>
 </html>
