@@ -1,0 +1,101 @@
+{
+  "slug": "track-the-hacks-2026-12-23",
+  "kind": "daily",
+  "date_label": "Wed 23 Dec 2026",
+  "max_seconds": 45,
+  "title": "F1 Arcade data breach via supplier, Ivanti AI-assisted attack | 23 Dec",
+  "caption": "F1 Arcade says guests' names, emails and booking details were exposed when a software supplier behind its bookings was breached. Today in hacks, 23 Dec: Ivanti took its IT service cloud offline after an AI-assisted attack, Sumitomo Mitsui Trust Bank halted a pension service with 3.6 million records in scope, and insurer nib is investigating access to data on about 60,000 policyholders. Did a company email you about a breach this week?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#F1Arcade",
+    "#AIattack"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "F1 ARCADE",
+      "label": "guest data exposed",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "F1 Arcade guest data exposed. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "United Kingdom",
+      "color": "red",
+      "cards": [
+        {
+          "label": "F1 Arcade",
+          "sub": "Names, emails, booking details",
+          "icon": "user",
+          "cue": "Names"
+        },
+        {
+          "label": "Not taken, it says",
+          "sub": "Card details or passwords",
+          "icon": "check",
+          "color": "green",
+          "tag": "SAFE",
+          "cue": "card"
+        }
+      ],
+      "source": "Insurance Business UK",
+      "say": "F1 Arcade says a booking software supplier was breached. Names, emails and booking details exposed. No card details or passwords."
+    },
+    {
+      "type": "cards",
+      "chip": "AI and money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Ivanti, US",
+          "sub": "Cloud service offline after AI attack",
+          "icon": "server",
+          "cue": "Ivanti"
+        },
+        {
+          "label": "Sumitomo Mitsui Trust, Japan",
+          "sub": "3.6 million pension records in scope",
+          "icon": "bank",
+          "cue": "Sumitomo"
+        }
+      ],
+      "source": "CyberScoop; IPCrime",
+      "say": "Ivanti took its cloud service offline after an AI-assisted attack. Japan's Sumitomo Mitsui Trust Bank halted a pension service, with 3.6 million records in scope."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "nib, Australia",
+          "sub": "About 60,000 policyholders' data",
+          "icon": "health",
+          "cue": "nib"
+        },
+        {
+          "label": "US Postal Service",
+          "sub": "Investigating a cyber incident",
+          "icon": "alert",
+          "cue": "Postal"
+        }
+      ],
+      "source": "Reuters",
+      "say": "Insurer nib is investigating access to data on about 60,000 policyholders. The US Postal Service is investigating a cyber incident."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Attackers are now using AI not only to assist them but to run intrusions largely on their own.",
+      "attribution": "CERT-EU",
+      "say": "The EU's cyber team: attackers now use AI to run intrusions largely on their own."
+    },
+    {
+      "type": "cta",
+      "say": "Tip: if a breach email lands, use the company's own website, not the link. Did you get one this week? Follow for daily updates."
+    }
+  ]
+}
