@@ -32,9 +32,11 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 6. **Variety across the day:** don't put two posts on the same story in the same format on one channel.
 7. **End every post with a question people can answer** (from the README rules) — comments are the cheapest growth signal.
 
+8. **YouTube is a search engine, not a feed.** Single-topic videos with search-style titles (a UK brand's breach, a how-to) get found; daily round-ups don't. YouTube had 1–15 views per Short in its first week (16–23 Dec 2026) on round-ups only.
+
 ## Hard guardrails (not strategy — always apply)
 - Editorial rules: facts only from `data/` and the guides' official sources; organisation named with what it said; "may" stays "may"; AI only per `ai_link`; never leak-site or social-media claims; numbers as digits.
-- **YouTube: one post a day through Buffer**, taken by the morning video.
+- **YouTube: one post a day through Buffer**, given to the day's most searchable video (John, 23 Dec 2026): the morning daily is scheduled there for 19:30 as the default, and a midday or evening explainer, breaking or guide video on something people will search for replaces it (see video/README.md "Publishing"). YouTube titles: one topic, search-style, at most 60 characters.
 - **Daily caps per London day** (the morning video counts): **TikTok at most 4** (raised by John on 22 Dec 2026), **Instagram at most 3**. Posts on the same channel **at least 3 hours apart**. Over-posting can get a new account throttled.
 - The **morning daily (weekly on Sundays) video always goes out**: it's the baseline people come back for.
 - Never ask viewers for personal details; never claim a scam is happening unless a row says so.
@@ -53,3 +55,4 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 - 2026-12-23 morning: daily led name-first with F1 Arcade (experiment 1); YouTube and Instagram posted 06:43; TikTok scheduled for 09:28 because the 20-brands guide carousel went out on TikTok at 06:26 (3-hour gap) and the booking-scam video is due 12:30. TikTok today: 3 posts.
 - 2026-12-23 (John, live): guide video "what 16 countries advise for an outage" (new page what-to-do/be-ready-world, experiment 4: guides as video) scheduled to Instagram 12:05 and TikTok 15:35; no YouTube (daily had the slot). TikTok is now at its cap of 4 today; Instagram at 2 (1 slot left for the evening). LinkedIn article drafted for John to post by hand.
 - 2026-12-23 (John, live): more from the be-ready-world page, scheduled for 24 Dec: cash-in-pounds carousel (4 slides, the LinkedIn graphics) to Instagram 12:30 and TikTok 13:00, plus an Instagram story at 15:30 with a link sticker to the page (first story test: compare page visits in GoatCounter). Counts for 24 Dec: Instagram 3 with the morning daily (at cap, no evening slot); TikTok 3 with the daily and the Eurostar card at 22:03 (1 slot left, keep 3 h gaps). Don't post the cash story again on 24 Dec.
+- 2026-12-23 (John, live): YouTube rethink after 1–15 views per Short in week 1. From 24 Dec the morning daily is scheduled to YouTube for 19:30 instead of posted at once, with a single-topic search-style title; midday/evening runs swap in an explainer, breaking or guide video when it's more searchable. Review in the 3 Jan weekly report.
