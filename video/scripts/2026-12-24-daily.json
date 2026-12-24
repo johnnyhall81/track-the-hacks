@@ -1,0 +1,108 @@
+{
+  "slug": "track-the-hacks-2026-12-24",
+  "kind": "daily",
+  "date_label": "Thu 24 Dec 2026",
+  "max_seconds": 45,
+  "title": "Barbour and Fidelity customer data breaches, Japan passport portal down | 24 Dec",
+  "youtube_title": "Barbour data breach: what was taken",
+  "caption": "Barbour has emailed customers that their names, emails, phone numbers and past order details were accessed through Yotpo, its former review provider. Today in hacks, 24 Dec: Fidelity International says UK investors' names, emails, dates of birth and postcodes were taken, Japan suspended online passport applications after unauthorised access to its Mynaportal, and Israel's cyber directorate says AI agents exploited some of the flaws behind a wave of leaks. Are you a Barbour or Fidelity customer? Did you get the email?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#Barbour",
+    "#Fidelity"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "BARBOUR",
+      "label": "customer data accessed",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "Barbour customer data accessed. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "United Kingdom",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Barbour, via Yotpo",
+          "sub": "Names, emails, phones, past orders",
+          "icon": "user",
+          "cue": "Barbour"
+        },
+        {
+          "label": "Fidelity International",
+          "sub": "Names, emails, dates of birth, postcodes",
+          "icon": "bank",
+          "cue": "Fidelity"
+        },
+        {
+          "label": "Not taken, they say",
+          "sub": "Passwords or payment details",
+          "icon": "check",
+          "color": "green",
+          "tag": "SAFE",
+          "cue": "passwords"
+        }
+      ],
+      "source": "Yahoo News UK; LBC / PA",
+      "say": "Barbour says names, emails, phone numbers and past orders were accessed via its old review provider. Fidelity says UK investors' names, emails, dates of birth and postcodes were taken. No passwords or payment details."
+    },
+    {
+      "type": "cards",
+      "chip": "AI and money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Israel cyber directorate",
+          "sub": "Leaks via flaws hit by AI agents",
+          "icon": "server",
+          "cue": "Israel"
+        },
+        {
+          "label": "Philippine banks",
+          "sub": "Outages blamed on AI-enhanced attacks",
+          "icon": "bank",
+          "cue": "Philippine"
+        }
+      ],
+      "source": "SITG Consulting; Bloomberg",
+      "say": "Israel's cyber directorate says AI agents exploited flaws behind thousands of leaked records. Philippine bank outages are blamed on AI-enhanced attacks."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "Mynaportal, Japan",
+          "sub": "Online passport applications halted",
+          "icon": "id",
+          "cue": "Japan"
+        },
+        {
+          "label": "Bank of India",
+          "sub": "Uganda and Kenya apps suspended",
+          "icon": "phone",
+          "cue": "Bank"
+        }
+      ],
+      "source": "SmartScope; NewsBytes",
+      "say": "Japan halted online passport applications after a portal breach. Bank of India suspended apps in Uganda and Kenya."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "The cyber threats facing us are intensifying.",
+      "attribution": "Gwenda Fong, Singapore's Commissioner of Cybersecurity",
+      "say": "Singapore's cyber chief: the threats facing us are intensifying."
+    },
+    {
+      "type": "cta",
+      "say": "Tip: ignore links in order emails and go to the website yourself. Did you get a Barbour or Fidelity email? Follow for daily updates."
+    }
+  ]
+}
