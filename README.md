@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-breaking-coinbase-2026-12-25.mp4 (+ .txt caption): breaking, Coinbase platform bug, 25 Dec 2026
 - tth-guide-passwords-2026-12-25.mp4 (+ .txt caption): guide video, password exposed in a breach, 25 Dec 2026
 - track-the-hacks-2026-12-25.mp4 (+ .txt caption): daily, 25 Dec 2026
 - track-the-hacks-2026-12-24.mp4 (+ .txt caption): daily, 24 Dec 2026

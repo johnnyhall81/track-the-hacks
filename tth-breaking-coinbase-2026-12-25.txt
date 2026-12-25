@@ -1,0 +1,3 @@
+Coinbase says "a small amount" of its own corporate cash was taken through a bug in its platform on Christmas Day, and that no customer funds were affected. On-chain trackers saw about $80 million leave across 40 wallets, but Coinbase hasn't confirmed how much it lost. It says the bug is patched and there was no access to its systems or accounts. Criminals often pose as exchange support after news like this: log in only through the official app, and never share your recovery phrase. Do you use Coinbase?
+
+#breakingnews #Coinbase #crypto #cybersecurity #cryptonews
