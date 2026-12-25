@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-25.mp4 (+ .txt caption): daily, 25 Dec 2026
 - track-the-hacks-2026-12-24.mp4 (+ .txt caption): daily, 24 Dec 2026
 - tth-affected-fidelity-2026-12-23-v2.mp4 (+ tth-affected-fidelity-2026-12-23.txt caption): explainer, Fidelity International UK customers, 23 Dec 2026
 - tth-guide-cash-countries-2026-12-24-1.png … -4.png and tth-story-cash-countries-2026-12-24.png (+ .txt): carousel and story, cash advice from 16 countries, 24 Dec 2026
@@ -23,5 +24,3 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - track-the-hacks-2026-12-19.mp4 (+ .txt caption): daily, 19 Dec 2026
 - tth-affected-sainsburys-2026-12-18.mp4 (+ .txt caption): explainer, Sainsbury's Food to Order, 18 Dec 2026
 - track-the-hacks-2026-12-18.mp4 (+ .txt caption): daily, 18 Dec 2026
-- tth-scam-2026-12-17.mp4 (+ .txt caption): scam of the week, SIM swap (NCSC warning), 17 Dec 2026
-- track-the-hacks-2026-12-17.mp4 (+ .txt caption): daily, 17 Dec 2026
