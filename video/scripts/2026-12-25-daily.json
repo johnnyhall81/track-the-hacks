@@ -1,0 +1,106 @@
+{
+  "slug": "track-the-hacks-2026-12-25",
+  "kind": "daily",
+  "date_label": "Fri 25 Dec 2026",
+  "max_seconds": 45,
+  "title": "Orlando Health hospitals fight AI hacking tool, Korea bank body breach | 25 Dec",
+  "youtube_title": "Orlando Health cyber attack: the AI tool Artex",
+  "caption": "Orlando Health says it is defending its systems against Artex, an AI-enabled hacking tool, with hospitals in Florida and Alabama back on paper records. Today in hacks, 25 Dec: Singapore's NHG Health says data on 1.1 million people may have been accessed, Korea's bank federation leaked ID numbers of 59,000 loan agents, and Supré says card details of 32,462 customers were captured. Has your bank app gone down this month?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#AIhacking",
+    "#OrlandoHealth"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "ORLANDO HEALTH",
+      "label": "hit by an AI hacking tool",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "Orlando Health hospitals hit by an AI hacking tool. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "AI-powered attacks",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Orlando Health",
+          "sub": "Defending systems against Artex AI tool",
+          "icon": "health",
+          "cue": "Artex"
+        },
+        {
+          "label": "Florida and Alabama",
+          "sub": "Paper records, some surgeries postponed",
+          "icon": "clock",
+          "cue": "paper"
+        },
+        {
+          "label": "Data theft",
+          "sub": "None reported so far",
+          "icon": "check",
+          "color": "green"
+        }
+      ],
+      "source": "Spectrum News; WSFA",
+      "say": "Orlando Health says it is defending its systems against Artex, an AI-enabled hacking tool. Hospitals are on paper records and some surgeries were postponed."
+    },
+    {
+      "type": "cards",
+      "chip": "Money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Korea Federation of Banks",
+          "sub": "ID numbers of 59,000 loan agents",
+          "icon": "id",
+          "cue": "Korea"
+        },
+        {
+          "label": "Caixa Geral, Portugal",
+          "sub": "Back online for 2.6 million customers",
+          "icon": "bank",
+          "cue": "Portugal's"
+        }
+      ],
+      "source": "Seoul Economic Daily; Greek Reporter",
+      "say": "Korea's bank federation leaked ID numbers of 59,000 loan agents. Portugal's biggest bank is back online for 2.6 million customers."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "NHG Health, Singapore",
+          "sub": "1.1 million people's data may be accessed",
+          "icon": "health",
+          "cue": "Singapore's"
+        },
+        {
+          "label": "Supré, Australia",
+          "sub": "Card details of 32,462 customers",
+          "icon": "card",
+          "cue": "Supré"
+        }
+      ],
+      "source": "Reuters; Sydney Morning Herald",
+      "say": "Singapore's NHG Health says 1.1 million people's data may have been accessed. Supré says card details of 32,462 customers were captured."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Bank customers must be prepared for more delays and disruptions.",
+      "attribution": "Anneli Tuominen, European Central Bank",
+      "say": "The ECB warns: bank customers must be prepared for more delays and disruptions."
+    },
+    {
+      "type": "cta",
+      "say": "Tip: keep some cash and a second card in case your bank app fails. Has your bank app gone down this month? Follow for daily updates."
+    }
+  ]
+}
