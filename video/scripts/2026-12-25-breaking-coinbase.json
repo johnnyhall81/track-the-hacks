@@ -1,0 +1,48 @@
+{
+  "slug": "tth-breaking-coinbase-2026-12-25",
+  "kind": "breaking",
+  "date_label": "Fri 25 Dec 2026",
+  "max_seconds": 30,
+  "title": "BREAKING: Coinbase says a bug let attackers take corporate cash",
+  "caption": "Coinbase says \"a small amount\" of its own corporate cash was taken through a bug in its platform on Christmas Day, and that no customer funds were affected. On-chain trackers saw about $80 million leave across 40 wallets, but Coinbase hasn't confirmed how much it lost. It says the bug is patched and there was no access to its systems or accounts. Criminals often pose as exchange support after news like this: log in only through the official app, and never share your recovery phrase. Do you use Coinbase?",
+  "hashtags": ["#breakingnews", "#Coinbase", "#crypto", "#cybersecurity", "#cryptonews"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "BREAKING",
+      "label": "Coinbase",
+      "badge": "Corporate cash taken",
+      "badge_color": "red",
+      "say": "Breaking. Coinbase says some of its own corporate cash was taken on Christmas Day, through a bug."
+    },
+    {
+      "type": "cards",
+      "chip": "What Coinbase said",
+      "color": "red",
+      "cards": [
+        {"label": "Bug in the platform", "sub": "Now patched, Coinbase says", "icon": "server", "cue": "bug"},
+        {"label": "Customer funds", "sub": "Not affected, Coinbase says", "icon": "check", "color": "green", "tag": "SAFE", "cue": "customer"},
+        {"label": "About $80 million moved", "sub": "Seen by trackers, not confirmed", "icon": "money", "color": "amber", "cue": "Trackers"}
+      ],
+      "source": "Coinbase, via Crypto Times and TheStreet",
+      "say": "The bug is patched, and Coinbase says customer funds are not affected. Trackers saw about $80 million leave. Coinbase hasn't confirmed an amount."
+    },
+    {
+      "type": "cards",
+      "chip": "What to do",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {"big": "1", "label": "Log in yourself", "sub": "Official app or website only", "cue": "Log"},
+        {"big": "2", "label": "Never share your recovery phrase", "sub": "No real support team will ask", "cue": "never"}
+      ],
+      "say": "Criminals often pose as support after news like this. Log in only through the official app, and never share your recovery phrase."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Do you use Coinbase? Follow for breach alerts."
+    }
+  ]
+}
