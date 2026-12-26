@@ -1,0 +1,118 @@
+{
+  "slug": "track-the-hacks-2026-12-26",
+  "kind": "daily",
+  "date_label": "Sat 26 Dec 2026",
+  "max_seconds": 45,
+  "title": "Korea Customs suspected AI hack hits 860,000, Kirklees Council cyber attack | 26 Dec",
+  "youtube_title": "Korea Customs hack: 860,000 travellers' data exposed",
+  "caption": "South Korea's customs service says a suspected AI-powered hack exposed data of about 860,000 travellers, including names, dates of birth and part of their passport numbers. Today in hacks, 26 Dec: Kirklees Council has taken IT systems offline after a suspected cyber attack, Japan says 300,000 people's Mynaportal data may have leaked, and Coinbase blames a deposit processing bug. Have you had a breach email this year?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#AIhacking",
+    "#Kirklees"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "KOREA CUSTOMS",
+      "label": "860,000 travellers exposed",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "Korea's customs service says a suspected AI hack exposed 860,000 travellers. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Kirklees Council",
+          "sub": "Suspected cyber attack, West Yorkshire",
+          "icon": "home",
+          "cue": "Kirklees"
+        },
+        {
+          "label": "IT systems",
+          "sub": "Taken offline",
+          "icon": "server",
+          "cue": "offline"
+        },
+        {
+          "label": "Data affected",
+          "sub": "Not stated yet",
+          "icon": "clock",
+          "color": "amber",
+          "cue": "hasn't"
+        }
+      ],
+      "source": "Yorkshire Live",
+      "say": "In the UK, Kirklees Council confirms a suspected cyber attack and has taken IT systems offline. It hasn't said what data was hit."
+    },
+    {
+      "type": "cards",
+      "chip": "Suspected AI attack",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Korea Customs Service",
+          "sub": "Traveller declaration site breached",
+          "icon": "globe"
+        },
+        {
+          "label": "860,000 people",
+          "sub": "Names, birth dates, part passport numbers",
+          "icon": "id",
+          "cue": "Names"
+        }
+      ],
+      "source": "Reuters",
+      "say": "Names, dates of birth and part of passport numbers were exposed. It suspects AI, but hasn't said why."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "Mynaportal, Japan",
+          "sub": "300,000 people's data may have leaked",
+          "icon": "id",
+          "cue": "Japan"
+        },
+        {
+          "label": "Coinbase",
+          "sub": "Deposit processing bug exploited",
+          "icon": "money",
+          "cue": "Coinbase"
+        },
+        {
+          "label": "Bank of India",
+          "sub": "Internet banking paused in India",
+          "icon": "bank",
+          "cue": "India"
+        },
+        {
+          "label": "Iberia",
+          "sub": "Lost-luggage system breached",
+          "icon": "user",
+          "cue": "Iberia"
+        }
+      ],
+      "source": "Digital Agency; Stock Analysis; The Week; Euronews",
+      "say": "Japan says 300,000 people's data may have leaked. Coinbase blames a deposit processing bug. Bank of India paused internet banking, and Iberia's lost luggage system was breached."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Hacking has been democratised.",
+      "attribution": "Adam Meyers, CrowdStrike",
+      "say": "CrowdStrike warns: hacking has been democratised."
+    },
+    {
+      "type": "cta",
+      "say": "Tip: after a travel data leak, expect fake airline and customs messages. Had a breach email this year? Follow for daily updates."
+    }
+  ]
+}
