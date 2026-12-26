@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-26.mp4 (+ .txt caption): daily, 26 Dec 2026
 - tth-breaking-coinbase-2026-12-25.mp4 (+ .txt caption): breaking, Coinbase platform bug, 25 Dec 2026
 - tth-guide-passwords-2026-12-25.mp4 (+ .txt caption): guide video, password exposed in a breach, 25 Dec 2026
 - track-the-hacks-2026-12-25.mp4 (+ .txt caption): daily, 25 Dec 2026
@@ -24,5 +25,3 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - tth-card-apcoa-2026-12-19-1.png (+ .txt caption): Instagram breach card, APCOA UK Blue Badge portal, 19 Dec 2026
 - tth-breaking-hmrc-2026-12-19.mp4 (+ .txt caption): breaking, HMRC, 19 Dec 2026
 - track-the-hacks-2026-12-19.mp4 (+ .txt caption): daily, 19 Dec 2026
-- tth-affected-sainsburys-2026-12-18.mp4 (+ .txt caption): explainer, Sainsbury's Food to Order, 18 Dec 2026
-- track-the-hacks-2026-12-18.mp4 (+ .txt caption): daily, 18 Dec 2026
