@@ -1,0 +1,60 @@
+{
+  "slug": "tth-affected-camden-2026-12-26",
+  "kind": "explainer",
+  "date_label": "Sat 26 Dec 2026",
+  "max_seconds": 50,
+  "title": "Camden Council cyber incident: were you affected? What to do now",
+  "caption": "Camden Council warned residents on Christmas Day that names, phone numbers and email addresses in their online council accounts may have been accessed in a cyber security incident. The council says it doesn't believe financial information was accessed and the site is now secure. Criminals often follow news like this with fake council tax refund texts or calls that quote your name, so contact the council only through its official website. Save this for when it happens to you. Live in Camden? Did you get the warning?",
+  "hashtags": ["#databreach", "#Camden", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "CAMDEN",
+      "sub": "Council, London",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "Camden Council warned residents on Christmas Day that data in their online council accounts may have been accessed. Were you affected?"
+    },
+    {
+      "type": "cards",
+      "chip": "May have been accessed",
+      "color": "red",
+      "cards": [
+        {"label": "Names", "icon": "user", "cue": "names"},
+        {"label": "Phone numbers", "icon": "phone", "cue": "phone"},
+        {"label": "Email addresses", "icon": "mail", "cue": "email"},
+        {"label": "Financial information", "sub": "Not believed accessed", "icon": "check", "color": "green", "tag": "SAFE", "cue": "financial"}
+      ],
+      "source": "Camden Council, via the Evening Standard",
+      "say": "The council can't rule out that names, phone numbers and email addresses were accessed. It doesn't believe financial information was, and says the site is now secure."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {"big": "1", "label": "Use the official website", "sub": "Type it in, don't click links", "cue": "official"},
+        {"big": "2", "label": "Call back on a known number", "sub": "If a 'council' caller asks for money", "cue": "back"}
+      ],
+      "say": "Contact the council only through its official website. If someone calls asking for money, hang up and call back on a number you know."
+    },
+    {
+      "type": "cards",
+      "chip": "Scams to expect",
+      "chip_icon": "alert",
+      "color": "amber",
+      "cards": [
+        {"label": "Fake council tax refund", "sub": "Texts or emails with a link", "icon": "money", "cue": "refund"},
+        {"label": "Calls that know your name", "sub": "Knowing it proves nothing", "icon": "phone", "cue": "calls"}
+      ],
+      "say": "Criminals often follow news like this with fake council tax refund texts, or calls that already know your name."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Live in Camden? Did you get the warning? Follow for breach alerts."
+    }
+  ]
+}
