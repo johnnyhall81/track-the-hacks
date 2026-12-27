@@ -1,0 +1,133 @@
+{
+  "slug": "tth-affected-vodafone-2026-12-27",
+  "kind": "explainer",
+  "date_label": "Sun 27 Dec 2026",
+  "max_seconds": 50,
+  "title": "Vodafone data breach: bank details of UK customers accessed",
+  "caption": "Vodafone says an unauthorised third party accessed limited information about fewer than 25,000 UK customers, and the customer notice lists bank account numbers, sort codes and partial card details. The notice says PINs, online banking logins and passwords were not included. Criminals often follow news like this with calls or texts pretending to be Vodafone or your bank, so check your bank statements and contact Vodafone only through its official app or website. Save this for when it happens to you. Are you with Vodafone?",
+  "hashtags": [
+    "#databreach",
+    "#Vodafone",
+    "#UKnews",
+    "#scamalert",
+    "#cybersecurity"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "VODAFONE",
+      "sub": "UK customer data accessed",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "Vodafone customers' bank details accessed."
+    },
+    {
+      "type": "cards",
+      "chip": "Accessed, notice says",
+      "color": "red",
+      "headline": {
+        "line1": "Fewer than 25,000",
+        "line2": "UK customers, it says",
+        "line2_color": "red"
+      },
+      "cards": [
+        {
+          "label": "Bank account and sort code",
+          "icon": "bank",
+          "cue": "bank"
+        },
+        {
+          "label": "Partial card details",
+          "icon": "card",
+          "cue": "partial"
+        },
+        {
+          "label": "Contact and account details",
+          "icon": "mail",
+          "cue": "contact"
+        }
+      ],
+      "source": "Vodafone, via BleepingComputer",
+      "say": "Vodafone says fewer than 25,000 UK customers were hit. The notice lists bank account numbers and sort codes, partial card details, and contact and account details."
+    },
+    {
+      "type": "cards",
+      "chip": "Not included",
+      "color": "green",
+      "cards": [
+        {
+          "label": "PINs and passwords",
+          "sub": "Not included, notice says",
+          "icon": "check",
+          "color": "green",
+          "tag": "SAFE",
+          "cue": "PINs"
+        },
+        {
+          "label": "Online banking logins",
+          "sub": "Not included, notice says",
+          "icon": "check",
+          "color": "green",
+          "tag": "SAFE",
+          "cue": "logins"
+        }
+      ],
+      "say": "It says PINs, online banking logins and passwords were not included."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Check your bank statements",
+          "sub": "Look for direct debits you don't know",
+          "cue": "statements"
+        },
+        {
+          "big": "2",
+          "label": "Use the official app or site",
+          "sub": "Don't click links in messages",
+          "cue": "official"
+        },
+        {
+          "big": "3",
+          "label": "Unsure? Call your bank",
+          "sub": "On the number on your card",
+          "cue": "call"
+        }
+      ],
+      "say": "Check your bank statements for direct debits you don't know. Contact Vodafone only through the official app or website. If unsure, call your bank on the number on your card."
+    },
+    {
+      "type": "cards",
+      "chip": "Scams to expect",
+      "chip_icon": "alert",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Calls 'from Vodafone'",
+          "sub": "Knowing your details proves nothing",
+          "icon": "phone",
+          "cue": "calls"
+        },
+        {
+          "label": "Fake refund texts",
+          "sub": "Texts or emails with a link",
+          "icon": "money",
+          "cue": "refund"
+        }
+      ],
+      "say": "Criminals often follow news like this with calls pretending to be Vodafone or your bank, or fake refund texts."
+    },
+    {
+      "type": "cta",
+      "question": "Are you with Vodafone?",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Are you with Vodafone? Follow for breach alerts."
+    }
+  ]
+}
