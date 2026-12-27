@@ -1,0 +1,117 @@
+{
+  "slug": "tth-explained-artex-2026-12-27",
+  "kind": "explainer",
+  "date_label": "Sun 27 Dec 2026",
+  "max_seconds": 50,
+  "title": "What is Artex? The AI hacking tool explained",
+  "caption": "Orlando Health says it is defending its systems against Artex, an AI hacking tool that Microsoft says can get from first look to privileged access in a matter of minutes. Artex was built for security testing: AI agents plan and run the attack steps themselves. It has been confirmed in attacks on South Korean banks, US government servers, Ivanti and Orlando Health. It uses no new tricks, so the defences are the ones you know: a different password for every account, 2-step verification and prompt updates. Full explainer with sources: trackthehacks.com/explained/artex. Had you heard of Artex before?",
+  "hashtags": [
+    "#cybersecurity",
+    "#AI",
+    "#Artex",
+    "#hacking",
+    "#UKnews"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "ARTEX",
+      "sub": "The AI tool that hacks for you",
+      "label": "What is it?",
+      "badge": "Explained",
+      "say": "Artex: the AI tool that hacks for you.",
+      "chip": "AI threat",
+      "chip_color": "amber"
+    },
+    {
+      "type": "cards",
+      "chip": "What it is",
+      "chip_icon": "server",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Built for security testing",
+          "sub": "Free online from July 2026",
+          "icon": "shield",
+          "cue": "testing"
+        },
+        {
+          "label": "AI agents run the attack",
+          "sub": "Plan, scan, break in, report",
+          "icon": "server",
+          "cue": "agents"
+        },
+        {
+          "label": "No new tricks, just faster",
+          "sub": "Minutes, Microsoft says",
+          "icon": "clock",
+          "cue": "faster"
+        }
+      ],
+      "source": "Microsoft, IT Pro",
+      "say": "It was built for security testing. AI agents plan and run the attack steps themselves. It uses no new tricks, it's just much faster: minutes, Microsoft says."
+    },
+    {
+      "type": "cards",
+      "chip": "Confirmed in",
+      "chip_icon": "alert",
+      "color": "red",
+      "cards": [
+        {
+          "label": "7 South Korean lenders",
+          "sub": "About 67,000 people's data",
+          "icon": "bank",
+          "cue": "Korean"
+        },
+        {
+          "label": "81 US government servers",
+          "sub": "In under 13 hours, researchers say",
+          "icon": "globe",
+          "cue": "government"
+        },
+        {
+          "label": "Ivanti and Orlando Health",
+          "sub": "Both named it themselves",
+          "icon": "health",
+          "cue": "Ivanti"
+        }
+      ],
+      "source": "ThreatBook, CyberScoop, Bay News 9",
+      "say": "It's been confirmed in attacks on 7 South Korean lenders, 81 US government servers, and at Ivanti and Orlando Health, which both named it."
+    },
+    {
+      "type": "cards",
+      "chip": "Protect yourself",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Different password everywhere",
+          "sub": "A password manager helps",
+          "cue": "password"
+        },
+        {
+          "big": "2",
+          "label": "Turn on 2-step verification",
+          "sub": "A stolen password isn't enough",
+          "cue": "verification"
+        },
+        {
+          "big": "3",
+          "label": "Install updates promptly",
+          "sub": "Attacks follow fixes within hours",
+          "cue": "updates"
+        }
+      ],
+      "say": "The defences are the ones you know. A different password everywhere, 2-step verification, and install updates promptly."
+    },
+    {
+      "type": "cta",
+      "question": "Heard of Artex before?",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Had you heard of Artex before? Follow for breach alerts."
+    }
+  ]
+}
