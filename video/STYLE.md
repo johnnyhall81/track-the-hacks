@@ -53,6 +53,7 @@ Rule: one signal colour per scene, plus white. Red never appears on a "what to d
 - A new visual event every 1.5–2.5 s. Nothing stays still for more than 2 s. 0.15 s between scenes.
 - **One signature transition:** a 4-frame "scan line" wipe in red. No other glitch effects.
 - **Frame 0 shows the finished hook**, fully readable. Its motion is a push-in, not a fade from empty.
+- **The hook hands over by 3 s** and makes sense on mute; at most 3 cards per scene; the end question is held long enough to read twice (27 Dec 2026, see README "Pacing rules").
 
 ## 8. Texture and depth
 Film grain at 10%, a vignette, a red haze at the top left and a faint blue one at the bottom right, and a perspective grid floor at 5%. Cards cast soft shadows. Three layers (haze/grid, cards, type) move at different speeds for parallax.

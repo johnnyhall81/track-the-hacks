@@ -179,7 +179,8 @@ def prepare(script, durs, preview=False, debug=False):
     for i, (sc, d) in enumerate(zip(script['scenes'], durs)):
         s = dict(sc); words = word_times(s['say'], d)
         s['_words'] = words; s['_pages'] = pages(words); s['_start'] = round(t, 3)
-        s['_len'] = round(d + GAP + (TAIL if i == len(durs) - 1 else 0), 3); t += s['_len']
+        hold = QUESTION_HOLD if (s['type'] == 'cta' and s.get('question')) else 0.0  # end question held to read twice
+        s['_len'] = round(d + GAP + hold + (TAIL if i == len(durs) - 1 else 0), 3); t += s['_len']
         n = len(s.get('cards', []))
         for k, c in enumerate(s.get('cards', [])):
             c['_t'] = cue(words, c.get('cue'), d * (0.12 + 0.72 * k / max(1, n)))
@@ -345,6 +346,22 @@ def mix_audio(script, data, durs, build):
                     '[v][1:a]amix=inputs=2:weights=1 0.9:normalize=0,aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
                     '-map', '[a]', '-ar', '48000', f'{build}/mix.wav'], check=True)
 
+# ---------------- pacing checks (27 Dec 2026: TikTok average watch is ~5 s, so the hook must hand over by ~3 s) ----------------
+HOOK_MAX_S = 3.0      # the first scene must end by here, so the first 'what happened' card lands while people are still watching
+MAX_CARDS = 3         # one moving target at a time: at most 3 cards per scene
+QUESTION_HOLD = 1.5   # extra seconds the cta question stays on screen after the voice ends
+
+def check_pacing(script, data):
+    h = data['scenes'][0]
+    if h['_len'] > HOOK_MAX_S:
+        print(f'WARNING: hook scene is {h["_len"]:.1f}s, over {HOOK_MAX_S:.0f}s: cut its "say" to about 6 words (brand + what happened)')
+    for i, s in enumerate(data['scenes']):
+        if len(s.get('cards', [])) > MAX_CARDS:
+            print(f'WARNING: scene {i+1} has {len(s["cards"])} cards, over {MAX_CARDS}: split it or merge cards')
+    end = data['scenes'][-1]
+    if end['type'] == 'cta' and not end.get('question'):
+        print('WARNING: cta has no "question": put the reply question on the end card')
+
 # ---------------- main ----------------
 def main():
     ap = argparse.ArgumentParser()
@@ -360,6 +377,7 @@ def main():
     os.makedirs(a.out_dir, exist_ok=True); build = os.path.join(a.out_dir, 'build'); os.makedirs(build, exist_ok=True)
     durs, speed = tts(script, build)
     data = prepare(script, durs, a.preview, a.debug_safezones)
+    check_pacing(script, data)
     print(f'voiceover {data["total"]:.1f}s at speed {speed:.2f}')
     fps, scale = (15, 0.5) if a.preview else (30, 1.0)
     nf = int(math.ceil(data['total'] * fps)); W = max(1, a.workers)

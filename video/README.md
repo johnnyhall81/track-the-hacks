@@ -25,13 +25,22 @@ Every scene has `say` (the narration, which is also the burnt-in captions) and a
 | `quote` | `chip`, `text`, `attribution`, `note?`. Use quote text only when it is verbatim from the source; otherwise set `note: "(paraphrased)"` |
 | `message` | a mock scam message: `chip`, `sender` (always made up), `channel?`, `text` (any link ends in `.example`), `highlights` (substrings to circle), `flags` = 2–3 × `{icon, text, cue?}`. Always stamped EXAMPLE |
 | `map` | the UK dot map: `chip`, `count`, `label`, `names?`, `world?` = list of `{cc, n}` (e.g. `{"cc":"US","n":2}`) |
-| `cta` | the end card with the padlock ident: `button?`, `button_cue?`, `tagline?`, `url?`, `note?` |
+| `cta` | the end card with the padlock ident: `question` (the reply question, shown big in amber and held 1.5 s after the voice ends), `button?`, `button_cue?`, `tagline?`, `url?`, `note?` |
 
 - **`icon`** values: mail, phone, home, card, bank, lock, id, health, user, money, link, clock, shield, bell, alert, globe, server, check, x. If one is left out, it is guessed from the label (email → mail, address → home, card → card, …).
 - **`big`**: a single digit gives a blue step number (1, 2, 3). Longer text is shown large in the card's colour.
 - **`tag`**: a small outlined label on the right, e.g. "SAFE" on a green card.
 - **`cue`**: a word from `say`; the element animates in when that word is spoken.
 - Scripts written for the old renderer still work.
+
+## Pacing rules (every kind, from 27 Dec 2026)
+TikTok viewers stay about 5 seconds on average (20–26 Dec), and the old hooks held the first frame for up to 7 s, so most people left before seeing anything but the brand name. The renderer prints a WARNING when a script breaks these; fix it before posting, as with max_seconds.
+- **Hook ≤ 3 s.** The hook's `say` is about 6 words: the brand plus what happened ("HelloFresh hacked. It says AI was used."). The first "what happened / what was taken" card must land by about 3 s. Background goes in later scenes or the caption.
+- **Mute test.** The hook frame alone, with no voice and no caption, must say who and what: brand name as `number`, and the 3–5 word `sub` stating the event ("AI was used, it says", "Customer data taken").
+- **At most 3 cards per scene.** One moving target at a time: merge related data types ("Names and contact details") or split into two scenes.
+- **The reply question goes on the end card.** Every `cta` sets `question` (short, answerable in a word, e.g. "Do you get HelloFresh?") and speaks it too; it is held on screen so it can be read twice.
+- **Build back from the end.** Write the `cta` question and the "do this now" card first, then cut the opening down to what sets them up.
+- **Thumbnail test.** In the contact-sheet check, look at `cover.png` at about 120 px wide (a profile-grid tile): the brand name must still be readable.
 
 ## Formats
 
@@ -64,7 +73,7 @@ For people who got the email, or are worried they might. It answers four questio
 - **Title** e.g. "BREAKING: <Org> cyber attack, customer data accessed". **Hashtags:** #breakingnews #databreach #UKnews #cybersecurity plus #<brand>.
 
 ### Publishing (every kind)
-1. Render: `python3 video/make_video.py video/scripts/<file>.json <scratch>/out`, then check `contact.png`: nothing cut off or overlapping, names spelt right (max 2 re-renders, shortening text).
+1. Render: `python3 video/make_video.py video/scripts/<file>.json <scratch>/out`, fix any pacing WARNING (see "Pacing rules"), then check `contact.png`: nothing cut off or overlapping, names spelt right, and `cover.png` still readable at 120 px wide (max 2 re-renders, shortening text).
 2. Commit the script JSON to `main`.
 3. On the `videos` branch, add `<slug>.mp4` and `<slug>.txt` (the caption), delete files older than 7 days, and update its README. Never force-push. Public URL: `https://raw.githubusercontent.com/johnnyhall81/track-the-hacks/videos/<slug>.mp4` (check it returns HTTP 200).
 4. Buffer: `upload_asset` with that URL, then wait for `ready`. Then make one `create_post` per channel with `schedulingType` "automatic", `mode` "shareNow":
@@ -99,7 +108,7 @@ trackthehacks.com
 
 ## Hooks, captions and endings (every kind, from 20 Dec 2026)
 - **Caption, first sentence = the hook.** Open with the single most striking sourced fact of the video, in plain words, with the organisation named, e.g. "HMRC lost 8.5 million people's call-centre records in 2023, and it won't be telling them." Never open with the date or "Today in hacks"; put "Today in hacks, <date>" / "Week in hacks, <dates>" in the second sentence if at all. The first ~120 characters are all most viewers see, so they must make sense alone. No clickbait ("you won't believe", "shocking"), no fear-selling, no claims beyond the row.
-- **End on a question that invites replies,** both in the caption (its last sentence) and spoken in the `cta` scene before "Follow for daily updates": short, answerable and tied to the video, e.g. "Did you get a breach email this week? Which company?", "Do you use text codes or an app to log in?", "Shop at The Range? Did you get the email?". Never ask people to post personal details (card, account or order numbers), and never ask a question that implies an unconfirmed claim.
+- **End on a question that invites replies,** in the caption (its last sentence), spoken in the `cta` scene before "Follow for daily updates", and shown on the end card as the `cta` `question`: short, answerable and tied to the video, e.g. "Did you get a breach email this week? Which company?", "Do you use text codes or an app to log in?", "Shop at The Range? Did you get the email?". Never ask people to post personal details (card, account or order numbers), and never ask a question that implies an unconfirmed claim.
 - **Save-worthy beats:** where a video gives steps (explainer "Do this now", scam "Protect yourself", the daily tip), a caption line "Save this for when it happens to you." is fine once per caption.
 
 ## Editorial rules
