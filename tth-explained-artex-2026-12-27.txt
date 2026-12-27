@@ -1,0 +1,3 @@
+Orlando Health says it is defending its systems against Artex, an AI hacking tool that Microsoft says can get from first look to privileged access in a matter of minutes. Artex was built for security testing: AI agents plan and run the attack steps themselves. It has been confirmed in attacks on South Korean banks, US government servers, Ivanti and Orlando Health. It uses no new tricks, so the defences are the ones you know: a different password for every account, 2-step verification and prompt updates. Full explainer with sources: trackthehacks.com/explained/artex. Had you heard of Artex before?
+
+#cybersecurity #AI #Artex #hacking #UKnews

@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-explained-artex-2026-12-27.mp4 (+ .txt caption): explainer, what the Artex AI hacking tool is, 27 Dec 2026
 - tth-affected-vodafone-2026-12-27.mp4 (+ .txt caption): explainer, Vodafone UK customers' bank details, 27 Dec 2026
 - tth-affected-hellofresh-2026-12-27.mp4 (+ .txt caption): explainer, HelloFresh customer data (AI methods, it says), 27 Dec 2026
 - track-the-hacks-week-2026-12-27.mp4 (+ .txt caption): weekly, week 21–27 Dec 2026
