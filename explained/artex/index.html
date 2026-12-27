@@ -8,7 +8,7 @@
 <meta property="og:title" content="What is Artex? The AI hacking tool explained">
 <meta property="og:description" content="An AI tool built for security testing, now used to break into banks, hospitals and governments. What it is, where it's been confirmed, and what to do.">
 <meta property="og:url" content="https://trackthehacks.com/explained/artex/">
-<meta property="og:image" content="https://trackthehacks.com/og.png">
+<meta property="og:image" content="https://trackthehacks.com/explained/artex/artex-cover.png">
 <link rel="canonical" href="https://trackthehacks.com/explained/artex/">
 <link rel="stylesheet" href="../../what-to-do/guide.css">
 <style>
@@ -18,6 +18,7 @@
 .tl td:first-child{white-space:nowrap;color:var(--muted)}
 .sure{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:9px;background:var(--soft);white-space:nowrap}
 .sure.y{background:#e3f5e8;color:#1d6b35}
+figure{margin:22px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 blockquote{margin:18px 0;padding:0 0 0 16px;border-left:3px solid var(--line);color:var(--muted)}
 </style>
 <script data-goatcounter="https://trackthehacks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -51,6 +52,8 @@ blockquote{margin:18px 0;padding:0 0 0 16px;border-left:3px solid var(--line);co
   <blockquote>"You give it an objective, and it plans the steps, runs the tools and decides what to try next based on what it finds."</blockquote>
   <p>On 8 October, after reports of abuse, the developer took the project down and said it would become closed source. By then it had reportedly been copied more than 12,000 times, and those copies are still being passed around and improved. Microsoft says a Chinese security firm, ThreatBook, has since started selling a commercial version, "ARTEX Pro".</p>
 
+  <figure><img src="artex-how.png" alt="How Artex works: a person sets the goal, a planner agent breaks it into steps, worker agents run ordinary hacking tools (scanning, guessing and reusing passwords, exploiting known flaws, moving deeper inside), and a reporter writes up what it found. When a route fails, it goes back to the planner and tries the next one." width="1600" height="900"></figure>
+
   <h2>Why security agencies are worried</h2>
   <p><b>Speed.</b> Microsoft says Artex "can advance from reconnaissance to persistent, privileged access to a target organization in a matter of minutes." Breaking in used to take days of human work. Now a single operator can run many attacks side by side, and when one route fails the tool simply tries another.</p>
   <p><b>Scale.</b> Ireland's National Cyber Security Centre calls Artex "the most frequently reported framework to date". The FBI and the US cyber agency CISA have issued warnings naming it, as has Australia's critical-infrastructure information-sharing centre.</p>
@@ -58,6 +61,7 @@ blockquote{margin:18px 0;padding:0 0 0 16px;border-left:3px solid var(--line);co
 
   <h2>Where it has been confirmed</h2>
   <p class="small">Only incidents where the victim, a government agency or investigators named Artex. Newest first.</p>
+  <figure><img src="artex-timeline.png" alt="Timeline of attacks where Artex has been confirmed in 2026: 7 South Korean financial firms (September to October), a CIA and ODNI system (24 November), 81 US government servers (10 December), the US Justice Department (16 December), Ivanti (22 December) and Orlando Health (24 December)." width="1600" height="900" loading="lazy"></figure>
   <table class="tl">
     <thead><tr><th>Date</th><th>What happened</th><th>Who says Artex</th></tr></thead>
     <tbody>
