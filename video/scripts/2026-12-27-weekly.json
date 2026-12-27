@@ -1,0 +1,171 @@
+{
+  "slug": "track-the-hacks-week-2026-12-27",
+  "kind": "weekly",
+  "date_label": "Week 21–27 Dec 2026",
+  "max_seconds": 59,
+  "title": "Fidelity data breach, Camden & Kirklees council cyber attacks | Week in hacks 21–27 Dec",
+  "youtube_title": "Fidelity data breach: what UK investors need to know",
+  "caption": "Fidelity International says UK investors' names, email addresses, dates of birth and postcodes were taken through a platform it uses to email customers. Week in hacks, 21–27 Dec: 90 incidents logged, with Camden and Kirklees councils hit in the UK, KFC Japan saying 17.45 million app members' data was taken, and Orlando Health saying it is defending against Artex, an AI hacking tool. Full tracker at trackthehacks.com. Did you get a breach email this week? Which company?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#Fidelity",
+    "#AIhacking"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "FIDELITY",
+      "label": "UK investors' data taken",
+      "badge": "Threat level: Severe",
+      "badge_cue": "severe",
+      "say": "Fidelity says UK investors' personal data was taken. Threat level: severe."
+    },
+    {
+      "type": "cards",
+      "chip": "United Kingdom",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Fidelity International",
+          "sub": "Names, emails, birth dates, postcodes",
+          "icon": "bank",
+          "cue": "Fidelity"
+        },
+        {
+          "label": "Camden Council",
+          "sub": "Names, phone numbers, emails at risk",
+          "icon": "home",
+          "cue": "Camden"
+        },
+        {
+          "label": "Kirklees Council",
+          "sub": "IT systems taken offline",
+          "icon": "server",
+          "cue": "Kirklees"
+        }
+      ],
+      "source": "Fidelity International; Camden Council; Yorkshire Live",
+      "say": "Fidelity says names, emails, birth dates and postcodes were taken. Camden Council warned residents' details may have been accessed, and Kirklees took systems offline."
+    },
+    {
+      "type": "cards",
+      "chip": "United Kingdom",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Slater and Gordon",
+          "sub": "One of 7 English law firms hit",
+          "icon": "lock",
+          "cue": "law"
+        },
+        {
+          "label": "F1 Arcade",
+          "sub": "Guest booking data exposed",
+          "icon": "user",
+          "cue": "Arcade"
+        }
+      ],
+      "source": "Slater and Gordon; F1 Arcade",
+      "say": "Seven English law firms were hit, including Slater and Gordon, and F1 Arcade guest data was exposed."
+    },
+    {
+      "type": "cards",
+      "chip": "AI-powered attacks",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Orlando Health, US",
+          "sub": "Defending against the Artex AI tool",
+          "icon": "health",
+          "cue": "Orlando"
+        },
+        {
+          "label": "Ivanti",
+          "sub": "Hit by the ARTEX AI framework",
+          "icon": "server",
+          "cue": "Ivanti"
+        },
+        {
+          "label": "Korea Customs",
+          "sub": "Suspected AI hack, 860,000 people",
+          "icon": "id",
+          "cue": "Korea"
+        }
+      ],
+      "say": "Orlando Health is defending against Artex, an AI hacking tool. Ivanti was hit by ARTEX, and Korea Customs suspects AI in a breach of 860,000 travellers."
+    },
+    {
+      "type": "cards",
+      "chip": "Money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Coinbase",
+          "sub": "Bug let attackers take corporate cash",
+          "icon": "money",
+          "cue": "Coinbase"
+        },
+        {
+          "label": "Zurich Life, Japan",
+          "sub": "1.5 million records may have leaked",
+          "icon": "bank",
+          "cue": "Zurich"
+        }
+      ],
+      "say": "Coinbase says a bug let attackers take corporate cash, not customer funds. Zurich Life Japan says 1.5 million records may have leaked."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "KFC Japan",
+          "sub": "17.45 million app members",
+          "icon": "user",
+          "cue": "KFC"
+        },
+        {
+          "label": "NHG Health, Singapore",
+          "sub": "1.1 million people's data may be hit",
+          "icon": "health",
+          "cue": "Singapore"
+        }
+      ],
+      "say": "KFC Japan says 17.45 million app members' data was taken, and Singapore's NHG Health says 1.1 million people may be affected."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Hacking has been democratised.",
+      "attribution": "Adam Meyers, CrowdStrike",
+      "say": "CrowdStrike warns: hacking has been democratised."
+    },
+    {
+      "type": "cards",
+      "chip": "Your tip",
+      "color": "green",
+      "cards": [
+        {
+          "label": "Email quotes your details?",
+          "sub": "That doesn't make it genuine",
+          "big": "1",
+          "cue": "genuine"
+        },
+        {
+          "label": "Go to the app yourself",
+          "sub": "Don't click links in the email",
+          "big": "2",
+          "cue": "app"
+        }
+      ],
+      "say": "Tip: an email quoting your details isn't proof it's genuine. Open the app yourself."
+    },
+    {
+      "type": "cta",
+      "say": "Breach email this week? Follow for daily updates."
+    }
+  ]
+}
