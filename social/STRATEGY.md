@@ -9,6 +9,12 @@ Grow the TikTok, Instagram and YouTube audiences and get people to **trackthehac
 Ordinary UK people who just got a breach email, saw a headline or worry about scams; secondarily small-business owners and people who work in IT, finance or government. They want plain answers, quickly. They follow accounts that are reliably useful, not alarming.
 
 ## What the numbers show (update this section from the weekly report; newest first)
+**27 Dec 2026, weekly report** (Buffer, posts sent 20–26 Dec; full report at video/reports/2026-12-27.md):
+- **TikTok is now the biggest channel by views:** 5,534 of 8,272 (67%). Every post got 238–354 views in any format. Photo posts matched videos (carousels averaged 290, dailies 315). Average watch was 4.8 s, up from 1.6 s.
+- **Instagram views stayed flat while posts doubled:** 2,691 from 21 posts, against 2,845 from 10. The average per post fell from 285 to 128. Image posts averaged 23 views and videos 165.
+- **On Instagram, UK names beat foreign ones:** UK-led dailies averaged 305 views; non-UK leads (Orlando Health, Korea Customs) averaged 133 and Coinbase breaking got 40.
+- **YouTube is still near zero:** 47 views from 7 posts. The 19:30 search titles started 24 Dec (4, 13 and 0 views so far). Judge on 3 Jan.
+- Comments are near zero (7 all week on all channels).
 **22 Dec 2026, evening** (John's TikTok app screenshot, 18:31):
 - **TikTok shows photo posts to people; Buffer just doesn't report their views.** The card-details guide carousel (posted 07:44) had 269 views by 18:31, and the Cambridgeshire card (06:02) had 69. Buffer still shows 0 for both.
 - TikTok views are steady: videos 283–308 each (daily 22 Dec 308, HMRC explainer 306, HMRC breaking 298, weekly 287, APCOA 289, Eurostar 285).
@@ -24,8 +30,8 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 - Too early for follower counts (not available through Buffer; John can read them in the apps).
 
 ## Playbook (current best judgement — change it when the numbers say so)
-1. **Lead with the UK brand people recognise and what happened to them**, in the first second, on screen and spoken. With 2–6 s average watch on TikTok, a count ("36 hacks") is a weaker hook than a name ("Slater and Gordon hacked").
-2. **Video first.** Image cards are cheap but reach few people on Instagram; use them only where they add something (a TikTok photo-post test, a save-worthy checklist) rather than as a default for every UK breach.
+1. **Lead with the UK brand people recognise and what happened to them**, in the first second, on screen and spoken. With 2–6 s average watch on TikTok, a count ("36 hacks") is a weaker hook than a name ("Slater and Gordon hacked"). Prefer a UK name over a bigger foreign story when the data has one: UK-led dailies got about 2.3× the Instagram views of foreign-led ones (week of 20–26 Dec).
+2. **Video first on Instagram; images only on TikTok.** On Instagram, image posts (cards, carousels, stories) reach about 20 people against ~165 for videos, so post only videos there. On TikTok, photo posts reach as many people as videos (~250–290), so cards and carousels are fine there.
 3. **Big, recognisable, consumer-facing UK breach today → explainer video the same day**, ideally within hours of the company's email going out, while people are searching for it. Don't wait for the evening slot if the story is big.
 4. **Quiet news day → useful evergreen content** (a scam warning, a "what to do" guide as a video or carousel) rather than nothing or a weak story.
 5. **Don't post just to fill a slot.** One strong post beats three weak ones; a weak post trains the algorithm that our account is skippable.
@@ -37,15 +43,22 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 ## Hard guardrails (not strategy — always apply)
 - Editorial rules: facts only from `data/` and the guides' official sources; organisation named with what it said; "may" stays "may"; AI only per `ai_link`; never leak-site or social-media claims; numbers as digits.
 - **YouTube: one post a day through Buffer**, given to the day's most searchable video (John, 23 Dec 2026): the morning daily is scheduled there for 19:30 as the default, and a midday or evening explainer, breaking or guide video on something people will search for replaces it (see video/README.md "Publishing"). YouTube titles: one topic, search-style, at most 60 characters.
-- **Daily caps per London day** (the morning video counts): **TikTok at most 4** (raised by John on 22 Dec 2026), **Instagram at most 3**. Posts on the same channel **at least 3 hours apart**. Over-posting can get a new account throttled.
+- **Daily caps per London day** (the morning video counts): **TikTok at most 4** (raised by John on 22 Dec 2026), **Instagram at most 3** (strategy, from 27 Dec: aim for 2 videos and no image posts; more posts diluted views per post). Posts on the same channel **at least 3 hours apart**. Over-posting can get a new account throttled.
 - The **morning daily (weekly on Sundays) video always goes out**: it's the baseline people come back for.
 - Never ask viewers for personal details; never claim a scam is happening unless a row says so.
 
 ## Current experiments (each run that posts should try to serve one; record results in the Log)
-1. **Name-first hooks** on the daily: open with the lead UK organisation and what happened, not a count. Compare TikTok average watch and Instagram views with count-led dailies (≤ 21 Dec).
-2. **TikTok photo carousels:** answered 22 Dec: yes, TikTok shows them to people (269 views for the card-details guide in 11 hours). Buffer reports 0 for TikTok photo posts, so check them in the TikTok app. Keep them as an option on TikTok; compare guide carousels with guide videos (experiment 4).
-3. **Same-day explainers:** when a big UK consumer breach lands before midday, post the explainer at midday rather than evening; compare with evening explainers.
-4. **Guides as video:** turn a "what to do" checklist into a 30–40 s video (cards scenes with steps) and compare with the image carousel.
+Results of last week's experiments (27 Dec report):
+- Name-first hooks: **keep.** TikTok average watch on name-first dailies (23–26 Dec) was 5.8 s, against 4.8 s for the count-led ones on 20–22 Dec. Instagram results depend on the name (UK names do well), so it is now playbook 1.
+- TikTok photo carousels: **keep on TikTok and drop on Instagram.** They got 290 views on TikTok and 33 on Instagram.
+- Same-day explainers: **drop as a rule.** Midday/afternoon explainers did no better (Camden: Instagram 27, TikTok 259; Fidelity v2: Instagram 47) than evening ones (HMRC 412, Eurostar 101). The size of the story matters more than the timing.
+- Guides as video: **keep.** Guide videos averaged 89 on Instagram against 33 for carousels, and about the same on TikTok (277 vs 290).
+
+Running this week (27 Dec – 2 Jan):
+1. **Instagram: video only, at most 2 a day.** Compare the average views per post with last week's 128.
+2. **One-word reply questions:** end with a question people can answer in a word ("Are you a Fidelity customer?") rather than an open one. Compare the comment count with last week's 7.
+3. **YouTube 19:30, single topic, search title:** keep until the 3 Jan report, then judge with 10 posts.
+4. **UK name first even on quiet UK days:** when a UK row exists from the last 48 h, lead with it over a bigger foreign story. Compare Instagram views on the daily.
 
 ## Log (one line per run that decides; newest at the bottom; trim entries older than 30 days)
 - 2026-12-22 manual: card-details "save this" guide carousel posted to Instagram and TikTok on John's request (experiment 2).
@@ -68,3 +81,4 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 - 2026-12-26 morning: daily led name-first with Korea Customs (suspected AI hack, 860,000 travellers; strongest new story) with Kirklees Council (new UK row: IT systems offline after a suspected cyber attack, details thin) as the UK card; also Mynaportal 300,000 update, Coinbase deposit bug, Bank of India, Iberia; CrowdStrike 'hacking has been democratised' quote (experiment 1). TikTok and Instagram posted 06:38; YouTube scheduled 19:30 with search title "Korea Customs hack: 860,000 travellers' data exposed". Counts today: TikTok 1, Instagram 1. Research note: most tracker pages refused by the fetch tool again (fmcybersecurity read as a 25 Dec stored copy); rows verified from fetched articles. Candidate later if Kirklees gives detail: UK explainer.
 - 2026-12-26 midday: Camden Council explainer video ("were you affected?": names, phone numbers, emails may have been accessed in residents' online accounts, warning issued Christmas Day; financial info not believed accessed) to TikTok and Instagram at 12:01 — only new UK row this run and a named London council whose residents are being warned now; experiment 3 (same-day explainer at midday). Not to YouTube (this run never posts there). Other new rows: Nexi (Italy, card data from ~42,000 transactions), CSB Bank (India, unauthorised transactions), Bank Kalsel (Indonesia); Coinbase row updated with Lookonchain's ~$85.6m estimate (still unconfirmed by Coinbase). Counts today: TikTok 2, Instagram 2. Early numbers: Coinbase breaking (25 Dec) TikTok 225 views / 2.4 s avg watch, Instagram 26 — a non-UK brand travels worse than UK names.
 - 2026-12-26 evening: nothing posted — no new UK row this run and Camden (midday explainer) is still the UK story; the 13 new rows are all abroad (Fujicco 2.4m and Zurich Life 1.5m records in Japan, USAEL travel bookings with passport numbers, Japan Post Bank remittances, Serrala/Dutch insurers ~350,000, Snappi bank, SUEZ water portals, Rajasthan 100+ government sites, PointClickCare, ZeroTier, Mouvement Réformateur, A2A), and the numbers say non-UK brands travel badly (Coinbase breaking: Instagram 26 views) — leave them to the 27 Dec daily rather than a weak filler (playbook 5). Counts today: TikTok 2, Instagram 2. Research note: tracker front pages refused by the fetch tool again; rows verified from cyberoutages.com incident pages and the official/news sources they cite.
+- 2026-12-27 morning (weekly): weekly video led name-first with Fidelity (UK investors' names, emails, birth dates, postcodes taken), plus Camden and Kirklees, Slater and Gordon/7 law firms, F1 Arcade, Orlando Health/Ivanti (AI-confirmed), Korea Customs, Coinbase, Zurich Life, KFC Japan, NHG Health and the CrowdStrike quote. TikTok and Instagram posted 06:42; YouTube scheduled 19:30 with the search title "Fidelity data breach: what UK investors need to know". Today's headline-only new rows (Rogers, China payment firms, DIAS, Pepkor) were kept out of the video because page fetching was refused this run. Counts today: TikTok 1, Instagram 1. Weekly report written (video/reports/2026-12-27.md) and experiments reset.
