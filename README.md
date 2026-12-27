@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-affected-hellofresh-2026-12-27.mp4 (+ .txt caption): explainer, HelloFresh customer data (AI methods, it says), 27 Dec 2026
 - track-the-hacks-week-2026-12-27.mp4 (+ .txt caption): weekly, week 21–27 Dec 2026
 - tth-affected-camden-2026-12-26.mp4 (+ .txt caption): explainer, Camden Council residents' online accounts, 26 Dec 2026
 - track-the-hacks-2026-12-26.mp4 (+ .txt caption): daily, 26 Dec 2026
