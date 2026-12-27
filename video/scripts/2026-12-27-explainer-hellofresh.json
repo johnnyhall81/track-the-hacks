@@ -1,0 +1,61 @@
+{
+  "slug": "tth-affected-hellofresh-2026-12-27",
+  "kind": "explainer",
+  "date_label": "Sun 27 Dec 2026",
+  "max_seconds": 50,
+  "title": "HelloFresh data breach: hackers used AI, it says. What to do now",
+  "caption": "HelloFresh says hackers used AI-powered methods to get at customer information across its brands, including names, addresses, phone numbers and order details. It says full payment details and passwords were not exposed, and it hasn't said how many customers are affected. Criminals often follow news like this with fake refund or 'problem with your order' messages, so check your account only through the official app or website. Save this for when it happens to you. Do you get HelloFresh?",
+  "hashtags": ["#databreach", "#HelloFresh", "#UKnews", "#scamalert", "#cybersecurity"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "HELLOFRESH",
+      "sub": "Hackers used AI, it says",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "HelloFresh says hackers used AI-powered methods to get at customer information across its brands. Were you affected?"
+    },
+    {
+      "type": "cards",
+      "chip": "Accessed, it says",
+      "color": "red",
+      "cards": [
+        {"label": "Names", "icon": "user", "cue": "names"},
+        {"label": "Emails and phone numbers", "icon": "mail", "cue": "emails"},
+        {"label": "Postal and billing addresses", "icon": "home", "cue": "addresses"},
+        {"label": "Order details", "icon": "clock", "cue": "order"},
+        {"label": "Payment details, passwords", "sub": "Not exposed, it says", "icon": "check", "color": "green", "tag": "SAFE", "cue": "passwords"}
+      ],
+      "source": "HelloFresh, via Global News",
+      "say": "It lists names, emails, phone numbers, addresses and order details. It says full payment details and passwords were not exposed."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {"big": "1", "label": "Use the official app or site", "sub": "Don't click links in messages", "cue": "official"},
+        {"big": "2", "label": "No need to cancel your card", "sub": "It says full card details are safe", "cue": "cancel"}
+      ],
+      "say": "Check your account only through the official app or website. You don't need to cancel your card, it says full payment details are safe."
+    },
+    {
+      "type": "cards",
+      "chip": "Scams to expect",
+      "chip_icon": "alert",
+      "color": "amber",
+      "cards": [
+        {"label": "Fake refund or free box", "sub": "Texts or emails with a link", "icon": "money", "cue": "refund"},
+        {"label": "'Problem with your order'", "sub": "Knowing your order proves nothing", "icon": "phone", "cue": "problem"}
+      ],
+      "say": "Criminals often follow news like this with fake refund offers, or messages about a problem with your order."
+    },
+    {
+      "type": "cta",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Do you get HelloFresh? Follow for breach alerts."
+    }
+  ]
+}
