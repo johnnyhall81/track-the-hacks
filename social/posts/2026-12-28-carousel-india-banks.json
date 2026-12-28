@@ -1,0 +1,13 @@
+{
+  "slug": "tth-carousel-india-banks-2026-12-28",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "CYBER ATTACKS", "text": "*10 Indian banks and lenders* have reported cyber incidents to the stock exchanges in two weeks.", "source": "CNBC TV18, 28 Dec", "motif": "lock"},
+    {"text": "At Bank of Maharashtra, police say about *₹92.5 crore* was siphoned off on 14–17 Dec after attackers got into its systems.", "source": "The Week", "motif": "racks"},
+    {"text": "Kotak Mahindra Bank shut its *app, net banking and UPI* for most of a day after suspicious activity in its cloud.", "source": "Business Today", "motif": "dots"},
+    {"text": "Bank of India *suspended fund transfers* on 24 Dec, saying a few customers' logins may have been compromised.", "source": "The Week", "motif": "lock-racks"},
+    {"text": "There is *no evidence yet* of one coordinated attack. Axis Bank and Saraswat Bank reported incidents on 27 Dec.", "source": "Business Today, 28 Dec", "motif": "blue"}
+  ],
+  "caption": "10 Indian banks and lenders have reported cyber incidents in two weeks, from Kotak Mahindra and Bank of India to Axis Bank and, today, CreditAccess Grameen. At Bank of Maharashtra, police say about ₹92.5 crore was siphoned off. Criminals often follow news like this with fake 'your bank was hacked' calls and texts, so contact your bank only through its app or the number on your card. Do you have family who bank in India?",
+  "hashtags": ["#cybersecurity", "#India", "#banking", "#cyberattack", "#databreach"]
+}
