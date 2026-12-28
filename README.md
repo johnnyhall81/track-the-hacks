@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-28.mp4 (+ .txt caption): daily, 28 Dec 2026
 - tth-explained-artex-2026-12-27.mp4 (+ .txt caption): explainer, what the Artex AI hacking tool is, 27 Dec 2026
 - tth-affected-vodafone-2026-12-27.mp4 (+ .txt caption): explainer, Vodafone UK customers' bank details, 27 Dec 2026
 - tth-affected-hellofresh-2026-12-27.mp4 (+ .txt caption): explainer, HelloFresh customer data (AI methods, it says), 27 Dec 2026
@@ -22,7 +23,3 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - tth-affected-eurostar-2026-12-21.mp4 (+ .txt caption): explainer, Eurostar supplier app, 21 Dec 2026
 - tth-card-eurostar-2026-12-21-1.png (+ .txt caption): breach card, Eurostar supplier app, 21 Dec 2026
 - track-the-hacks-2026-12-21.mp4 (+ .txt caption): daily, 21 Dec 2026
-- tth-affected-hmrc-2026-12-20.mp4 (+ .txt caption): explainer, HMRC call-centre records, 20 Dec 2026
-- tth-card-cambridgeshire-councils-2026-12-20-1.png (+ .txt caption): breach card, Cambridgeshire councils, 20 Dec 2026
-- tth-guide-breach-email-2026-12-20-1.png … -6.png (+ .txt caption): save-this guide carousel, breach email checklist, 20 Dec 2026
-- track-the-hacks-week-2026-12-20.mp4 (+ .txt caption): weekly, week 14–20 Dec 2026
