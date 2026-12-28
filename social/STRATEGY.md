@@ -38,10 +38,10 @@ Ordinary UK people who just got a breach email, saw a headline or worry about sc
 6. **Variety across the day:** don't put two posts on the same story in the same format on one channel.
 7. **End every post with a question people can answer** (from the README rules) — comments are the cheapest growth signal.
 
-10. **Stay in one lane: UK people asking "was I affected?"** (John, 28 Dec 2026). Feeds sort accounts into interest clusters, and an account that mixes in unrelated stories gets tested on the wrong audience. Post a non-UK story only when it touches UK users (e.g. Coinbase, HelloFresh: brands with many UK customers); leave the rest to the site and the daily round-up. The 28 Dec evening Indian-banks carousel was the kind of post this rules out. UK-led posts already got about 2.3× the Instagram views of foreign-led ones.
-
 8. **The first 3 seconds decide it.** Average watch on TikTok is ~5 s, so the hook (brand + what happened, ~6 words) must hand over to the first fact card by 3 s, work on mute, and the reply question must sit on the end card (video/README.md "Pacing rules", 27 Dec 2026).
 9. **YouTube is a search engine, not a feed.** Single-topic videos with search-style titles (a UK brand's breach, a how-to) get found; daily round-ups don't. YouTube had 1–15 views per Short in its first week (16–23 Dec 2026) on round-ups only.
+
+10. **Stay in one lane: UK people asking "was I affected?"** (John, 28 Dec 2026). Feeds sort accounts into interest clusters, and an account that mixes in unrelated stories gets tested on the wrong audience. Post a non-UK story only when it touches UK users (e.g. Coinbase, HelloFresh: brands with many UK customers); leave the rest to the site and the daily round-up. The 28 Dec evening Indian-banks carousel was the kind of post this rules out. UK-led posts already got about 2.3× the Instagram views of foreign-led ones.
 
 ## Hard guardrails (not strategy — always apply)
 - Editorial rules: facts only from `data/` and the guides' official sources; organisation named with what it said; "may" stays "may"; AI only per `ai_link`; never leak-site or social-media claims; numbers as digits.
