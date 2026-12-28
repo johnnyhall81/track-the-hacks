@@ -3,6 +3,7 @@
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
 - track-the-hacks-2026-12-28.mp4 (+ .txt caption): daily, 28 Dec 2026
+- tth-carousel-india-banks-2026-12-28-1.png … -5.png (+ .txt caption): story carousel, 10 Indian banks and lenders report cyber incidents in two weeks, 28 Dec 2026
 - tth-guide-bank-details-ni-2026-12-28-1.png … -6.png (+ .txt caption): save-this guide carousel, bank details exposed, 28 Dec 2026
 - tth-explained-artex-2026-12-27.mp4 (+ .txt caption): explainer, what the Artex AI hacking tool is, 27 Dec 2026
 - tth-affected-vodafone-2026-12-27.mp4 (+ .txt caption): explainer, Vodafone UK customers' bank details, 27 Dec 2026
