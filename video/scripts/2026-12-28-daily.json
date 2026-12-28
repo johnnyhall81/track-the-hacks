@@ -1,0 +1,108 @@
+{
+  "slug": "track-the-hacks-2026-12-28",
+  "kind": "daily",
+  "date_label": "Mon 28 Dec 2026",
+  "max_seconds": 45,
+  "title": "Vodafone data breach: UK bank details accessed, Springer Nature cyber incident | 28 Dec",
+  "youtube_title": "Vodafone data breach: what UK customers need to know",
+  "caption": "Vodafone says an unauthorised third party accessed bank account numbers, sort codes and partial card details of fewer than 25,000 UK customers. Today in hacks, 28 Dec: Springer Nature's journal sites have been down since Christmas Eve, Blackboard confirms unauthorised access, and at least 13 crypto projects lost over $8 million over Christmas. Are you with Vodafone?",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#Vodafone",
+    "#cryptohack"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "VODAFONE",
+      "sub": "Bank details accessed",
+      "label": "Fewer than 25,000 UK customers",
+      "badge": "Threat level: Severe",
+      "say": "Vodafone customers' bank details accessed."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Vodafone",
+          "sub": "Under 25,000 UK customers",
+          "icon": "phone",
+          "cue": "under"
+        },
+        {
+          "label": "Bank details",
+          "sub": "Account numbers, sort codes, part card",
+          "icon": "bank",
+          "cue": "account"
+        },
+        {
+          "label": "Springer Nature",
+          "sub": "Systems down since 24 Dec",
+          "icon": "server",
+          "color": "amber",
+          "cue": "Springer"
+        }
+      ],
+      "source": "BleepingComputer; Springer Nature",
+      "say": "Vodafone says under 25,000 UK customers were hit: account numbers, sort codes and partial card details. Springer Nature's systems have been down since 24 Dec."
+    },
+    {
+      "type": "cards",
+      "chip": "Money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "13 crypto projects",
+          "sub": "Over $8 million taken, 24–26 Dec",
+          "icon": "money",
+          "cue": "crypto"
+        },
+        {
+          "label": "Maybank, Singapore",
+          "sub": "138 customers lost $174,640",
+          "icon": "bank",
+          "cue": "Maybank"
+        }
+      ],
+      "source": "Cointelegraph; Bloomberg",
+      "say": "Over Christmas, at least 13 crypto projects lost over $8 million. Maybank says 138 customers lost $174,640."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "Blackboard",
+          "sub": "Unauthorised access confirmed",
+          "icon": "server",
+          "cue": "Blackboard"
+        },
+        {
+          "label": "Rogers, Canada",
+          "sub": "Names and addresses exposed",
+          "icon": "home",
+          "cue": "Rogers"
+        }
+      ],
+      "source": "Escudo Digital; SecurityWeek",
+      "say": "Blackboard confirms unauthorised access to its learning platform. Rogers says Canadian customers' names and addresses were exposed."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "The cyber threats facing us are intensifying.",
+      "attribution": "Gwenda Fong, Singapore's Commissioner of Cybersecurity",
+      "say": "Singapore's cyber chief warns: the cyber threats facing us are intensifying."
+    },
+    {
+      "type": "cta",
+      "question": "Are you with Vodafone?",
+      "say": "Tip: never give your PIN to a caller claiming to be Vodafone. Are you with Vodafone? Follow for daily updates."
+    }
+  ]
+}
