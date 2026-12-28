@@ -1,0 +1,14 @@
+{
+  "slug": "tth-guide-bank-details-ni-2026-12-28",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "SAVE THIS", "text": "Told your *account number and sort code* were caught up in a data breach? Here's what to do, in 5 steps.", "source": "trackthehacks.com/what-to-do", "motif": "lock"},
+    {"text": "1. *Tell your bank*, using the number on your card or by calling *159*, and ask what it recommends.", "source": "trackthehacks.com/what-to-do", "motif": "dots"},
+    {"text": "2. *Watch your statements and Direct Debits* for anything you don't recognise.", "source": "trackthehacks.com/what-to-do", "motif": "lock-racks"},
+    {"text": "3. A Direct Debit you didn't set up? Under the *Direct Debit Guarantee* you're entitled to a *full and immediate refund*.", "source": "The Direct Debit Guarantee", "motif": "racks"},
+    {"text": "4. *Check your credit file for free* with Experian, Equifax and TransUnion. Look for searches or accounts you didn't apply for.", "source": "ICO", "motif": "binary"},
+    {"text": "5. NI number, birth date and address taken too? Consider *Cifas Protective Registration*. Money taken without your OK? Your bank should *refund it* by the next business day.", "source": "Cifas / FCA", "motif": "blue"}
+  ],
+  "caption": "Vodafone's notice to fewer than 25,000 UK customers lists bank account numbers and sort codes among the details an unauthorised third party accessed. Here are 5 steps for when it's your bank details, from FCA, ICO, Cifas and Direct Debit Guarantee guidance. Save this for when it happens to you. Do you check your Direct Debits?",
+  "hashtags": ["#databreach", "#UKnews", "#cybersecurity", "#Vodafone", "#fraud"]
+}
