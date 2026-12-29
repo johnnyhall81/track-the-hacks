@@ -1,0 +1,115 @@
+{
+  "slug": "track-the-hacks-2026-12-29",
+  "kind": "daily",
+  "date_label": "Tue 29 Dec 2026",
+  "max_seconds": 45,
+  "title": "Blackboard cyber attack hits 12 UK universities, Wyoming cyber emergency | 29 Dec",
+  "youtube_title": "Blackboard cyber attack: which UK universities were hit",
+  "caption": "Blackboard, the learning platform behind about 1,000 universities, was hacked through a single sign-on flaw, and a UK register lists 12 UK universities as affected, including Cardiff, Edinburgh, Leeds and York. Today in hacks, 29 Dec: Wyoming declares a cyber state of emergency, a Japanese breach reaches 10.6 million people, and PaperCut tells users to unplug exposed print servers. Save this for when it happens to you. Send this to a student who uses Blackboard.",
+  "hashtags": [
+    "#cybersecurity",
+    "#databreach",
+    "#UKnews",
+    "#Blackboard",
+    "#students"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "BLACKBOARD",
+      "sub": "Uni platform hacked",
+      "label": "12 UK universities affected",
+      "badge": "Threat level: Severe",
+      "say": "Blackboard hacked. UK unis hit."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {
+          "label": "Single sign-on flaw",
+          "sub": "Some customers' systems reached",
+          "icon": "lock",
+          "cue": "sign"
+        },
+        {
+          "label": "12 UK universities",
+          "sub": "Cardiff, Edinburgh, Leeds, York",
+          "icon": "globe",
+          "cue": "Cardiff"
+        },
+        {
+          "label": "Data taken",
+          "sub": "Not yet stated",
+          "icon": "alert",
+          "color": "amber",
+          "cue": "data"
+        }
+      ],
+      "source": "SecurityWeek; FM Cybersecurity",
+      "say": "Attackers got in through a single sign-on flaw. Cardiff, Edinburgh, Leeds and York are on the list. Blackboard hasn't said what data was taken."
+    },
+    {
+      "type": "cards",
+      "chip": "Money",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "SMBC, MUFG, Mizuho",
+          "sub": "Old iPhones cut off after thefts",
+          "icon": "bank",
+          "cue": "banks"
+        },
+        {
+          "label": "PaperCut print servers",
+          "sub": "Zero-days: unplug until patched",
+          "icon": "server",
+          "cue": "PaperCut"
+        }
+      ],
+      "source": "Japan Cyber Watch; SecurityWeek",
+      "say": "Japan's big banks block old iPhones after accounts were drained. PaperCut tells users to unplug exposed print servers."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {
+          "label": "Wyoming, US",
+          "sub": "Cyber state of emergency",
+          "icon": "alert",
+          "cue": "Wyoming"
+        },
+        {
+          "label": "Prestige, Japan",
+          "big": "10.6M",
+          "sub": "Names, contacts, some bank details",
+          "icon": "user",
+          "cue": "Prestige"
+        },
+        {
+          "label": "Bastion Hotels",
+          "sub": "Guests' passport numbers taken",
+          "icon": "id",
+          "cue": "Bastion"
+        }
+      ],
+      "source": "Wyoming Public Media; Japan Cyber Watch; NL Times",
+      "say": "Wyoming declares a cyber emergency. Prestige in Japan: 10.6 million people. Bastion Hotels lost guests' passport numbers."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Imminently threaten Wyoming through unauthorized intrusions.",
+      "attribution": "Wyoming Governor Mark Gordon's emergency order",
+      "say": "Wyoming's governor says the attacks imminently threaten the state."
+    },
+    {
+      "type": "cta",
+      "question": "Send this to a student who uses Blackboard",
+      "say": "Tip: if you get a Blackboard login email, go to your uni's site yourself. Send this to a student who uses Blackboard. Follow for daily updates."
+    }
+  ]
+}
