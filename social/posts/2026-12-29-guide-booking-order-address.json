@@ -1,0 +1,14 @@
+{
+  "slug": "tth-guide-booking-order-address-2026-12-29",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "SAVE THIS", "text": "Got a message that knows your *real booking or order*? Here's how to spot the follow-up scam, in 5 steps.", "source": "trackthehacks.com/what-to-do", "motif": "lock"},
+    {"text": "1. Treat any *unexpected message* about your booking or order as *suspicious*, even if every detail is right.", "source": "Take Five to Stop Fraud", "motif": "dots"},
+    {"text": "2. *Never pay or enter card details* through a link in a WhatsApp, text or email. Open the company's *app or website yourself*.", "source": "GOV.UK", "motif": "lock-racks"},
+    {"text": "3. Someone calls? *Hang up* and call back on a number you've found yourself. For your bank, call *159*.", "source": "Take Five to Stop Fraud", "motif": "racks"},
+    {"text": "4. Told to move your money to a 'safe account'? A bank will *never ask you to move money*. Hang up.", "source": "Financial Ombudsman", "motif": "binary"},
+    {"text": "5. Forward scam texts to *7726* and emails to *report@phishing.gov.uk*. Already paid? *Call your bank straight away.*", "source": "GOV.UK / FCA", "motif": "blue"}
+  ],
+  "caption": "Travelodge, Premier Inn, Eurostar, Ryanair, Lakeland and Vodafone are among 10 breaches this month where UK customers' booking or order details may have been exposed. Criminals often use details like these to make scam messages sound genuine. Here are 5 steps to spot the follow-up scam, from Take Five, GOV.UK and Financial Ombudsman guidance. Save this for when it happens to you. Has a message ever quoted your real booking?",
+  "hashtags": ["#scamalert", "#UKnews", "#cybersecurity", "#databreach", "#Travelodge"]
+}
