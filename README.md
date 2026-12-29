@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-29.mp4 (+ .txt caption): daily, 29 Dec 2026
 - track-the-hacks-2026-12-28.mp4 (+ .txt caption): daily, 28 Dec 2026
 - tth-carousel-india-banks-2026-12-28-1.png … -5.png (+ .txt caption): story carousel, 10 Indian banks and lenders report cyber incidents in two weeks, 28 Dec 2026
 - tth-guide-bank-details-ni-2026-12-28-1.png … -6.png (+ .txt caption): save-this guide carousel, bank details exposed, 28 Dec 2026
@@ -22,6 +23,4 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - tth-scam-2026-12-22.mp4 (+ .txt caption): scam of the week, booking messages quoting real trips, 22 Dec 2026
 - tth-guide-card-details-2026-12-22-1.png … -6.png (+ .txt caption): save-this guide carousel, card details exposed, 22 Dec 2026
 - track-the-hacks-2026-12-22.mp4 (+ .txt caption): daily, 22 Dec 2026
-- tth-affected-eurostar-2026-12-21.mp4 (+ .txt caption): explainer, Eurostar supplier app, 21 Dec 2026
-- tth-card-eurostar-2026-12-21-1.png (+ .txt caption): breach card, Eurostar supplier app, 21 Dec 2026
-- track-the-hacks-2026-12-21.mp4 (+ .txt caption): daily, 21 Dec 2026
+- tth-card-eurostar-2026-12-21-1.png: breach card, Eurostar supplier app, 21 Dec 2026
