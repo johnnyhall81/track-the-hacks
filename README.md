@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-card-moremins-2026-12-30-1.png (+ .txt caption): breach card, MoreMins customer database and virtual-number texts, 30 Dec 2026
 - track-the-hacks-2026-12-30.mp4 (+ .txt caption): daily, 30 Dec 2026
 - tth-guide-booking-order-address-2026-12-29-1.png … -6.png (+ .txt caption): save-this guide carousel, booking/order follow-up scams, 29 Dec 2026
 - track-the-hacks-2026-12-29.mp4 (+ .txt caption): daily, 29 Dec 2026

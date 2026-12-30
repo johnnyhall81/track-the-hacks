@@ -1,0 +1,3 @@
+MoreMins says an attacker copied its customer database, and texts sent to its virtual numbers could be readable, possibly including verification codes. It says names, contact details, hashed passwords, eSIM activation codes and partial card details for some customers were involved, but not full card numbers or security codes; it hasn't said how many people are affected. Criminals often use one-time codes and real account details to take over other accounts, so it's worth checking which logins send codes to a virtual number. Do you use a virtual number for codes?
+
+#databreach #MoreMins #UKnews #cybersecurity
