@@ -41,6 +41,9 @@ TikTok viewers stay about 5 seconds on average (20–26 Dec), and the old hooks 
 - **The reply question goes on the end card.** Every `cta` sets `question` (short, answerable in a word, e.g. "Do you get HelloFresh?") and speaks it too; it is held on screen so it can be read twice.
 - **Build back from the end.** Write the `cta` question and the "do this now" card first, then cut the opening down to what sets them up.
 - **Thumbnail test.** In the contact-sheet check, look at `cover.png` at about 120 px wide (a profile-grid tile): the brand name must still be readable.
+- **Plain words** (from 30 Dec 2026). Write cards, `say` and captions in everyday words a 10-year-old would follow: "someone broke in" not "unauthorised third party", "a hole in the login system" not "single sign-on flaw", "a filing to US regulators" not "SEC 8-K", "an unfixed flaw" not "zero-day". Keep the organisation's hedges ("may have", "says"); explain "ransomware" in a few words the first time.
+- **Talk to one viewer** (from 30 Dec 2026). Address the person watching ("Booked with On the Beach? Here's what they've said") instead of a bulletin voice; never imply they were affected beyond what the row says.
+- **Payoff early** (from 30 Dec 2026). The hook or first card promises or gives the "what to do"; in a `daily`, put a one-line tip card straight after the UK story (the `cta` keeps the reply question and may repeat the tip briefly).
 
 ## Formats
 
