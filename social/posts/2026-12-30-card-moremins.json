@@ -1,0 +1,29 @@
+{
+  "slug": "tth-card-moremins-2026-12-30",
+  "kind": "card",
+  "date_label": "30 DEC 2026",
+  "card": {
+    "chip": "UK DATA BREACH",
+    "name": "MOREMINS",
+    "sub": "Virtual numbers and eSIMs",
+    "lead": "Texts to its virtual numbers *could be readable.*",
+    "cards": [
+      "Names",
+      "Contact details",
+      "Hashed passwords",
+      "Partial card details",
+      "Orders and invoices",
+      "eSIM activation codes"
+    ],
+    "safe": "Full card numbers & CVVs",
+    "source": "MoreMins notice, via UKNIP",
+    "note": "Number affected not given"
+  },
+  "caption": "MoreMins says an attacker copied its customer database, and texts sent to its virtual numbers could be readable, possibly including verification codes. It says names, contact details, hashed passwords, eSIM activation codes and partial card details for some customers were involved, but not full card numbers or security codes; it hasn't said how many people are affected. Criminals often use one-time codes and real account details to take over other accounts, so it's worth checking which logins send codes to a virtual number. Do you use a virtual number for codes?",
+  "hashtags": [
+    "#databreach",
+    "#MoreMins",
+    "#UKnews",
+    "#cybersecurity"
+  ]
+}
