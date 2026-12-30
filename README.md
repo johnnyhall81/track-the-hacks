@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2026-12-30.mp4 (+ .txt caption): daily, 30 Dec 2026
 - tth-guide-booking-order-address-2026-12-29-1.png … -6.png (+ .txt caption): save-this guide carousel, booking/order follow-up scams, 29 Dec 2026
 - track-the-hacks-2026-12-29.mp4 (+ .txt caption): daily, 29 Dec 2026
 - track-the-hacks-2026-12-28.mp4 (+ .txt caption): daily, 28 Dec 2026
@@ -21,6 +22,3 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - tth-guide-cash-countries-2026-12-24-1.png … -4.png and tth-story-cash-countries-2026-12-24.png (+ .txt): carousel and story, cash advice from 16 countries, 24 Dec 2026
 - tth-guide-be-ready-world-2026-12-23.mp4 (+ .txt caption): guide video, what 16 countries advise for an outage, 23 Dec 2026
 - track-the-hacks-2026-12-23.mp4 (+ .txt caption): daily, 23 Dec 2026
-- tth-scam-2026-12-22.mp4 (+ .txt caption): scam of the week, booking messages quoting real trips, 22 Dec 2026
-- tth-guide-card-details-2026-12-22-1.png … -6.png (+ .txt caption): save-this guide carousel, card details exposed, 22 Dec 2026
-- track-the-hacks-2026-12-22.mp4 (+ .txt caption): daily, 22 Dec 2026
