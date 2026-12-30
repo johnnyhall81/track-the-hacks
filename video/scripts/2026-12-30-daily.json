@@ -1,0 +1,67 @@
+{
+  "slug": "track-the-hacks-2026-12-30",
+  "kind": "daily",
+  "date_label": "Wed 30 Dec 2026",
+  "max_seconds": 45,
+  "title": "On the Beach data breach on Christmas Day, Google Gemini code copied | 30 Dec",
+  "youtube_title": "On the Beach data breach: what we know",
+  "caption": "On the Beach says an unauthorised third party accessed some customer data on Christmas Day, but no card or bank details. Today in hacks, 30 Dec: Google says Gemini 4 code was copied from a test system, Dunnes Stores says card details were likely copied at checkout, and Shogakukan says up to 2.28 million people may be affected. Booked with On the Beach?",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#OnTheBeach", "#travel"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "ON THE BEACH",
+      "sub": "Customer data accessed",
+      "label": "Breached on Christmas Day",
+      "badge": "Threat level: Severe",
+      "say": "On the Beach breached on Christmas Day."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {"label": "Customer data accessed", "sub": "25 Dec, access now blocked", "icon": "user", "cue": "outsider"},
+        {"label": "No card or bank details", "sub": "On the Beach says", "icon": "card", "color": "green", "tag": "SAFE", "cue": "card"},
+        {"label": "Which data? Not stated", "sub": "Customers and the ICO told", "icon": "alert", "color": "amber", "cue": "which"}
+      ],
+      "source": "Tourism Today; Travel Weekly",
+      "say": "It says an outsider got some customer data. No card or bank details. It hasn't said which data, or how many."
+    },
+    {
+      "type": "cards",
+      "chip": "Money & AI",
+      "color": "amber",
+      "cards": [
+        {"label": "Google: Gemini 4 code", "sub": "Copied from a test system", "icon": "server", "cue": "Google"},
+        {"label": "Dunnes Stores, Ireland", "sub": "Card details likely copied", "icon": "card", "cue": "Dunnes"},
+        {"label": "Vagaro, US", "sub": "Attacker used AI tools, it says", "icon": "alert", "cue": "Vagaro"}
+      ],
+      "source": "SEC 8-K; Irish Times; Claim Depot",
+      "say": "Google says Gemini 4 code was copied from a test system. Dunnes Stores: card details likely copied. Vagaro says its attacker used AI."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {"label": "Shogakukan, Japan", "big": "2.28M", "sub": "Names, emails, orders", "icon": "user", "cue": "Shogakukan"},
+        {"label": "Indonesia ID services", "sub": "Ransomware halted ID cards", "icon": "id", "cue": "Ransomware"}
+      ],
+      "source": "SmartScope; BreachNews",
+      "say": "Shogakukan in Japan: up to 2.28 million people. Ransomware halted Indonesia's ID cards."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "A lone attacker equipped with a widely accessible but powerful AI tool",
+      "attribution": "Ong Ye Kung, Singapore Health Minister",
+      "say": "Singapore's health minister: a lone attacker with a powerful AI tool can break in."
+    },
+    {
+      "type": "cta",
+      "question": "Booked with On the Beach?",
+      "say": "Tip: a call or text as On the Beach asking for a code? Hang up. Booked with On the Beach? Follow for daily updates."
+    }
+  ]
+}
