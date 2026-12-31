@@ -1,0 +1,26 @@
+{
+  "slug": "tth-card-zen-internet-2026-12-31",
+  "kind": "card",
+  "date_label": "30 DEC 2026",
+  "card": {
+    "chip": "UK DATA BREACH",
+    "name": "ZEN INTERNET",
+    "sub": "UK broadband provider",
+    "lead": "Someone got into a system holding *direct debit details.*",
+    "cards": [
+      "Direct debit payee names",
+      "Last 4 digits of account number",
+      "Last 4 digits of sort code"
+    ],
+    "safe": "No passwords held in that system",
+    "source": "Zen customer notice, via thinkbroadband / ISPreview",
+    "note": "Number affected not given"
+  },
+  "caption": "Zen Internet is emailing some customers that someone got into a system holding their direct debit details: payee names and the last 4 digits of their account number and sort code. Zen says that system holds no passwords, it has told the ICO and Ofcom, and it hasn't said how many people are affected. Zen says it will never ask for your password, so treat any unexpected call, text or email about your account or a \"refund\" with suspicion and contact Zen yourself. Send this to someone who's with Zen.",
+  "hashtags": [
+    "#databreach",
+    "#ZenInternet",
+    "#UKnews",
+    "#cybersecurity"
+  ]
+}
