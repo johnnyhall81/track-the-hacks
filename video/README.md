@@ -90,14 +90,14 @@ For people who got the email, or are worried they might. It answers four questio
 
 ## X posts (every run that publishes a video or image post, from 21 Dec 2026)
 The X account is [@TrackTheHacks](https://x.com/TrackTheHacks). It is **not in Buffer** (the free plan stops at three channels), so John posts there by hand. Never try to post to X. Instead, for each video or image post a run publishes:
-- Write one X post and send it with `SendUserMessage` **as its own message**: the first line is "X post, attach <file name>:", then the post text alone in a code block so it can be copied as is. The file to attach is the .mp4 or .png the run already sends with `SendUserFile`; send it if it hasn't been sent.
+- Write one X post and send it with `SendUserMessage` **as its own message**: the first line is "X post, attach <file name>:", the second line is "Download: <public URL>" (the raw.githubusercontent.com link to that file on the `videos` branch, checked to return HTTP 200; for an image post, one link per PNG in order), then the post text alone in a code block so it can be copied as is (John, 31 Dec 2026: the link sits beside the text so he can download and save the file in one go). The file to attach is the .mp4 or .png the run already sends with `SendUserFile`; send it if it hasn't been sent.
 - **At most 3 a day, one per story.** If a run makes both a video and a card on the same organisation, write one X post and attach the video.
 - **Length:** 280 characters at most, counting every link as 23. Check it with a script; don't estimate.
 - **Text:** the most striking sourced fact first, organisation named, never the date. For a breach: what was (or may have been) taken, then what the organisation says was not. For the daily or weekly video: the lead story, then up to two others in a few words. End with trackthehacks.com on its own line. No thread, no @mentions, at most one hashtag.
 - Same editorial rules as the captions: facts only from `data/`, "may" stays "may", AI only per `ai_link`, no leak-site or social-media claims, numbers as digits.
 - If the run sends a PushNotification for that video or post, end it with "X post ready to paste in the session."
 
-Example:
+Example (the message starts "X post, attach tth-affected-eurostar-2026-12-22.mp4:" then "Download: https://raw.githubusercontent.com/johnnyhall81/track-the-hacks/videos/tth-affected-eurostar-2026-12-22.mp4", then):
 ```
 Eurostar says a supplier's app was breached on 17 Dec.
 
