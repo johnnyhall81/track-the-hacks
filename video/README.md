@@ -1,6 +1,6 @@
 # Track the Hacks — video generator (engine v2)
 
-Makes the vertical videos (1080×1920, 30 fps, H.264 + AAC, −14 LUFS) for YouTube Shorts, TikTok and Instagram Reels. The look, motion and sound follow **[STYLE.md](STYLE.md)**.
+Makes the vertical videos (1080×1920, 30 fps, H.264 + AAC, −14 LUFS) for TikTok, Instagram Reels and X. The look, motion and sound follow **[STYLE.md](STYLE.md)**. Data rules: **[../rules/DATA.md](../rules/DATA.md)**.
 
 ```
 pip install kokoro-onnx soundfile numpy pillow playwright   # Chromium for Playwright is preinstalled in the cloud workspace
@@ -38,8 +38,8 @@ TikTok viewers stay about 5 seconds on average (20–26 Dec), and the old hooks 
 - **Hook ≤ 3 s.** The hook's `say` is about 6 words: the brand plus what happened ("HelloFresh hacked. It says AI was used."). The first "what happened / what was taken" card must land by about 3 s. Background goes in later scenes or the caption.
 - **Mute test.** The hook frame alone, with no voice and no caption, must say who and what: brand name as `number`, and the 3–5 word `sub` stating the event ("AI was used, it says", "Customer data taken").
 - **At most 3 cards per scene.** One moving target at a time: merge related data types ("Names and contact details") or split into two scenes.
-- **The reply question goes on the end card.** Every `cta` sets `question` (short, answerable in a word, e.g. "Do you get HelloFresh?") and speaks it too; it is held on screen so it can be read twice.
-- **Build back from the end.** Write the `cta` question and the "do this now" card first, then cut the opening down to what sets them up.
+- **The share prompt goes on the end card.** Every `cta` sets `question` to the ending line (from 31 Dec 2026 a share prompt, e.g. "Send this to someone who flies with TUI"; short enough to read twice) and speaks it too.
+- **Build back from the end.** Write the `cta` share prompt and the "do this now" card first, then cut the opening down to what sets them up.
 - **Thumbnail test.** In the contact-sheet check, look at `cover.png` at about 120 px wide (a profile-grid tile): the brand name must still be readable.
 - **Plain words** (from 30 Dec 2026). Write cards, `say` and captions in everyday words a 10-year-old would follow: "someone broke in" not "unauthorised third party", "a hole in the login system" not "single sign-on flaw", "a filing to US regulators" not "SEC 8-K", "an unfixed flaw" not "zero-day". Keep the organisation's hedges ("may have", "says"); explain "ransomware" in a few words the first time.
 - **Talk to one viewer** (from 30 Dec 2026). Address the person watching ("Booked with On the Beach? Here's what they've said") instead of a bulletin voice; never imply they were affected beyond what the row says.
@@ -79,7 +79,7 @@ For people who got the email, or are worried they might. It answers four questio
 1. Render: `python3 video/make_video.py video/scripts/<file>.json <scratch>/out`, fix any pacing WARNING (see "Pacing rules"), then check `contact.png`: nothing cut off or overlapping, names spelt right, and `cover.png` still readable at 120 px wide (max 2 re-renders, shortening text).
 2. Commit the script JSON to `main`.
 3. On the `videos` branch, add `<slug>.mp4` and `<slug>.txt` (the caption), delete files older than 7 days, and update its README. Never force-push. Public URL: `https://raw.githubusercontent.com/johnnyhall81/track-the-hacks/videos/<slug>.mp4` (check it returns HTTP 200).
-4. Buffer: `upload_asset` with that URL, then wait for `ready`. Then make one `create_post` per channel (TikTok, Instagram and X) with `schedulingType` "automatic", `mode` "shareNow":
+4. Buffer: `upload_asset` with that URL, then wait for `ready`. Then make one `create_post` per channel (TikTok, Instagram and X) with `schedulingType` "automatic", `mode` "shareNow" — except the **morning daily/weekly, which uses `mode` "customScheduled" with `dueAt` 07:45 London** while STRATEGY.md experiment C runs (1–7 Jan 2027; if the run finishes after 07:40, post now). Check the day's caps and gaps in STRATEGY.md first:
    **Cover frame:** the render writes `out/meta.json` with `cover_ms`, the last frames of the hook, where the hook is settled and no caption is on screen. On TikTok and Instagram pass it as the grid cover: `assets` = `[{video: {id, metadata: {thumbnailOffset: <cover_ms>}}}]` (YouTube picks its own). Without it the platforms pick a frame with half a caption on it.
    **No YouTube through Buffer** (John, 31 Dec 2026): the YouTube channel was removed from Buffer and X took its place. Never post or schedule to YouTube, even where a task prompt lists a YouTube channel id; that is expected, not a failure. (YouTube Shorts already posted stay up; John may upload by hand.)
    - X `6b368b2cff36e1dda25d358d` (@TrackTheHacks): text = the X post text (see "X posts" below), no hashtag block; `assets` = `[{video: {id}}]`; `metadata.twitter` {isAiGenerated true}.
@@ -90,7 +90,8 @@ For people who got the email, or are worried they might. It answers four questio
 
 ## X posts (every run that publishes a video or image post; through Buffer from 31 Dec 2026)
 The X account [@TrackTheHacks](https://x.com/TrackTheHacks) is in Buffer (channel `6b368b2cff36e1dda25d358d`; it replaced YouTube on 31 Dec 2026). For each video or image post a run publishes, also post it to X through Buffer: `create_post` with `schedulingType` "automatic", `mode` "shareNow", text = the X post text below, the same video asset (or up to the first 4 images of a carousel, in order, with alt text), `metadata.twitter` {isAiGenerated true}. Confirm it is `sent` with the others. If X refuses the post, send John the X post the old way instead: a `SendUserMessage` whose first line is "X post, attach <file name>:", second line "Download: <public URL>" (one link per file), then the text in a code block.
-- **X guardrails:** at most 6 posts a day (London) and at least 1 hour apart; one per story. If a run makes both a video and a card on the same organisation, post the video only.
+- **X guardrails:** at most 6 posts a day (London) and at least 1 hour apart; one per story, except a text-only breaking alert followed later by its video (STRATEGY.md playbook 4). If a run makes both a video and a card on the same organisation, post the video only.
+- **Text-only breaking alert:** `create_post` on X with just the X post text (no `assets`), for a big UK breach when the video will take a while.
 - **Length:** 280 characters at most, counting every link as 23. Check it with a script; don't estimate.
 - **Text:** the most striking sourced fact first, organisation named, never the date. For a breach: what was (or may have been) taken, then what the organisation says was not. For the daily or weekly video: the lead story, then up to two others in a few words. End with trackthehacks.com on its own line. No thread, no @mentions, at most one hashtag.
 - Same editorial rules as the captions: facts only from `data/`, "may" stays "may", AI only per `ai_link`, no leak-site or social-media claims, numbers as digits.
@@ -110,10 +111,10 @@ trackthehacks.com
 
 ## Hooks, captions and endings (every kind, from 20 Dec 2026)
 - **Caption, first sentence = the hook.** Open with the single most striking sourced fact of the video, in plain words, with the organisation named, e.g. "HMRC lost 8.5 million people's call-centre records in 2023, and it won't be telling them." Never open with the date or "Today in hacks"; put "Today in hacks, <date>" / "Week in hacks, <dates>" in the second sentence if at all. The first ~120 characters are all most viewers see, so they must make sense alone. No clickbait ("you won't believe", "shocking"), no fear-selling, no claims beyond the row.
-- **End on a question that invites replies,** in the caption (its last sentence), spoken in the `cta` scene before "Follow for daily updates", and shown on the end card as the `cta` `question`: short, answerable and tied to the video, e.g. "Did you get a breach email this week? Which company?", "Do you use text codes or an app to log in?", "Shop at The Range? Did you get the email?". Never ask people to post personal details (card, account or order numbers), and never ask a question that implies an unconfirmed claim.
+- **End on a share prompt** (from 31 Dec 2026; reply questions got 1 comment in ~35 posts): the caption's last sentence names who should see it ("Send this to someone who shops at Barbour", "Share this with anyone who banks with TSB"), the same line is spoken in the `cta` scene before "Follow for breach alerts" and shown on the end card as the `cta` `question`. Never imply the viewer or the person they share with was affected; never ask for personal details.
 - **Save-worthy beats:** where a video gives steps (explainer "Do this now", scam "Protect yourself", the daily tip), a caption line "Save this for when it happens to you." is fine once per caption.
 
 ## Editorial rules
-- Use only items in `data/` (sourced and confirmed). Never use unconfirmed leak-site or social-media claims.
+- Use only items in `data/` (sourced and confirmed), and name facts on screen only from rows backed by rank 1–2 sources (`../rules/DATA.md` "Source ranking"), or say "reported by <outlet>". Never use unconfirmed leak-site or social-media claims.
 - Lead with the UK. Name the companies and what the company said. Don't speculate about cause or AI involvement beyond the row's `ai_link`.
 - Write numbers as digits everywhere, including `say` ("97", "8.5 million", "500,000", "£102,900", "14–20 Dec"): the on-screen captions show `say` exactly as written. Never spell numbers out as words. The renderer converts digits to words for the voice only (`spoken()` in make_video.py), so the narration still reads them correctly.
