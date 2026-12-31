@@ -1,0 +1,129 @@
+{
+  "slug": "tth-affected-tui-2026-12-31",
+  "kind": "explainer",
+  "date_label": "Thu 31 Dec 2026",
+  "max_seconds": 50,
+  "title": "TUI data breach: passport and bank details may have been accessed",
+  "caption": "TUI is emailing passengers that someone broke into its flight booking system through an outside company, and passport numbers, dates of birth, partial card details and some bank details may have been accessed. TUI says it happened between 6 and 11 Dec, what was taken varies by booking, and it hasn't said how many people are affected. Check your bank and card statements, and contact TUI only through its own app or website. Criminals often follow news like this with calls or messages that quote your real booking. Save this for when it happens to you. Flown with TUI?",
+  "hashtags": [
+    "#databreach",
+    "#TUI",
+    "#UKnews",
+    "#scamalert",
+    "#cybersecurity"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "TUI",
+      "sub": "Passport details may be exposed",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "TUI passport details may be exposed."
+    },
+    {
+      "type": "cards",
+      "chip": "May have been accessed",
+      "color": "red",
+      "headline": {
+        "line1": "Supplier broken into",
+        "line2": "6–11 Dec, TUI says",
+        "line2_color": "red"
+      },
+      "cards": [
+        {
+          "label": "Passport numbers, birth dates",
+          "icon": "id",
+          "cue": "passport"
+        },
+        {
+          "label": "Partial card, some bank details",
+          "icon": "card",
+          "cue": "card"
+        },
+        {
+          "label": "Names, contacts, flights",
+          "icon": "mail",
+          "cue": "names"
+        }
+      ],
+      "source": "TUI email, via The Telegraph",
+      "say": "TUI says someone broke in through a company that handles its flight bookings. Passport numbers and birth dates, partial card and some bank details, and names, contacts and flights may have been accessed."
+    },
+    {
+      "type": "cards",
+      "chip": "Not said yet",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "How many people",
+          "sub": "TUI hasn't said",
+          "icon": "user",
+          "cue": "many"
+        },
+        {
+          "label": "Which supplier",
+          "sub": "Not named",
+          "icon": "server",
+          "cue": "supplier"
+        }
+      ],
+      "say": "It hasn't said how many people, or named the supplier. What was taken varies by booking."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Check bank and card statements",
+          "sub": "Tell your bank about odd payments",
+          "cue": "statements"
+        },
+        {
+          "big": "2",
+          "label": "Use TUI's own app or site",
+          "sub": "Don't click links in messages",
+          "cue": "app"
+        },
+        {
+          "big": "3",
+          "label": "Check your credit file free",
+          "sub": "Look for things you didn't apply for",
+          "cue": "credit"
+        }
+      ],
+      "say": "Check your bank and card statements. Contact TUI only through its own app or website. And check your credit file for free."
+    },
+    {
+      "type": "cards",
+      "chip": "Scams to expect",
+      "chip_icon": "alert",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Calls quoting your booking",
+          "sub": "Knowing your trip proves nothing",
+          "icon": "phone",
+          "cue": "calls"
+        },
+        {
+          "label": "Fake refund messages",
+          "sub": "Texts or emails with a link",
+          "icon": "money",
+          "cue": "refund"
+        }
+      ],
+      "say": "Criminals often follow news like this with calls quoting your real booking, or fake refund messages."
+    },
+    {
+      "type": "cta",
+      "question": "Flown with TUI?",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Flown with TUI? Follow for breach alerts."
+    }
+  ]
+}
