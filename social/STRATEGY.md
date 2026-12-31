@@ -3,7 +3,12 @@
 The scheduled runs read this file before deciding what to post, and update it with what they learn. What and when to post is a judgement made each run, aimed at the goal below. How to build each format is in `../video/README.md` and `README.md`; the data rules are in `../rules/DATA.md`. Tidied on 31 Dec 2026: older notes and log lines are in `LOG-ARCHIVE.md` (the runs don't need to read it).
 
 ## Goal
-Grow the TikTok, Instagram and X audiences and get people to **trackthehacks.com**, by being the fastest, clearest and most trustworthy place to find out "was I affected, and what do I do?" when a UK organisation is breached. Success is measured by site visits (GoatCounter, in the weekly report) as well as views.
+**Grow each channel in its own way** (John, 31 Dec 2026): more followers, views and shares on TikTok, Instagram and X, by being the fastest, clearest and most trustworthy place to find out "was I affected, and what do I do?" when a UK organisation is breached. Sending people to trackthehacks.com is a by-product, not the aim: posts should work fully on the platform (the answer is in the post, not behind a link). Site visits are tracked as context only.
+
+## Channel by channel (each judged on its own numbers)
+- **TikTok — reach and watch time.** The biggest channel. Wins: name-first 3-second hooks, quick explainers, photo carousels (as good as videos here), alarm-bells posts, steady daily presence. Measure: views per post, average watch, shares, follower growth (John reads followers in the app). Don't over-post (experiment A).
+- **Instagram — saves, shares and Reels reach.** Smaller, slower, holds viewers longer (7–12 s). Wins: one or two strong Reels a day on brands people use, "do this now" steps worth saving, share prompts. Measure: views and reach per Reel, saves, shares, avg watch.
+- **X — speed and conversation.** The first place a breach should appear. Wins: text-only alerts within minutes of a big UK breach, the facts in the post itself (what was taken, what wasn't, what to do), videos and the first 4 carousel slides, tech leaders' warnings. Measure: impressions, reposts, replies, follows. Links: fine at the end, never instead of the facts.
 
 ## Audience
 Ordinary UK people who just got a breach email, saw a headline or worry about scams; secondarily small-business owners and people in IT, finance or government. They want plain answers, quickly, and follow accounts that are reliably useful, not alarming.
@@ -57,3 +62,4 @@ Standing (not experiments): share-prompt endings, 3-second hooks, Instagram vide
 - 2026-12-29: daily (Blackboard, weak IG 36); booking-scam guide carousel (TikTok); evening nothing.
 - 2026-12-30: daily (On the Beach); midday nothing; MoreMins card (TikTok). Playbook "plain words / one viewer / payoff early" added.
 - 2026-12-31: daily (RS Group, weak IG 27); TUI explainer (TikTok, IG; X 17:07); Suleyman/Nadella "alarm bells" carousel (TikTok 16:50; X 18:05) — John: worked well. YouTube removed from Buffer, X connected. Strategy tidied: TikTok cap 4/3 h, 3 experiments, source ranking, rules moved to rules/DATA.md.
+- 2026-12-31 (John, live): goal changed: grow each channel in its own way (TikTok reach and watch time, Instagram saves/shares/Reels reach, X speed and conversation); site visits are context, not the aim.
