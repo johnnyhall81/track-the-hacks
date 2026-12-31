@@ -25,6 +25,12 @@ This writes `<slug>-1.png` … `<slug>-N.png`, `caption.txt` (caption + hashtags
 - **Slides:** 3–5 × `{chip?, text, source, motif}`. One sentence per slide (≤ ~22 words), each a fact from the CSVs with its source; colour 2–4 key words with `*…*`. Only the first slide has a `chip` (e.g. "AI-LINKED" only if the rows' `ai_link` is Confirmed, otherwise "UK BREACHES", "CYBER ATTACK" etc.). `motif` sets the drawn background: `lock`, `dots`, `lock-racks`, `racks`, `binary`, `blue` (use `blue` for a warning or advice slide).
 - **Caption:** 2–3 sentences summing up the story. **Hashtags:** 4–5, incl. #cybersecurity and #UKnews where relevant.
 
+## Alarm bells (`kind: "carousel"`, tech leaders' warnings)
+- **Good for:** a new, striking warning about AI or cyber attacks from a top tech leader (see STRATEGY.md playbook 14), with other recent warnings from `warnings.csv` for context.
+- **File:** `social/posts/YYYY-MM-DD-carousel-<topic>.json`, slug `tth-carousel-<topic>-YYYY-MM-DD`. Example: `posts/2026-12-31-carousel-ai-warnings.json`.
+- **Slides:** 5–8. Slide 1: `chip` "AI WARNINGS" (or "CYBER WARNING"), the leader's name and job title and what they said in one line. Then one warning per slide, a quote only where the `warnings.csv` row (or its source) has the exact words, otherwise "(paraphrased)" in `source`. Last slide `motif` "blue". The leader must be in `warnings.csv` before posting.
+- **Caption:** the most alarming sourced line first, then who else has warned, then "Every warning is logged with its source at trackthehacks.com.", then a one-word question ("Worried about AI?"). **Hashtags:** #AI #cybersecurity #UKnews plus 1–2 (e.g. the company, #AIsafety).
+
 ## Save-this guide (`kind: "carousel"`, a checklist)
 - **What:** a "save this for when it happens to you" checklist taken from one of the site's What-to-do guides (`what-to-do/<slug>/index.html`: breach-email, card-details, bank-details-ni, passwords, booking-order-address, bank-down, be-ready). Utility posts like this earn far more saves than news, and saves drive reach.
 - **Good for:** the guide that fits the week's biggest UK breaches (e.g. card-details after a card breach), on any day it's useful; avoid repeating a guide that went out in the last 7 days.
