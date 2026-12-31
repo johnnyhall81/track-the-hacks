@@ -3,6 +3,7 @@
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
 - tth-carousel-ai-warnings-2026-12-31-1.png … -8.png (+ .txt caption): story carousel, Suleyman's 2027 predictions and other AI warnings, 31 Dec 2026
+- tth-card-zen-internet-2026-12-31-1.png (+ .txt caption): breach card, Zen Internet direct debit details, 31 Dec 2026
 - tth-affected-tui-2026-12-31.mp4 (+ .txt caption): explainer, TUI passengers' passport and bank details, 31 Dec 2026
 - track-the-hacks-2026-12-31.mp4 (+ .txt caption): daily, 31 Dec 2026
 - tth-card-moremins-2026-12-30-1.png (+ .txt caption): breach card, MoreMins customer database and virtual-number texts, 30 Dec 2026
