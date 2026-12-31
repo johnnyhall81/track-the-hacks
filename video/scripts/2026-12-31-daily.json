@@ -1,0 +1,66 @@
+{
+  "slug": "track-the-hacks-2026-12-31",
+  "kind": "daily",
+  "date_label": "Thu 31 Dec 2026",
+  "max_seconds": 45,
+  "title": "RS Group cyber attack: up to £100M sales hit, TSB app down overnight | 31 Dec",
+  "youtube_title": "RS Group cyber attack: what we know",
+  "caption": "RS Group says a cyber attack took its web shops offline across Europe and Asia and could cut its sales by up to £100 million. Today in hacks, 31 Dec: TSB's app and online banking went down overnight (an 'operational issue', it says), Wyoming says an AI-assisted attack took personal data, and Singapore Pools says 494,000 customers' details were accessed. Keep a second way to pay for days like this. Send this to someone with TSB.",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#RSGroup", "#TSB"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "RS GROUP",
+      "sub": "Cyber attack: up to £100M hit",
+      "label": "Web shops taken offline",
+      "badge": "Threat level: Severe",
+      "say": "RS Group hit by a cyber attack."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {"label": "RS Group: shops back online", "sub": "Sales hit up to £100M, it says", "icon": "money", "cue": "shops"},
+        {"label": "TSB app and online banking", "sub": "Down overnight, 'operational issue'", "icon": "bank", "color": "amber", "cue": "TSB"},
+        {"label": "MoreMins", "sub": "Customer database copied, it says", "icon": "phone", "cue": "MoreMins"}
+      ],
+      "source": "PA; The Independent; MoreMins",
+      "say": "RS Group says its shops are back, but sales could fall by up to £100 million. TSB's app went down overnight. MoreMins says its customer database was copied."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "color": "green",
+      "cards": [
+        {"label": "Keep a second way to pay", "sub": "Another card, or some cash", "big": "1", "cue": "second"},
+        {"label": "Asked for a code? Hang up", "sub": "Banks never ask for it", "big": "2", "cue": "code"}
+      ],
+      "say": "If your bank app goes down, keep a second card or some cash. And never share a code someone asks you for."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {"label": "Wyoming, US", "sub": "AI-assisted attack, data taken", "icon": "alert", "cue": "Wyoming"},
+        {"label": "Singapore Pools", "big": "494,000", "sub": "ID numbers, addresses accessed", "icon": "id", "cue": "Pools"},
+        {"label": "Coinbase", "sub": "A bug cost it $87.5M", "icon": "money", "cue": "Coinbase"}
+      ],
+      "source": "AP; Straits Times; Coinbase",
+      "say": "Wyoming says an AI-assisted attack took personal data. Singapore Pools: 494,000 customers' details accessed. Coinbase: a bug cost it $87.5 million."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "Cyber risk has emerged as one of the most significant systemic risks to the financial system",
+      "attribution": "Reserve Bank of India",
+      "say": "India's central bank: cyber risk is now one of the biggest risks to the financial system."
+    },
+    {
+      "type": "cta",
+      "question": "Send this to someone with TSB",
+      "say": "Send this to someone with TSB. Follow for daily updates."
+    }
+  ]
+}
