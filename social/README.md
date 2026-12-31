@@ -1,6 +1,6 @@
 # Track the Hacks: image posts (Instagram and TikTok)
 
-Three image formats, posted through Buffer to Instagram and to TikTok (as a TikTok photo post). Whether and when to use one is a strategy call made each run with **[STRATEGY.md](STRATEGY.md)** (goal, numbers, playbook, experiments, guardrails); the "When" lines below say what each format is good for, not a schedule. Image posts went to Instagram only until 20 Dec 2026; TikTok was added because photo carousels there earn saves and shares without depending on watch time. They are 1080×1350 (4:5) PNGs, drawn in code in the video style (see `../video/STYLE.md`): dark background, Anton/Inter type, red for the breach and green for "not affected". They never use photos, logos or AI pictures.
+Three image formats, posted through Buffer to Instagram, to TikTok (as a TikTok photo post) and to X (first 4 images). Whether and when to use one is a strategy call made each run with **[STRATEGY.md](STRATEGY.md)** (goal, numbers, playbook, experiments, guardrails); the "When" lines below say what each format is good for, not a schedule. Image posts went to Instagram only until 20 Dec 2026; TikTok was added because photo carousels there earn saves and shares without depending on watch time. They are 1080×1350 (4:5) PNGs, drawn in code in the video style (see `../video/STYLE.md`): dark background, Anton/Inter type, red for the breach and green for "not affected". They never use photos, logos or AI pictures.
 
 ```
 python3 social/make_post.py social/posts/<file>.json <scratch>/post
@@ -46,4 +46,4 @@ Same as the videos: facts only from `data/` CSVs, the organisation named with wh
    - **Instagram** `6b227db4b77058c040e4c0ce`: `metadata.instagram` = `{type "post", shouldShareToFeed true, isAiGenerated true}`, text = caption + "\n\nFull tracker and sources: link in bio\n\n" + hashtags.
    - **TikTok** `6b2279c8b77058c040e4926e` (photo post): `metadata.tiktok` = `{title (≤ 90 chars, the hook in short), isAiGenerated true}`, text = caption + "\n\nFull tracker and sources: trackthehacks.com\n\n" + hashtags. If TikTok refuses the post (e.g. the image size or count), note the error and carry on; Instagram still counts.
 5. A couple of minutes later, confirm with `list_posts` that each is `sent`.
-6. **X (posted by hand by John):** write the ready-to-paste X post for this image post, following "X posts" in `../video/README.md`. For a carousel or guide, attach the first 4 images at most (X's limit) and say which.
+6. **X:** also post it to X through Buffer (channel `6b368b2cff36e1dda25d358d`), with the X post text and the first 4 images at most, following "X posts" in `../video/README.md`.
