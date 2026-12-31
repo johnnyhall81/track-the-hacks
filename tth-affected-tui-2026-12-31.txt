@@ -1,0 +1,3 @@
+TUI is emailing passengers that someone broke into its flight booking system through an outside company, and passport numbers, dates of birth, partial card details and some bank details may have been accessed. TUI says it happened between 6 and 11 Dec, what was taken varies by booking, and it hasn't said how many people are affected. Check your bank and card statements, and contact TUI only through its own app or website. Criminals often follow news like this with calls or messages that quote your real booking. Save this for when it happens to you. Flown with TUI?
+
+#databreach #TUI #UKnews #scamalert #cybersecurity
