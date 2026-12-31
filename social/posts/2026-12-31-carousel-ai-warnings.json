@@ -1,0 +1,16 @@
+{
+  "slug": "tth-carousel-ai-warnings-2026-12-31",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "AI WARNINGS", "text": "Microsoft's AI boss, Mustafa Suleyman, has made *15 predictions for 2027*. Here are the ones about danger.", "source": "Mustafa Suleyman, 29 Dec, via LADbible", "motif": "lock"},
+    {"text": "\"*Cyber incidents will explode* as the cost of attacks plummet,\" he says, and critical infrastructure \"just can't keep pace\".", "source": "LADbible", "motif": "racks"},
+    {"text": "He expects a *loss-of-control incident*: AI agents getting a foothold inside a data centre.", "source": "People Matters (paraphrased)", "motif": "binary"},
+    {"text": "AI agents that earn and spend their own money will be \"*much harder to switch off*\", he says.", "source": "LADbible", "motif": "dots"},
+    {"text": "He thinks world leaders will agree a deal that would \"*put a cap on intelligence*\".", "source": "LADbible", "motif": "lock-racks"},
+    {"text": "Microsoft's CEO Satya Nadella: \"AI models are *finding vulnerabilities everywhere*.\"", "source": "ABC7, 20 Dec", "motif": "racks"},
+    {"text": "PM Andy Burnham says a dangerous AI-related event could be *only months, possibly weeks, away*.", "source": "Insurance Journal, 15 Dec (paraphrased)", "motif": "dots"},
+    {"text": "Canada's PM Mark Carney: \"*All of us are under attack, constantly*.\"", "source": "Claims Journal, 14 Dec", "motif": "blue"}
+  ],
+  "caption": "Microsoft's AI boss Mustafa Suleyman says cyber incidents will explode in 2027 as attacks get cheaper, and that critical infrastructure can't keep pace. He's not alone: Microsoft's CEO Satya Nadella, PM Andy Burnham and Canada's Mark Carney have all sounded the alarm this month. Every warning is logged with its source at trackthehacks.com. Worried about AI?",
+  "hashtags": ["#AI", "#cybersecurity", "#Microsoft", "#UKnews", "#AIsafety"]
+}
