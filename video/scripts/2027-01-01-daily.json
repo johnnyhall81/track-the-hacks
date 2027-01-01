@@ -1,0 +1,66 @@
+{
+  "slug": "track-the-hacks-2027-01-01",
+  "kind": "daily",
+  "date_label": "Fri 1 Jan 2027",
+  "max_seconds": 45,
+  "title": "Circle Health cyber attack: hospitals open, IT shut down | 1 Jan",
+  "caption": "Circle Health Group has shut down parts of its IT after a cyber attack, but its private hospitals are open and patients should keep appointments unless contacted. Today in hacks, 1 Jan: Zen Internet says names and the last 4 digits of some customers' bank details were accessed, Zapier says names, emails and scrambled passwords were reached through an internal tool, and Crypto.com says some customers' transaction data may have been affected. Save this for when it happens to you. Send this to anyone booked in at Circle Health.",
+  "hashtags": ["#cybersecurity", "#databreach", "#UKnews", "#CircleHealth", "#ZenInternet"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "CIRCLE HEALTH",
+      "sub": "Cyber attack: IT shut down",
+      "label": "Hospitals still open",
+      "badge": "Threat level: Severe",
+      "say": "Circle Health hit by a cyber attack."
+    },
+    {
+      "type": "cards",
+      "chip": "UK",
+      "color": "red",
+      "cards": [
+        {"label": "Circle Health Group", "sub": "Hospitals open, parts of IT shut", "icon": "health", "cue": "hospitals"},
+        {"label": "Zen Internet", "sub": "Names, last 4 bank digits accessed", "icon": "bank", "cue": "Zen"},
+        {"label": "Zapier", "sub": "Names, emails, scrambled passwords", "icon": "lock", "cue": "Zapier"}
+      ],
+      "source": "BBC; ISPreview; Zapier",
+      "say": "Circle Health's hospitals are open, but parts of its IT are shut. Zen Internet says names and the last 4 digits of bank details were accessed. Zapier says names, emails and scrambled passwords were reached."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "color": "blue",
+      "cards": [
+        {"label": "Appointment? Go unless told not to", "sub": "Circle Health's advice", "big": "1", "cue": "appointment"},
+        {"label": "Unexpected bank call? Hang up", "sub": "Ring the number on your card", "big": "2", "cue": "hang"},
+        {"label": "Used Zapier? Replace saved keys", "sub": "Ones typed into your Zaps", "big": "3", "cue": "Replace"}
+      ],
+      "say": "Got a Circle Health appointment? Go, unless they contact you. An unexpected call about your bank? Hang up and ring the number on your card. Used Zapier? Replace keys typed into your Zaps."
+    },
+    {
+      "type": "cards",
+      "chip": "Worldwide",
+      "color": "blue",
+      "cards": [
+        {"label": "Crypto.com", "sub": "Some transaction data may be affected", "icon": "money", "cue": "Crypto"},
+        {"label": "Google", "sub": "Code for its Gemini AI copied", "icon": "server", "cue": "Google"},
+        {"label": "ICICI Bank, India", "sub": "App down on New Year's Eve", "icon": "bank", "color": "amber", "cue": "ICICI"}
+      ],
+      "source": "SecurityWeek; Alphabet filing; Business Today",
+      "say": "Crypto.com says some transaction data may have been affected. Google says code for its Gemini AI was copied. And India's ICICI Bank app went down on New Year's Eve."
+    },
+    {
+      "type": "quote",
+      "chip": "The warning",
+      "text": "The winner is not who avoids the hit. It is who recovers first",
+      "attribution": "Bipul Sinha, CEO of Rubrik",
+      "say": "The boss of security firm Rubrik: the winner isn't who avoids the hit, it's who recovers first."
+    },
+    {
+      "type": "cta",
+      "question": "Send this to anyone booked in at Circle Health",
+      "say": "Send this to anyone booked in at Circle Health. Follow for daily updates."
+    }
+  ]
+}
