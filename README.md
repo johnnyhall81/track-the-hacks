@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-guide-be-ready-2027-01-01-1.png … -6.png (+ .txt caption): save-this guide carousel, Be Ready 3-day outage checklist, 1 Jan 2027
 - track-the-hacks-2027-01-01.mp4 (+ .txt caption): daily, 1 Jan 2027
 - tth-carousel-ai-warnings-2026-12-31-1.png … -8.png (+ .txt caption): story carousel, Suleyman's 2027 predictions and other AI warnings, 31 Dec 2026
 - tth-card-zen-internet-2026-12-31-1.png (+ .txt caption): breach card, Zen Internet direct debit details, 31 Dec 2026
