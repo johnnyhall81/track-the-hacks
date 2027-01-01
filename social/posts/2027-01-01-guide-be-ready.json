@@ -1,0 +1,14 @@
+{
+  "slug": "tth-guide-be-ready-2027-01-01",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "SAVE THIS", "text": "New year, one job: be ready for *3 days without card payments, power or signal*. The government's checklist, in 5 steps.", "source": "trackthehacks.com/what-to-do", "motif": "lock"},
+    {"text": "1. Keep *some cash*, in coins and notes, in case *card payments or cash machines go down*.", "source": "GOV.UK Be Ready", "motif": "dots"},
+    {"text": "2. A *torch with spare batteries* (safer than candles) and *bottled water*: 3 litres per person per day.", "source": "GOV.UK Be Ready", "motif": "lock-racks"},
+    {"text": "3. A *charged power bank* and a *battery or wind-up FM radio*, so you can still get news.", "source": "GOV.UK Be Ready", "motif": "racks"},
+    {"text": "4. *Important numbers on paper*: family, your bank (or *159*), your energy supplier. A dead phone means no contacts.", "source": "GOV.UK / Stop Scams UK", "motif": "binary"},
+    {"text": "5. Power cut? Call *105* (NI: *03457 643643*). Texts offering 'help'? Check only through *official websites or the radio*.", "source": "GOV.UK / trackthehacks.com", "motif": "blue"}
+  ],
+  "caption": "TSB's online and mobile banking went down late on 29 Dec and stayed down into 30 Dec, and cyber attacks shut systems at Circle Health Group and RS Group the same week. The UK government's Be Ready campaign asks every household to keep 3 days of supplies at home. Here are 5 steps from the GOV.UK checklist. Save this for when it happens to you. Send this to someone who only ever pays by phone.",
+  "hashtags": ["#BeReady", "#UKnews", "#cybersecurity", "#newyear", "#powercut"]
+}
