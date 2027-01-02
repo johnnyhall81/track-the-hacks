@@ -1,0 +1,14 @@
+{
+  "slug": "tth-guide-breach-email-2027-01-02",
+  "kind": "carousel",
+  "slides": [
+    {"chip": "SAVE THIS", "text": "Got a *\"your data was breached\"* email? Here's what to do, in 5 steps.", "source": "trackthehacks.com/what-to-do", "motif": "lock"},
+    {"text": "1. *Don't click* links or call numbers in the email. Go to the company's *own website or app* and check what it says was taken.", "source": "NCSC / GOV.UK", "motif": "dots"},
+    {"text": "2. If a *password* was involved, change it, and *anywhere else* you used the same one.", "source": "NCSC", "motif": "lock-racks"},
+    {"text": "3. Check your accounts for anything you don't recognise. A *\"refund\" or \"compensation\" link* about the breach is a red flag.", "source": "NCSC / GOV.UK", "motif": "racks"},
+    {"text": "4. *No email doesn't mean you're safe.* Companies only have to tell you directly when the risk is high, so check their website.", "source": "ICO", "motif": "binary"},
+    {"text": "5. Forward fakes to *report@phishing.gov.uk*, scam texts to *7726*. Lost money? Call your bank, then Report Fraud: *0300 123 2040*.", "source": "GOV.UK / Report Fraud", "motif": "blue"}
+  ],
+  "caption": "TUI, Zen Internet and MoreMins all told UK customers about breaches this week, and scammers copy those emails. Here are 5 steps for when one lands in your inbox, from NCSC, ICO and GOV.UK guidance. Save this for when it happens to you. Send this to someone who just got one of these emails.",
+  "hashtags": ["#databreach", "#scamalert", "#UKnews", "#cybersecurity", "#onlinesafety"]
+}
