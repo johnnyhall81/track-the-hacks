@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- tth-affected-blue-light-card-2027-01-02.mp4 (+ .txt caption): explainer, Blue Light Card names and emails taken, 2 Jan 2027
 - tth-guide-breach-email-2027-01-02-1.png … -6.png (+ .txt caption): save-this guide carousel, breach email steps, 2 Jan 2027
 - track-the-hacks-2027-01-02.mp4 (+ .txt caption): daily, 2 Jan 2027
 - tth-guide-be-ready-2027-01-01-1.png … -6.png (+ .txt caption): save-this guide carousel, Be Ready 3-day outage checklist, 1 Jan 2027

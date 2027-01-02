@@ -1,0 +1,3 @@
+Blue Light Card now says names and email addresses were taken when someone broke into its systems, the attack that took its website and app offline on 31 Dec. It says it is still working out what else, has told the ICO and is contacting those affected directly. It says there's no sign the ID documents used to check eligibility were reached, and it doesn't store bank details or full card numbers. Criminals often follow news like this with fake emails that look like they come from the company, so go to the app yourself rather than clicking links. Save this for when it happens to you. Send this to someone who has a Blue Light Card.
+
+#databreach #BlueLightCard #UKnews #scamalert #cybersecurity
