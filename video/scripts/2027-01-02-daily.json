@@ -1,0 +1,59 @@
+{
+  "slug": "track-the-hacks-2027-01-02",
+  "kind": "daily",
+  "date_label": "Sat 2 Jan 2027",
+  "max_seconds": 45,
+  "title": "Blue Light Card: unauthorised access, website and app offline | 2 Jan",
+  "caption": "Blue Light Card has taken its website and app offline after someone got into its systems, and it says it is still checking whether members' data was affected. Today in hacks, 2 Jan: Camden Council says over 150 residents' bank details were exposed through its online forms, Italian energy firm A2A says hackers using AI stole customers' names and tax numbers, and France's passport and ID agency has confirmed a data breach. Save this for when it happens to you. Send this to someone with a Blue Light Card.",
+  "hashtags": ["#BlueLightCard", "#databreach", "#UKnews", "#NHS", "#cybersecurity"],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "BLUE LIGHT CARD",
+      "sub": "Broken into: app offline",
+      "label": "Is your data safe?",
+      "badge": "Threat level: Severe",
+      "say": "Blue Light Card: someone broke in."
+    },
+    {
+      "type": "cards",
+      "chip": "What it says",
+      "color": "red",
+      "cards": [
+        {"label": "Someone got into its systems", "sub": "Found on 31 Dec", "icon": "alert", "cue": "got"},
+        {"label": "Website and app offline", "sub": "Taken down as a precaution", "icon": "phone", "cue": "offline"},
+        {"label": "Your data: still checking", "sub": "It will contact you if needed", "icon": "user", "color": "amber", "cue": "checking"}
+      ],
+      "source": "Blue Light Card statement",
+      "say": "It says someone got into its systems, so the website and app are offline. It's still checking what was affected, including your data."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "color": "blue",
+      "cards": [
+        {"label": "Unexpected call or text? Ignore it", "sub": "Especially asking for passwords or payment", "big": "1", "cue": "Ignore"},
+        {"label": "Wait for Blue Light Card to email", "sub": "It says it will tell you what to do", "big": "2", "cue": "Wait"},
+        {"label": "Type the web address yourself", "sub": "Never tap 'reactivate' links", "big": "3", "cue": "Type"}
+      ],
+      "say": "Unexpected call or text asking for passwords or payment? Ignore it. Wait for Blue Light Card to contact you. And type the web address yourself."
+    },
+    {
+      "type": "cards",
+      "chip": "Also today",
+      "color": "amber",
+      "cards": [
+        {"label": "Camden Council, London", "sub": "150+ residents' bank details exposed", "icon": "bank", "cue": "Camden"},
+        {"label": "A2A, Italy", "sub": "Hackers used AI, it says: names, tax IDs", "icon": "user", "color": "red", "cue": "A2A"},
+        {"label": "France's passport agency", "sub": "Data breach confirmed, site shut", "icon": "id", "cue": "France"}
+      ],
+      "source": "Evening Standard; Reuters; AFP",
+      "say": "Camden Council says over 150 residents' bank details were exposed. Italy's A2A says hackers using AI took names and tax numbers. And France's passport agency confirmed a breach."
+    },
+    {
+      "type": "cta",
+      "question": "Send this to someone with a Blue Light Card",
+      "say": "Send this to someone with a Blue Light Card. Follow for breach alerts."
+    }
+  ]
+}
