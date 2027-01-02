@@ -1,0 +1,127 @@
+{
+  "slug": "tth-affected-blue-light-card-2027-01-02",
+  "kind": "explainer",
+  "date_label": "Sat 2 Jan 2027",
+  "max_seconds": 50,
+  "title": "Blue Light Card data breach: names and emails taken. What to do now",
+  "caption": "Blue Light Card now says names and email addresses were taken when someone broke into its systems, the attack that took its website and app offline on 31 Dec. It says it is still working out what else, has told the ICO and is contacting those affected directly. It says there's no sign the ID documents used to check eligibility were reached, and it doesn't store bank details or full card numbers. Criminals often follow news like this with fake emails that look like they come from the company, so go to the app yourself rather than clicking links. Save this for when it happens to you. Send this to someone who has a Blue Light Card.",
+  "hashtags": [
+    "#databreach",
+    "#BlueLightCard",
+    "#UKnews",
+    "#scamalert",
+    "#cybersecurity"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "number": "BLUE LIGHT CARD",
+      "sub": "Names and emails taken",
+      "label": "Were you affected?",
+      "badge": "What to do",
+      "say": "Blue Light Card: names and emails taken."
+    },
+    {
+      "type": "cards",
+      "chip": "Taken, it says",
+      "color": "red",
+      "headline": {
+        "line1": "Someone broke in",
+        "line2": "Offline since 31 Dec",
+        "line2_color": "red"
+      },
+      "cards": [
+        {
+          "label": "Names and email addresses",
+          "icon": "mail",
+          "cue": "names"
+        },
+        {
+          "label": "What else: still checking",
+          "icon": "alert",
+          "color": "amber",
+          "cue": "else"
+        }
+      ],
+      "source": "Blue Light Card, via The Independent",
+      "say": "Blue Light Card says someone broke into its systems, and names and email addresses were taken. It's still working out what else."
+    },
+    {
+      "type": "cards",
+      "chip": "Not affected, it says",
+      "color": "green",
+      "cards": [
+        {
+          "label": "ID documents",
+          "sub": "No sign they were reached",
+          "icon": "id",
+          "tag": "SAFE",
+          "cue": "documents"
+        },
+        {
+          "label": "Bank and full card details",
+          "sub": "It doesn't store them",
+          "icon": "card",
+          "tag": "SAFE",
+          "cue": "bank"
+        }
+      ],
+      "say": "It says there's no sign ID documents were reached, and it doesn't store bank or full card details."
+    },
+    {
+      "type": "cards",
+      "chip": "Do this now",
+      "chip_icon": "shield",
+      "color": "blue",
+      "cards": [
+        {
+          "big": "1",
+          "label": "Don't click links in emails",
+          "sub": "Open the app yourself",
+          "cue": "links"
+        },
+        {
+          "big": "2",
+          "label": "Never share passwords or codes",
+          "sub": "Not by email, text or phone",
+          "cue": "passwords"
+        },
+        {
+          "big": "3",
+          "label": "No need to cancel your bank card",
+          "sub": "Card details weren't held, it says",
+          "cue": "cancel"
+        }
+      ],
+      "say": "Don't click links in emails about this. Open the app yourself. Never share passwords or codes. You don't need to cancel your bank card."
+    },
+    {
+      "type": "cards",
+      "chip": "Scams to expect",
+      "chip_icon": "alert",
+      "color": "amber",
+      "cards": [
+        {
+          "label": "Fake 'verify your card' emails",
+          "sub": "With a link to log in",
+          "icon": "mail",
+          "cue": "verify"
+        },
+        {
+          "label": "Too-good discount offers",
+          "sub": "Using the brand's name",
+          "icon": "money",
+          "cue": "discount"
+        }
+      ],
+      "say": "Criminals often follow news like this with fake verify your card emails, or discount offers that look too good."
+    },
+    {
+      "type": "cta",
+      "question": "Send this to someone with a Blue Light Card",
+      "button": "Follow for breach alerts",
+      "button_cue": "Follow",
+      "say": "Send this to someone with a Blue Light Card. Follow for breach alerts."
+    }
+  ]
+}
