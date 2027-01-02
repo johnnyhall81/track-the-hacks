@@ -2,6 +2,7 @@
 
 Latest short videos (last 7 days), regenerated daily by the scheduled task. Do not edit by hand.
 
+- track-the-hacks-2027-01-02.mp4 (+ .txt caption): daily, 2 Jan 2027
 - tth-guide-be-ready-2027-01-01-1.png … -6.png (+ .txt caption): save-this guide carousel, Be Ready 3-day outage checklist, 1 Jan 2027
 - track-the-hacks-2027-01-01.mp4 (+ .txt caption): daily, 1 Jan 2027
 - tth-carousel-ai-warnings-2026-12-31-1.png … -8.png (+ .txt caption): story carousel, Suleyman's 2027 predictions and other AI warnings, 31 Dec 2026
@@ -21,6 +22,3 @@ Latest short videos (last 7 days), regenerated daily by the scheduled task. Do n
 - track-the-hacks-week-2026-12-27.mp4 (+ .txt caption): weekly, week 21–27 Dec 2026
 - tth-affected-camden-2026-12-26.mp4 (+ .txt caption): explainer, Camden Council residents' online accounts, 26 Dec 2026
 - track-the-hacks-2026-12-26.mp4 (+ .txt caption): daily, 26 Dec 2026
-- tth-breaking-coinbase-2026-12-25.mp4 (+ .txt caption): breaking, Coinbase platform bug, 25 Dec 2026
-- tth-guide-passwords-2026-12-25.mp4 (+ .txt caption): guide video, password exposed in a breach, 25 Dec 2026
-- track-the-hacks-2026-12-25.mp4 (+ .txt caption): daily, 25 Dec 2026
